@@ -24,7 +24,7 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 | ⋯ menu per row | `RowActions` (`actions: [{ label, icon, onSelect, variant }]`) |
 | "Are you sure?" | `await useConfirm()({ title, variant: 'destructive' })` — `ConfirmDialogProvider` is mounted in app.vue |
 | Form from a config + zod schema | `DynamicForm` (`fields`, `schema`, `initialValues`, `@submit`) |
-| Date | `DatePicker` (v-model ISO `YYYY-MM-DD`) · time: `<UiInput type="time">` |
+| Date / date range | `DatePicker` (v-model ISO `YYYY-MM-DD`) · `DateRangePicker` (v-model `{ start, end }`) · time: `<UiInput type="time">` |
 | Multi select / filter | `MultiSelect`, `Combobox`, `Select` |
 | Upload | `FileUpload` (`multiple`, `max-files`, per-file `progress` / `file-errors`) · rich text: `RichTextEditor` |
 | Empty state | `EmptyState` (`variant="empty"` or `"search"`) |
@@ -37,6 +37,10 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 | Editable list of strings (categories, requirements) | `ListEditor` (v-model `string[]`, `numbered`, `max`) |
 | Full-page content editor (write post, edit section with live preview) | `EditorLayout` (`title`, `back-href`, `status`, slots `actions`, `aside`, `preview`, `title-extra`) |
 | Toast | `toast.success('Tersimpan')` |
+| Inline notice | `Alert` (`variant`, `appearance: 'soft' \| 'solid' \| 'outline'`, `shape="pill"`, `dismissible`, slot `actions`) |
+| Tabs styles | `TabsList variant="segment" \| "underline" \| "pills" \| "pills-gray" \| "text"`, `fill`; `TabsTrigger :count`; `Tabs orientation="vertical"` |
+| Import from Excel | `ImportDialog` (`template-href`, `notes`, `loading`, `progress`, `error`, `@upload`) → review in `DataTable` with `row-class` |
+| Before / after (audit log detail) | `ChangeDiff` (`changes: { field, before, after }[]`) |
 | Landing page (neutral product/app) | `LandingNavbar`, `HeroSection`, `LogoCloud`, `FeatureGrid`, `StatsSection`, `TestimonialSection`, `PricingSection`, `FaqSection`, `CtaSection`, `ContactSection`, `LandingFooter` |
 | Settings page (section list + cards with switches) | `SettingsLayout` (`sections`, v-model active id), `SettingsSection` (`title`, slot `footer`), `SettingsRow` (`title`, `description`, `for`) + `Switch icons` |
 | Confirmation with icon | `useConfirm()({ title, description, variant: 'default' \| 'warning' \| 'destructive', icon? })` |

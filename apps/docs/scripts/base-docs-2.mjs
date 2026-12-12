@@ -345,19 +345,6 @@ const ipk = ref([2.75, 4])`,
   </UiTableFooter>
 </UiTable>`,
   },
-  'tabs': {
-    d: 'Tab untuk memisahkan konten satu halaman (mis. halaman detail).',
-    demo: `<UiTabs default-value="biodata" class="w-full max-w-md">
-  <UiTabsList>
-    <UiTabsTrigger value="biodata">Biodata</UiTabsTrigger>
-    <UiTabsTrigger value="akademik">Akademik</UiTabsTrigger>
-    <UiTabsTrigger value="keuangan">Keuangan</UiTabsTrigger>
-  </UiTabsList>
-  <UiTabsContent value="biodata" class="text-sm">Data pribadi mahasiswa.</UiTabsContent>
-  <UiTabsContent value="akademik" class="text-sm">KRS, KHS, transkrip.</UiTabsContent>
-  <UiTabsContent value="keuangan" class="text-sm">Tagihan dan riwayat pembayaran.</UiTabsContent>
-</UiTabs>`,
-  },
   'tags-input': {
     d: 'Input banyak nilai bebas (tag). Untuk pilihan dari daftar pakai [`MultiSelect`](./multi-select).',
     s: `import { ref } from 'vue'

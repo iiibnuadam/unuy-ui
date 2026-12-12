@@ -21,4 +21,33 @@ import { CircleCheck, Info, TriangleAlert, CircleX } from '@lucide/vue'
 </UiAlert>
 ```
 
-`variant`: `'default' | 'success' | 'warning' | 'info' | 'destructive'`.
+## Solid, outline, pill, tutup, aksi
+
+<Demo>
+  <div class="grid w-full gap-3">
+    <UiAlert variant="success" appearance="solid"><CircleCheck /><UiAlertTitle>Unggah berhasil</UiAlertTitle><UiAlertDescription>laporan.xlsx sudah diunggah.</UiAlertDescription></UiAlert>
+    <UiAlert variant="info" appearance="outline" dismissible><Info /><UiAlertTitle>Versi baru dipublikasikan</UiAlertTitle><UiAlertDescription>Muat ulang untuk melihat perubahan.</UiAlertDescription></UiAlert>
+    <UiAlert variant="success" appearance="solid" shape="pill"><UiAlertTitle>Tersimpan</UiAlertTitle></UiAlert>
+    <UiAlert variant="success">
+      <Info /><UiAlertTitle>Aktifkan notifikasi?</UiAlertTitle>
+      <UiAlertDescription>Notifikasi dapat dimatikan kapan saja di Pengaturan.</UiAlertDescription>
+      <template #actions><UiButton variant="link" size="xs" class="px-0">Pelajari</UiButton><UiButton variant="link" size="xs" class="px-0">Izinkan</UiButton></template>
+    </UiAlert>
+  </div>
+</Demo>
+
+```vue
+<UiAlert variant="info" appearance="outline" dismissible @dismiss="seen = true">…</UiAlert>
+<UiAlert variant="success" appearance="solid" shape="pill"><UiAlertTitle>Tersimpan</UiAlertTitle></UiAlert>
+```
+
+| Prop | Nilai | Default |
+|---|---|---|
+| `variant` | `'default' \| 'success' \| 'warning' \| 'info' \| 'destructive'` | `'default'` |
+| `appearance` | `'soft'` (latar tipis) \| `'solid'` (penuh) \| `'outline'` (putih, ikon berwarna) | `'soft'` |
+| `shape` | `'rounded' \| 'pill'` | `'rounded'` |
+| `dismissible` | `boolean` — tombol tutup, emit `dismiss` | `false` |
+| `v-model:open` | `boolean` | `true` |
+| `dismissLabel` | `string` | `'Tutup'` |
+
+Slot `actions`: tautan/tombol di bawah deskripsi.

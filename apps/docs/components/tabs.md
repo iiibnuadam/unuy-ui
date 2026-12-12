@@ -1,43 +1,65 @@
-<!-- AUTO-GENERATED from scripts/base-docs*.mjs — edit there -->
-
 # Tabs
 
-Tab untuk memisahkan konten satu halaman (mis. halaman detail).
+Tab untuk memisahkan konten satu halaman. Lima gaya dari Figma (Navs/Tabs), horizontal atau vertikal, dengan badge jumlah.
+
+<script setup>
+import { User, Users, FolderKanban } from '@lucide/vue'
+</script>
 
 <Demo>
-<UiTabs default-value="biodata" class="w-full max-w-md">
-  <UiTabsList>
-    <UiTabsTrigger value="biodata">Biodata</UiTabsTrigger>
-    <UiTabsTrigger value="akademik">Akademik</UiTabsTrigger>
-    <UiTabsTrigger value="keuangan">Keuangan</UiTabsTrigger>
-  </UiTabsList>
-  <UiTabsContent value="biodata" class="text-sm">Data pribadi mahasiswa.</UiTabsContent>
-  <UiTabsContent value="akademik" class="text-sm">KRS, KHS, transkrip.</UiTabsContent>
-  <UiTabsContent value="keuangan" class="text-sm">Tagihan dan riwayat pembayaran.</UiTabsContent>
-</UiTabs>
+  <div class="grid w-full gap-6">
+    <UiTabs v-for="v in ['segment', 'underline', 'pills', 'pills-gray', 'text']" :key="v" default-value="profil">
+      <p class="text-muted-foreground text-xs">{{ v }}</p>
+      <UiTabsList :variant="v">
+        <UiTabsTrigger value="profil"><User /> Profil</UiTabsTrigger>
+        <UiTabsTrigger value="tim"><Users /> Tim</UiTabsTrigger>
+        <UiTabsTrigger value="proyek" :count="3"><FolderKanban /> Proyek</UiTabsTrigger>
+        <UiTabsTrigger value="koneksi" disabled>Koneksi</UiTabsTrigger>
+      </UiTabsList>
+    </UiTabs>
+  </div>
 </Demo>
 
 ```vue
-<UiTabs default-value="biodata" class="w-full max-w-md">
-  <UiTabsList>
+<UiTabs default-value="biodata">
+  <UiTabsList variant="underline">
     <UiTabsTrigger value="biodata">Biodata</UiTabsTrigger>
-    <UiTabsTrigger value="akademik">Akademik</UiTabsTrigger>
-    <UiTabsTrigger value="keuangan">Keuangan</UiTabsTrigger>
+    <UiTabsTrigger value="krs" :count="3">KRS</UiTabsTrigger>
   </UiTabsList>
-  <UiTabsContent value="biodata" class="text-sm">Data pribadi mahasiswa.</UiTabsContent>
-  <UiTabsContent value="akademik" class="text-sm">KRS, KHS, transkrip.</UiTabsContent>
-  <UiTabsContent value="keuangan" class="text-sm">Tagihan dan riwayat pembayaran.</UiTabsContent>
+  <UiTabsContent value="biodata">…</UiTabsContent>
+  <UiTabsContent value="krs">…</UiTabsContent>
 </UiTabs>
 ```
 
-## Import
+## Vertikal dan penuh lebar
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+<Demo>
+  <div class="grid w-full gap-8 md:grid-cols-2">
+    <UiTabs default-value="umum" orientation="vertical">
+      <UiTabsList variant="underline">
+        <UiTabsTrigger value="umum">Umum</UiTabsTrigger>
+        <UiTabsTrigger value="keamanan">Keamanan</UiTabsTrigger>
+        <UiTabsTrigger value="notifikasi" :count="2">Notifikasi</UiTabsTrigger>
+      </UiTabsList>
+      <UiTabsContent value="umum" class="text-sm">Pengaturan umum.</UiTabsContent>
+      <UiTabsContent value="keamanan" class="text-sm">Password dan sesi.</UiTabsContent>
+      <UiTabsContent value="notifikasi" class="text-sm">Email dan push.</UiTabsContent>
+    </UiTabs>
+    <UiTabs default-value="a">
+      <UiTabsList variant="pills" fill>
+        <UiTabsTrigger value="a">Semua</UiTabsTrigger>
+        <UiTabsTrigger value="b">Aktif</UiTabsTrigger>
+        <UiTabsTrigger value="c">Arsip</UiTabsTrigger>
+      </UiTabsList>
+    </UiTabs>
+  </div>
+</Demo>
 
-```ts
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@unuy/vue/tabs'
-```
+| Komponen | Prop | Nilai |
+|---|---|---|
+| `TabsList` | `variant` | `'segment'` (default) \| `'underline'` \| `'pills'` \| `'pills-gray'` \| `'text'` |
+| `TabsList` | `fill` | `boolean` — tombol membagi lebar penuh |
+| `TabsTrigger` | `count` | `number \| string` — badge kecil |
+| `Tabs` | `orientation` | `'horizontal' \| 'vertical'` (reka-ui) |
 
-Komponen: `UiTabs`, `UiTabsContent`, `UiTabsList`, `UiTabsTrigger`
-
-API lengkap (props, events, slots) sama dengan [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs); style sudah memakai token UNU.
+Props lain sama dengan [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs).

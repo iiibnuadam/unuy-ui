@@ -19,6 +19,9 @@
 - `DialogHeader` is centered (title + subtitle), as in the Figma form modals.
 - Auth: `AuthLayout variant="photo"` (full campus photo, welcome text in `#intro`, copyright footer) and new `RoleSelector` ("Pilih Hak Akses"). `ErrorPage` takes `image` and `homeLabel`.
 - New components from the Figma DS: `Rating`, `Timeline`, `TreeView` (reka-ui Tree, `checkable`), `PasswordInput` (strength bar + rule checklist), `ListEditor`.
+- `Alert`: `appearance` (`soft` default, `solid`, `outline`), `shape: 'pill'`, `dismissible` + v-model `open`, slot `actions`. **Breaking (visual):** `destructive` is now a soft red box instead of white with red text.
+- `Tabs`: `TabsList variant` (`segment` default, `underline`, `pills`, `pills-gray`, `text`) and `fill`, `TabsTrigger count`, vertical orientation.
+- New: `DateRangePicker`, `ChangeDiff`, `ImportDialog`. `DataTable` `rowClass`.
 - New block `editor`: `EditorLayout` for full-page content editors (aside settings or live preview).
 - `FileUpload`: `progress` and `fileErrors` per file, `maxFiles`, `label` / `browseLabel`, `invalid`. `useConfirm` takes `icon`.
 - `DataTable`: v-model `pageSize` + `pageSizeOptions` select, `rowClick` event, footer reads "Menampilkan 1–10 dari N data".

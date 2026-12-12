@@ -54,6 +54,8 @@ const props = withDefaults(defineProps<{
   dense?: boolean
   /** Zebra rows. */
   striped?: boolean
+  /** Extra classes per row, e.g. `r => r.errors?.length && 'bg-warning/10'` for an import review. */
+  rowClass?: (row: TData) => HTMLAttributes["class"]
   class?: HTMLAttributes["class"]
 }>(), {})
 
@@ -218,7 +220,7 @@ function pinClass(column: Column<TData, unknown>, head = false) {
               v-for="row in rows"
               :key="row.id"
               :data-state="row.getIsSelected() ? 'selected' : undefined"
-              :class="cn('group/row', striped && 'even:bg-muted/40')"
+              :class="cn('group/row', striped && 'even:bg-muted/40', rowClass?.(row.original))"
               @click="(e: MouseEvent) => !(e.target as HTMLElement).closest('button,a,input,label,[role=menuitem]') && $emit('rowClick', row.original)"
             >
               <TableCell

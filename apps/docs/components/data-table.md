@@ -164,6 +164,7 @@ const { data, pending, error, refresh } = await useFetch('/api/students', {
 | `v-model:column-visibility` | `Record<string, boolean>` (`false` = sembunyi) | `{}` |
 | `maxHeight` | `string` — area scroll, header sticky | — |
 | `dense` / `striped` | `boolean` | `false` |
+| `rowClass` | `(row) => class` — kelas per baris, mis. sorot baris error saat review import | — |
 
 Emit `row-click(row)`: klik baris (tidak terpicu dari tombol/link di dalamnya). Footer: "Menampilkan 1–10 dari N data".
 

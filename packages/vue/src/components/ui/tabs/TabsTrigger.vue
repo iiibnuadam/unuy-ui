@@ -4,23 +4,33 @@ import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
 import { cn } from "cn"
 import { TabsTrigger, useForwardProps } from "reka-ui"
+import { computed, inject } from "vue"
+import { tabsTriggerVariants, tabsVariantKey } from "./variants"
 
-const props = defineProps<TabsTriggerProps & { class?: HTMLAttributes["class"] }>()
+const props = defineProps<TabsTriggerProps & {
+  /** Small count badge after the label (e.g. unread items). */
+  count?: number | string
+  class?: HTMLAttributes["class"]
+}>()
 
-const delegatedProps = reactiveOmit(props, "class")
-
+const delegatedProps = reactiveOmit(props, "class", "count")
 const forwardedProps = useForwardProps(delegatedProps)
+const ctx = inject(tabsVariantKey, undefined)
+const variant = computed(() => ctx?.value.variant ?? "segment")
+const grow = computed(() => ctx?.value.fill || variant.value === "segment")
 </script>
 
 <template>
   <TabsTrigger
     data-slot="tabs-trigger"
-    :class="cn(
-      `data-[state=active]:bg-background dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-3 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:shadow-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
-      props.class,
-    )"
+    :class="cn(tabsTriggerVariants({ variant }), grow && 'flex-1', props.class)"
     v-bind="forwardedProps"
   >
     <slot />
+    <span
+      v-if="count !== undefined"
+      class="bg-accent text-accent-foreground in-data-[state=active]:bg-background/20 rounded-full px-1.5 text-[10px] leading-4 font-semibold tabular-nums"
+      :class="variant === 'pills' && 'in-data-[state=active]:text-primary-foreground'"
+    >{{ count }}</span>
   </TabsTrigger>
 </template>

@@ -210,6 +210,15 @@
     ]
   },
   {
+    "name": "change-diff",
+    "group": "ui",
+    "path": "change-diff",
+    "components": [
+      "ChangeDiff"
+    ],
+    "composables": []
+  },
+  {
     "name": "chart",
     "group": "ui",
     "path": "chart",
@@ -361,6 +370,15 @@
     "path": "date-picker",
     "components": [
       "DatePicker"
+    ],
+    "composables": []
+  },
+  {
+    "name": "date-range-picker",
+    "group": "ui",
+    "path": "date-range-picker",
+    "components": [
+      "DateRangePicker"
     ],
     "composables": []
   },
@@ -520,6 +538,15 @@
       "HoverCard",
       "HoverCardContent",
       "HoverCardTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "import-dialog",
+    "group": "ui",
+    "path": "import-dialog",
+    "components": [
+      "ImportDialog"
     ],
     "composables": []
   },
