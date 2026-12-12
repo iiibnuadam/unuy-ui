@@ -1,0 +1,52 @@
+# UNUY UI — rules for AI agents
+
+This project uses **UNUY UI** (`@unuy/vue`): shadcn-vue + reka-ui tuned to the UNU design system.
+Docs: https://iiibnuadam.github.io/unuy-ui · Machine-readable: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+
+## Stack
+Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `@lucide/vue` icons · TypeScript strict.
+
+## Using components
+- **Nuxt:** every component is auto-imported with the `Ui` prefix: `<UiButton>`, `<UiDataTable>`, `<UiAppShell>`. Composables too: `useConfirm()`, `toast`.
+- **Vue:** import per component: `import { Button } from '@unuy/vue/button'`, blocks from `@unuy/vue/blocks/<name>`.
+- Never copy component source into the project or rebuild a component that exists. Check the list below first.
+- Base components keep the shadcn-vue API — shadcn-vue examples work as-is.
+
+## Reach for these before writing your own
+| Need | Use |
+|---|---|
+| App layout (sidebar, navbar, breadcrumb, ⌘K) | `AppShell` (`nav`, `currentPath`, `breadcrumbs`, `link`) |
+| Login / forgot / reset / OTP / pick module | `AuthLayout`, `LoginForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `OtpForm`, `ModuleSelector` |
+| Page title + "Tambah" button | `PageHeader` (slot `actions`) |
+| Search box | `SearchInput` (v-model) |
+| Table with loading / empty / not-found / total / pagination | `DataTable` (`columns`, `data`, `loading`, `error`, `searchActive`, `manual`, `total`, v-model `page`) |
+| ⋯ menu per row | `RowActions` (`actions: [{ label, icon, onSelect, variant }]`) |
+| "Are you sure?" | `await useConfirm()({ title, variant: 'destructive' })` — `ConfirmDialogProvider` is mounted in app.vue |
+| Form from a config + zod schema | `DynamicForm` (`fields`, `schema`, `initialValues`, `@submit`) |
+| Date | `DatePicker` (v-model ISO `YYYY-MM-DD`) · time: `<UiInput type="time">` |
+| Multi select / filter | `MultiSelect`, `Combobox`, `Select` |
+| Upload | `FileUpload` · rich text: `RichTextEditor` |
+| Empty state | `EmptyState` (`variant="empty"` or `"search"`) |
+| Detail page banner | `HeaderDetail` |
+| Dashboard numbers | `StatCard` |
+| Toast | `toast.success('Tersimpan')` |
+| Landing page | `LandingNavbar`, `HeroSection`, `LogoCloud`, `FeatureGrid`, `StatsSection`, `TestimonialSection`, `PricingSection`, `FaqSection`, `CtaSection`, `ContactSection`, `LandingFooter` |
+| 403 / 404 / 500 | `ErrorPage :code` |
+
+## Design rules
+1. **Tokens only.** `bg-primary`, `text-muted-foreground`, `border-border`, `bg-success/15 text-success`. No hex/oklch/arbitrary colors, no new brand colors (no purple/orange/pink).
+2. **Shape:** buttons, inputs, selects, tables, dialogs `rounded-lg`; cards `rounded-xl`; banners `rounded-2xl`; search inputs, badges and active nav items `rounded-full`.
+3. **Shadow:** only `shadow-xs` (controls), `shadow-sm` (cards), `shadow-lg` (dialogs, popovers).
+4. **Type:** UI text `text-sm`; page titles `text-base font-semibold`; buttons and table headers `font-medium`.
+5. **Spacing:** page padding `p-4`/`p-6`, cards and dialogs `p-6`, form grids `grid md:grid-cols-2 gap-4`.
+6. **Data page order:** Breadcrumb → PageHeader (+ CTA) → filters + SearchInput → DataTable (total + pagination built in) → Dialog/Sheet.
+7. **Every async view handles loading, error and empty.** `DataTable` does this when you pass `loading`, `error`, `searchActive`.
+8. Primary actions have an icon + text (`<UiButton><Plus /> Tambah Data</UiButton>`). Destructive actions confirm first.
+9. Accessible: real `<button>`/`<a>`, labels on inputs, `aria-label` on icon-only buttons.
+10. No gradients except `HeaderDetail`/CTA banners, no glassmorphism, no decorative illustrations.
+11. UI copy in Indonesian.
+
+## Project conventions
+- Nuxt: pages in `app/pages`, `definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: '…' }] })`; sidebar menu in `app/app.config.ts`.
+- Use `NuxtLink` for internal links; pass it to blocks via `:link="NuxtLink"` (from `#components`).
+- SSR-safe: no `window`/`document` at module scope.

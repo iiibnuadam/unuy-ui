@@ -1,0 +1,8 @@
+/*
+ * @unuy/vue styles. In your app CSS:
+ *   @import "tailwindcss";
+ *   @import "@unuy/vue/style.css";
+ * The @source below lets Tailwind see the classes used by the components.
+ */
+@import "@unuy/tokens";
+@source "../";

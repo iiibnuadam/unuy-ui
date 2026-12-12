@@ -1,0 +1,32 @@
+# Publish to npm when a GitHub release is published (tag vX.Y.Z).
+# Needs the NPM_TOKEN repository secret (an npm automation token with publish rights to @unuy).
+name: Release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm, registry-url: 'https://registry.npmjs.org' }
+      - run: pnpm install --frozen-lockfile
+      - name: Check tag matches package versions
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          for p in packages/*/package.json; do
+            V=$(node -p "require('./$p').version")
+            [ "$V" = "$TAG" ] || { echo "$p is $V, tag is $TAG"; exit 1; }
+          done
+      - run: pnpm --filter @unuy/vue test
+      - run: pnpm -r --filter "./packages/*" build
+      - run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import type { CommandPaletteGroup } from "@/components/ui/command-palette"
+import type { BreadcrumbEntry, LinkComponent, NavGroup, ShellUser } from "./types"
+import { computed, ref } from "vue"
+import { CommandPalette } from "@/components/ui/command-palette"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import AppBreadcrumb from "./AppBreadcrumb.vue"
+import AppNavbar from "./AppNavbar.vue"
+import AppSidebar from "./AppSidebar.vue"
+
+const props = withDefaults(defineProps<{
+  nav: NavGroup[]
+  /** Current route path, used for active menu state. In Nuxt: `useRoute().path`. */
+  currentPath: string
+  appName: string
+  appSubtitle?: string
+  logoSrc?: string
+  breadcrumbs?: BreadcrumbEntry[]
+  user?: ShellUser
+  /** `NuxtLink` / `RouterLink`. Default: plain <a>. */
+  link?: LinkComponent
+  /** Extra command palette groups (e.g. quick actions). Menu items are added automatically. */
+  commands?: CommandPaletteGroup[]
+  /** Called when a menu item is chosen in the command palette. In Nuxt: `navigateTo`. */
+  navigate?: (to: string) => void
+}>(), { link: "a", commands: () => [] })
+
+defineEmits<{ logout: [] }>()
+
+const paletteOpen = ref(false)
+
+const paletteGroups = computed<CommandPaletteGroup[]>(() => [
+  ...props.commands,
+  {
+    heading: "Menu",
+    items: props.nav.flatMap(g => g.items.flatMap(i => i.children ?? [i]))
+      .filter(i => i.to)
+      .map(i => ({ label: i.title, icon: i.icon, onSelect: () => props.navigate ? props.navigate(i.to!) : (window.location.href = i.to!) })),
+  },
+])
+</script>
+
+<template>
+  <SidebarProvider>
+    <AppSidebar :nav="nav" :current-path="currentPath" :app-name="appName" :app-subtitle="appSubtitle" :logo-src="logoSrc" :link="link">
+      <template v-if="$slots['sidebar-footer']" #footer>
+        <slot name="sidebar-footer" />
+      </template>
+    </AppSidebar>
+    <SidebarInset class="min-w-0">
+      <AppNavbar :user="user" search @search="paletteOpen = true" @logout="$emit('logout')">
+        <template #start>
+          <AppBreadcrumb v-if="breadcrumbs?.length" :items="breadcrumbs" :link="link" class="hidden md:block" />
+        </template>
+        <template #actions>
+          <slot name="navbar-actions" />
+        </template>
+        <template #user-menu>
+          <slot name="user-menu" />
+        </template>
+      </AppNavbar>
+      <main class="flex-1 p-4 md:p-6">
+        <slot />
+      </main>
+    </SidebarInset>
+    <CommandPalette v-model:open="paletteOpen" :groups="paletteGroups" />
+  </SidebarProvider>
+</template>

@@ -1,0 +1,72 @@
+# UNUY UI
+
+UI framework untuk aplikasi Universitas Nahdlatul Ulama Yogyakarta — **Vue 3 & Nuxt 4**, berbasis [shadcn-vue](https://www.shadcn-vue.com) + [reka-ui](https://reka-ui.com) yang disesuaikan dengan design system UNU. Dibuat supaya enak dipakai developer **dan** AI agent.
+
+📚 Docs: https://iiibnuadam.github.io/unuy-ui · 🤖 `llms-full.txt`: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+
+## Pakai
+
+```bash
+# Nuxt 4
+pnpm add @unuy/vue @lucide/vue
+```
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({ modules: ['@unuy/vue/nuxt'] })
+```
+
+```css
+/* main.css */
+@import "tailwindcss";
+@import "@unuy/vue/style.css";
+```
+
+```vue
+<UiButton>Simpan</UiButton>   <!-- semua komponen auto-import dengan prefix Ui -->
+```
+
+Vue biasa: `import { Button } from '@unuy/vue/button'`. Detail: [Instalasi](https://iiibnuadam.github.io/unuy-ui/guide/installation).
+
+Project baru dari boilerplate:
+
+```bash
+npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app   # atau templates/vue-starter
+```
+
+## Isi repo
+
+```
+packages/
+  tokens/   @unuy/tokens — tema Tailwind v4 (framework-agnostic)
+  vue/      @unuy/vue    — komponen, blocks, Nuxt module
+apps/
+  docs/     situs docs (VitePress) + templates + llms.txt
+templates/
+  nuxt-starter/  boilerplate Nuxt 4
+  vue-starter/   boilerplate Vue 3 + Vite
+```
+
+## Develop
+
+Node ≥ 22.19 (`nvm use`), pnpm 10.
+
+```bash
+pnpm install
+pnpm --filter @unuy/vue build      # build library (starter & docs memakai dist)
+pnpm dev:docs                      # docs di http://localhost:5173/unuy-ui/
+pnpm --filter unu-nuxt-starter dev # coba di Nuxt
+pnpm --filter @unuy/vue test
+```
+
+Menambah komponen: lihat [AGENTS.md](./AGENTS.md#menambah-komponen).
+
+## Rilis
+
+1. Naikkan `version` di `packages/tokens/package.json` dan `packages/vue/package.json` (sama), update `CHANGELOG.md`.
+2. Commit, buat GitHub Release dengan tag `vX.Y.Z`.
+3. Workflow **Release** mem-publish ke npm (butuh secret `NPM_TOKEN`). Docs ter-deploy otomatis ke GitHub Pages setiap push ke `main`.
+
+## Lisensi
+
+MIT

@@ -1,0 +1,9 @@
+node_modules
+dist
+.nuxt
+.output
+.vitepress/cache
+.vitepress/dist
+*.log
+.DS_Store
+.env

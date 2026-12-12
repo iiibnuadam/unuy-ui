@@ -1,0 +1,1174 @@
+[
+  {
+    "name": "accordion",
+    "group": "ui",
+    "path": "accordion",
+    "components": [
+      "Accordion",
+      "AccordionContent",
+      "AccordionItem",
+      "AccordionTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "alert",
+    "group": "ui",
+    "path": "alert",
+    "components": [
+      "Alert",
+      "AlertDescription",
+      "AlertTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "alert-dialog",
+    "group": "ui",
+    "path": "alert-dialog",
+    "components": [
+      "AlertDialog",
+      "AlertDialogAction",
+      "AlertDialogCancel",
+      "AlertDialogContent",
+      "AlertDialogDescription",
+      "AlertDialogFooter",
+      "AlertDialogHeader",
+      "AlertDialogTitle",
+      "AlertDialogTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "app-logo",
+    "group": "ui",
+    "path": "app-logo",
+    "components": [
+      "AppLogo"
+    ],
+    "composables": []
+  },
+  {
+    "name": "aspect-ratio",
+    "group": "ui",
+    "path": "aspect-ratio",
+    "components": [
+      "AspectRatio"
+    ],
+    "composables": []
+  },
+  {
+    "name": "attachment",
+    "group": "ui",
+    "path": "attachment",
+    "components": [
+      "Attachment",
+      "AttachmentAction",
+      "AttachmentActions",
+      "AttachmentContent",
+      "AttachmentDescription",
+      "AttachmentGroup",
+      "AttachmentMedia",
+      "AttachmentTitle",
+      "AttachmentTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "avatar",
+    "group": "ui",
+    "path": "avatar",
+    "components": [
+      "Avatar",
+      "AvatarFallback",
+      "AvatarImage"
+    ],
+    "composables": []
+  },
+  {
+    "name": "avatar-group",
+    "group": "ui",
+    "path": "avatar-group",
+    "components": [
+      "AvatarGroup"
+    ],
+    "composables": []
+  },
+  {
+    "name": "badge",
+    "group": "ui",
+    "path": "badge",
+    "components": [
+      "Badge"
+    ],
+    "composables": []
+  },
+  {
+    "name": "blockquote",
+    "group": "ui",
+    "path": "blockquote",
+    "components": [
+      "Blockquote"
+    ],
+    "composables": []
+  },
+  {
+    "name": "breadcrumb",
+    "group": "ui",
+    "path": "breadcrumb",
+    "components": [
+      "Breadcrumb",
+      "BreadcrumbEllipsis",
+      "BreadcrumbItem",
+      "BreadcrumbLink",
+      "BreadcrumbList",
+      "BreadcrumbPage",
+      "BreadcrumbSeparator"
+    ],
+    "composables": []
+  },
+  {
+    "name": "bubble",
+    "group": "ui",
+    "path": "bubble",
+    "components": [
+      "Bubble",
+      "BubbleContent",
+      "BubbleGroup",
+      "BubbleReactions"
+    ],
+    "composables": []
+  },
+  {
+    "name": "button",
+    "group": "ui",
+    "path": "button",
+    "components": [
+      "Button"
+    ],
+    "composables": []
+  },
+  {
+    "name": "button-group",
+    "group": "ui",
+    "path": "button-group",
+    "components": [
+      "ButtonGroup",
+      "ButtonGroupSeparator",
+      "ButtonGroupText"
+    ],
+    "composables": []
+  },
+  {
+    "name": "calendar",
+    "group": "ui",
+    "path": "calendar",
+    "components": [
+      "Calendar",
+      "CalendarCell",
+      "CalendarCellTrigger",
+      "CalendarGrid",
+      "CalendarGridBody",
+      "CalendarGridHead",
+      "CalendarGridRow",
+      "CalendarHeadCell",
+      "CalendarHeader",
+      "CalendarHeading",
+      "CalendarNextButton",
+      "CalendarPrevButton"
+    ],
+    "composables": []
+  },
+  {
+    "name": "card",
+    "group": "ui",
+    "path": "card",
+    "components": [
+      "Card",
+      "CardAction",
+      "CardContent",
+      "CardDescription",
+      "CardFooter",
+      "CardHeader",
+      "CardTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "carousel",
+    "group": "ui",
+    "path": "carousel",
+    "components": [
+      "Carousel",
+      "CarouselContent",
+      "CarouselItem",
+      "CarouselNext",
+      "CarouselPrevious"
+    ],
+    "composables": [
+      "useCarousel"
+    ]
+  },
+  {
+    "name": "chart",
+    "group": "ui",
+    "path": "chart",
+    "components": [
+      "ChartContainer",
+      "ChartLegendContent",
+      "ChartTooltipContent"
+    ],
+    "composables": []
+  },
+  {
+    "name": "chat-widget",
+    "group": "ui",
+    "path": "chat-widget",
+    "components": [
+      "ChatWidget"
+    ],
+    "composables": []
+  },
+  {
+    "name": "checkbox",
+    "group": "ui",
+    "path": "checkbox",
+    "components": [
+      "Checkbox"
+    ],
+    "composables": []
+  },
+  {
+    "name": "code-block",
+    "group": "ui",
+    "path": "code-block",
+    "components": [
+      "CodeBlock",
+      "CodeBlockActions",
+      "CodeBlockContent",
+      "CodeBlockCopyButton",
+      "CodeBlockFooter",
+      "CodeBlockHeader",
+      "CodeBlockLine",
+      "CodeBlockTitle",
+      "CodeBlockToken"
+    ],
+    "composables": [
+      "useHighlightedCode"
+    ]
+  },
+  {
+    "name": "collapsible",
+    "group": "ui",
+    "path": "collapsible",
+    "components": [
+      "Collapsible",
+      "CollapsibleContent",
+      "CollapsibleTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "combobox",
+    "group": "ui",
+    "path": "combobox",
+    "components": [
+      "Combobox",
+      "ComboboxAnchor",
+      "ComboboxEmpty",
+      "ComboboxGroup",
+      "ComboboxInput",
+      "ComboboxItem",
+      "ComboboxItemIndicator",
+      "ComboboxList",
+      "ComboboxSeparator",
+      "ComboboxTrigger",
+      "ComboboxViewport"
+    ],
+    "composables": []
+  },
+  {
+    "name": "command",
+    "group": "ui",
+    "path": "command",
+    "components": [
+      "Command",
+      "CommandDialog",
+      "CommandEmpty",
+      "CommandGroup",
+      "CommandInput",
+      "CommandItem",
+      "CommandList",
+      "CommandSeparator",
+      "CommandShortcut"
+    ],
+    "composables": []
+  },
+  {
+    "name": "command-palette",
+    "group": "ui",
+    "path": "command-palette",
+    "components": [
+      "CommandPalette"
+    ],
+    "composables": []
+  },
+  {
+    "name": "confirm-dialog",
+    "group": "ui",
+    "path": "confirm-dialog",
+    "components": [
+      "ConfirmDialogProvider"
+    ],
+    "composables": [
+      "useConfirm"
+    ]
+  },
+  {
+    "name": "context-menu",
+    "group": "ui",
+    "path": "context-menu",
+    "components": [
+      "ContextMenu",
+      "ContextMenuCheckboxItem",
+      "ContextMenuContent",
+      "ContextMenuGroup",
+      "ContextMenuItem",
+      "ContextMenuLabel",
+      "ContextMenuRadioGroup",
+      "ContextMenuRadioItem",
+      "ContextMenuSeparator",
+      "ContextMenuShortcut",
+      "ContextMenuSub",
+      "ContextMenuSubContent",
+      "ContextMenuSubTrigger",
+      "ContextMenuTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "data-table",
+    "group": "ui",
+    "path": "data-table",
+    "components": [
+      "DataTable"
+    ],
+    "composables": []
+  },
+  {
+    "name": "date-picker",
+    "group": "ui",
+    "path": "date-picker",
+    "components": [
+      "DatePicker"
+    ],
+    "composables": []
+  },
+  {
+    "name": "device",
+    "group": "ui",
+    "path": "device",
+    "components": [
+      "DesktopDevice",
+      "MobileDevice"
+    ],
+    "composables": []
+  },
+  {
+    "name": "dialog",
+    "group": "ui",
+    "path": "dialog",
+    "components": [
+      "Dialog",
+      "DialogClose",
+      "DialogContent",
+      "DialogDescription",
+      "DialogFooter",
+      "DialogHeader",
+      "DialogOverlay",
+      "DialogScrollContent",
+      "DialogTitle",
+      "DialogTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "drawer",
+    "group": "ui",
+    "path": "drawer",
+    "components": [
+      "Drawer",
+      "DrawerClose",
+      "DrawerContent",
+      "DrawerDescription",
+      "DrawerFooter",
+      "DrawerHeader",
+      "DrawerOverlay",
+      "DrawerTitle",
+      "DrawerTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "dropdown-menu",
+    "group": "ui",
+    "path": "dropdown-menu",
+    "components": [
+      "DropdownMenu",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuContent",
+      "DropdownMenuGroup",
+      "DropdownMenuItem",
+      "DropdownMenuLabel",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuSub",
+      "DropdownMenuSubContent",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "dynamic-form",
+    "group": "ui",
+    "path": "dynamic-form",
+    "components": [
+      "DynamicForm"
+    ],
+    "composables": []
+  },
+  {
+    "name": "empty",
+    "group": "ui",
+    "path": "empty",
+    "components": [
+      "Empty",
+      "EmptyContent",
+      "EmptyDescription",
+      "EmptyHeader",
+      "EmptyMedia",
+      "EmptyTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "empty-state",
+    "group": "ui",
+    "path": "empty-state",
+    "components": [
+      "EmptyState"
+    ],
+    "composables": []
+  },
+  {
+    "name": "field",
+    "group": "ui",
+    "path": "field",
+    "components": [
+      "Field",
+      "FieldContent",
+      "FieldDescription",
+      "FieldError",
+      "FieldGroup",
+      "FieldLabel",
+      "FieldLegend",
+      "FieldSeparator",
+      "FieldSet",
+      "FieldTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "file-upload",
+    "group": "ui",
+    "path": "file-upload",
+    "components": [
+      "FileUpload"
+    ],
+    "composables": []
+  },
+  {
+    "name": "form",
+    "group": "ui",
+    "path": "form",
+    "components": [
+      "FormControl",
+      "FormDescription",
+      "FormItem",
+      "FormLabel",
+      "FormMessage"
+    ],
+    "composables": []
+  },
+  {
+    "name": "header-detail",
+    "group": "ui",
+    "path": "header-detail",
+    "components": [
+      "HeaderDetail"
+    ],
+    "composables": []
+  },
+  {
+    "name": "hover-card",
+    "group": "ui",
+    "path": "hover-card",
+    "components": [
+      "HoverCard",
+      "HoverCardContent",
+      "HoverCardTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "input",
+    "group": "ui",
+    "path": "input",
+    "components": [
+      "Input"
+    ],
+    "composables": []
+  },
+  {
+    "name": "input-group",
+    "group": "ui",
+    "path": "input-group",
+    "components": [
+      "InputGroup",
+      "InputGroupAddon",
+      "InputGroupButton",
+      "InputGroupInput",
+      "InputGroupText",
+      "InputGroupTextarea"
+    ],
+    "composables": []
+  },
+  {
+    "name": "input-otp",
+    "group": "ui",
+    "path": "input-otp",
+    "components": [
+      "InputOTP",
+      "InputOTPGroup",
+      "InputOTPSeparator",
+      "InputOTPSlot"
+    ],
+    "composables": []
+  },
+  {
+    "name": "item",
+    "group": "ui",
+    "path": "item",
+    "components": [
+      "Item",
+      "ItemActions",
+      "ItemContent",
+      "ItemDescription",
+      "ItemFooter",
+      "ItemGroup",
+      "ItemHeader",
+      "ItemMedia",
+      "ItemSeparator",
+      "ItemTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "kbd",
+    "group": "ui",
+    "path": "kbd",
+    "components": [
+      "Kbd",
+      "KbdGroup"
+    ],
+    "composables": []
+  },
+  {
+    "name": "label",
+    "group": "ui",
+    "path": "label",
+    "components": [
+      "Label"
+    ],
+    "composables": []
+  },
+  {
+    "name": "marker",
+    "group": "ui",
+    "path": "marker",
+    "components": [
+      "Marker",
+      "MarkerContent",
+      "MarkerIcon"
+    ],
+    "composables": []
+  },
+  {
+    "name": "menubar",
+    "group": "ui",
+    "path": "menubar",
+    "components": [
+      "Menubar",
+      "MenubarCheckboxItem",
+      "MenubarContent",
+      "MenubarGroup",
+      "MenubarItem",
+      "MenubarLabel",
+      "MenubarMenu",
+      "MenubarRadioGroup",
+      "MenubarRadioItem",
+      "MenubarSeparator",
+      "MenubarShortcut",
+      "MenubarSub",
+      "MenubarSubContent",
+      "MenubarSubTrigger",
+      "MenubarTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "message",
+    "group": "ui",
+    "path": "message",
+    "components": [
+      "Message",
+      "MessageAvatar",
+      "MessageContent",
+      "MessageFooter",
+      "MessageGroup",
+      "MessageHeader"
+    ],
+    "composables": []
+  },
+  {
+    "name": "message-scroller",
+    "group": "ui",
+    "path": "message-scroller",
+    "components": [
+      "MessageScroller",
+      "MessageScrollerButton",
+      "MessageScrollerContent",
+      "MessageScrollerItem",
+      "MessageScrollerProvider",
+      "MessageScrollerViewport"
+    ],
+    "composables": [
+      "useMessageScroller",
+      "useMessageScrollerScrollable",
+      "useMessageScrollerVisibility"
+    ]
+  },
+  {
+    "name": "multi-select",
+    "group": "ui",
+    "path": "multi-select",
+    "components": [
+      "MultiSelect"
+    ],
+    "composables": []
+  },
+  {
+    "name": "native-select",
+    "group": "ui",
+    "path": "native-select",
+    "components": [
+      "NativeSelect",
+      "NativeSelectOptGroup",
+      "NativeSelectOption"
+    ],
+    "composables": []
+  },
+  {
+    "name": "navigation-menu",
+    "group": "ui",
+    "path": "navigation-menu",
+    "components": [
+      "NavigationMenu",
+      "NavigationMenuContent",
+      "NavigationMenuIndicator",
+      "NavigationMenuItem",
+      "NavigationMenuLink",
+      "NavigationMenuList",
+      "NavigationMenuTrigger",
+      "NavigationMenuViewport"
+    ],
+    "composables": []
+  },
+  {
+    "name": "number-field",
+    "group": "ui",
+    "path": "number-field",
+    "components": [
+      "NumberField",
+      "NumberFieldContent",
+      "NumberFieldDecrement",
+      "NumberFieldIncrement",
+      "NumberFieldInput"
+    ],
+    "composables": []
+  },
+  {
+    "name": "page-header",
+    "group": "ui",
+    "path": "page-header",
+    "components": [
+      "PageHeader"
+    ],
+    "composables": []
+  },
+  {
+    "name": "pagination",
+    "group": "ui",
+    "path": "pagination",
+    "components": [
+      "Pagination",
+      "PaginationContent",
+      "PaginationEllipsis",
+      "PaginationFirst",
+      "PaginationItem",
+      "PaginationLast",
+      "PaginationNext",
+      "PaginationPrevious"
+    ],
+    "composables": []
+  },
+  {
+    "name": "pin-input",
+    "group": "ui",
+    "path": "pin-input",
+    "components": [
+      "PinInput",
+      "PinInputGroup",
+      "PinInputSeparator",
+      "PinInputSlot"
+    ],
+    "composables": []
+  },
+  {
+    "name": "popover",
+    "group": "ui",
+    "path": "popover",
+    "components": [
+      "Popover",
+      "PopoverAnchor",
+      "PopoverContent",
+      "PopoverTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "progress",
+    "group": "ui",
+    "path": "progress",
+    "components": [
+      "Progress"
+    ],
+    "composables": []
+  },
+  {
+    "name": "questionnaire",
+    "group": "ui",
+    "path": "questionnaire",
+    "components": [
+      "Questionnaire",
+      "QuestionnaireActions",
+      "QuestionnaireChoice",
+      "QuestionnaireChoiceDescription",
+      "QuestionnaireChoices",
+      "QuestionnaireDescription",
+      "QuestionnaireError",
+      "QuestionnaireInput",
+      "QuestionnaireItem",
+      "QuestionnaireNext",
+      "QuestionnairePrevious",
+      "QuestionnaireProgress",
+      "QuestionnaireSkip",
+      "QuestionnaireSubmit",
+      "QuestionnaireTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "radio-group",
+    "group": "ui",
+    "path": "radio-group",
+    "components": [
+      "RadioGroup",
+      "RadioGroupItem"
+    ],
+    "composables": []
+  },
+  {
+    "name": "range-calendar",
+    "group": "ui",
+    "path": "range-calendar",
+    "components": [
+      "RangeCalendar",
+      "RangeCalendarCell",
+      "RangeCalendarCellTrigger",
+      "RangeCalendarGrid",
+      "RangeCalendarGridBody",
+      "RangeCalendarGridHead",
+      "RangeCalendarGridRow",
+      "RangeCalendarHeadCell",
+      "RangeCalendarHeader",
+      "RangeCalendarHeading",
+      "RangeCalendarNextButton",
+      "RangeCalendarPrevButton"
+    ],
+    "composables": []
+  },
+  {
+    "name": "resizable",
+    "group": "ui",
+    "path": "resizable",
+    "components": [
+      "ResizableHandle",
+      "ResizablePanel",
+      "ResizablePanelGroup"
+    ],
+    "composables": []
+  },
+  {
+    "name": "rich-text-editor",
+    "group": "ui",
+    "path": "rich-text-editor",
+    "components": [
+      "RichTextEditor"
+    ],
+    "composables": []
+  },
+  {
+    "name": "row-actions",
+    "group": "ui",
+    "path": "row-actions",
+    "components": [
+      "RowActions"
+    ],
+    "composables": []
+  },
+  {
+    "name": "scroll-area",
+    "group": "ui",
+    "path": "scroll-area",
+    "components": [
+      "ScrollArea",
+      "ScrollBar"
+    ],
+    "composables": []
+  },
+  {
+    "name": "search-input",
+    "group": "ui",
+    "path": "search-input",
+    "components": [
+      "SearchInput"
+    ],
+    "composables": []
+  },
+  {
+    "name": "select",
+    "group": "ui",
+    "path": "select",
+    "components": [
+      "Select",
+      "SelectContent",
+      "SelectGroup",
+      "SelectItem",
+      "SelectItemText",
+      "SelectLabel",
+      "SelectScrollDownButton",
+      "SelectScrollUpButton",
+      "SelectSeparator",
+      "SelectTrigger",
+      "SelectValue"
+    ],
+    "composables": []
+  },
+  {
+    "name": "separator",
+    "group": "ui",
+    "path": "separator",
+    "components": [
+      "Separator"
+    ],
+    "composables": []
+  },
+  {
+    "name": "sheet",
+    "group": "ui",
+    "path": "sheet",
+    "components": [
+      "Sheet",
+      "SheetClose",
+      "SheetContent",
+      "SheetDescription",
+      "SheetFooter",
+      "SheetHeader",
+      "SheetTitle",
+      "SheetTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "sidebar",
+    "group": "ui",
+    "path": "sidebar",
+    "components": [
+      "Sidebar",
+      "SidebarContent",
+      "SidebarFooter",
+      "SidebarGroup",
+      "SidebarGroupAction",
+      "SidebarGroupContent",
+      "SidebarGroupLabel",
+      "SidebarHeader",
+      "SidebarInput",
+      "SidebarInset",
+      "SidebarMenu",
+      "SidebarMenuAction",
+      "SidebarMenuBadge",
+      "SidebarMenuButton",
+      "SidebarMenuItem",
+      "SidebarMenuSkeleton",
+      "SidebarMenuSub",
+      "SidebarMenuSubButton",
+      "SidebarMenuSubItem",
+      "SidebarProvider",
+      "SidebarRail",
+      "SidebarSeparator",
+      "SidebarTrigger"
+    ],
+    "composables": [
+      "useSidebar"
+    ]
+  },
+  {
+    "name": "skeleton",
+    "group": "ui",
+    "path": "skeleton",
+    "components": [
+      "Skeleton"
+    ],
+    "composables": []
+  },
+  {
+    "name": "slider",
+    "group": "ui",
+    "path": "slider",
+    "components": [
+      "Slider"
+    ],
+    "composables": []
+  },
+  {
+    "name": "sonner",
+    "group": "ui",
+    "path": "sonner",
+    "components": [
+      "Toaster"
+    ],
+    "composables": [
+      "toast"
+    ]
+  },
+  {
+    "name": "spinner",
+    "group": "ui",
+    "path": "spinner",
+    "components": [
+      "Spinner"
+    ],
+    "composables": []
+  },
+  {
+    "name": "stat-card",
+    "group": "ui",
+    "path": "stat-card",
+    "components": [
+      "StatCard"
+    ],
+    "composables": []
+  },
+  {
+    "name": "stepper",
+    "group": "ui",
+    "path": "stepper",
+    "components": [
+      "Stepper",
+      "StepperDescription",
+      "StepperIndicator",
+      "StepperItem",
+      "StepperSeparator",
+      "StepperTitle",
+      "StepperTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "switch",
+    "group": "ui",
+    "path": "switch",
+    "components": [
+      "Switch"
+    ],
+    "composables": []
+  },
+  {
+    "name": "table",
+    "group": "ui",
+    "path": "table",
+    "components": [
+      "Table",
+      "TableBody",
+      "TableCaption",
+      "TableCell",
+      "TableEmpty",
+      "TableFooter",
+      "TableHead",
+      "TableHeader",
+      "TableRow"
+    ],
+    "composables": []
+  },
+  {
+    "name": "tabs",
+    "group": "ui",
+    "path": "tabs",
+    "components": [
+      "Tabs",
+      "TabsContent",
+      "TabsList",
+      "TabsTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "tags-input",
+    "group": "ui",
+    "path": "tags-input",
+    "components": [
+      "TagsInput",
+      "TagsInputInput",
+      "TagsInputItem",
+      "TagsInputItemDelete",
+      "TagsInputItemText"
+    ],
+    "composables": []
+  },
+  {
+    "name": "textarea",
+    "group": "ui",
+    "path": "textarea",
+    "components": [
+      "Textarea"
+    ],
+    "composables": []
+  },
+  {
+    "name": "toggle",
+    "group": "ui",
+    "path": "toggle",
+    "components": [
+      "Toggle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "toggle-group",
+    "group": "ui",
+    "path": "toggle-group",
+    "components": [
+      "ToggleGroup",
+      "ToggleGroupItem"
+    ],
+    "composables": []
+  },
+  {
+    "name": "tooltip",
+    "group": "ui",
+    "path": "tooltip",
+    "components": [
+      "Tooltip",
+      "TooltipContent",
+      "TooltipProvider",
+      "TooltipTrigger"
+    ],
+    "composables": []
+  },
+  {
+    "name": "trace",
+    "group": "ui",
+    "path": "trace",
+    "components": [
+      "Trace",
+      "TraceCollapsible",
+      "TraceCollapsibleContent",
+      "TraceCollapsibleTrigger",
+      "TraceDescription",
+      "TraceIcon",
+      "TraceLine",
+      "TraceTitle"
+    ],
+    "composables": []
+  },
+  {
+    "name": "app-shell",
+    "group": "blocks",
+    "path": "blocks/app-shell",
+    "components": [
+      "AppBreadcrumb",
+      "AppNavbar",
+      "AppShell",
+      "AppSidebar"
+    ],
+    "composables": []
+  },
+  {
+    "name": "auth",
+    "group": "blocks",
+    "path": "blocks/auth",
+    "components": [
+      "AuthHeading",
+      "AuthLayout",
+      "ForgotPasswordForm",
+      "LoginForm",
+      "ModuleSelector",
+      "OtpForm",
+      "ResetPasswordForm"
+    ],
+    "composables": []
+  },
+  {
+    "name": "error-page",
+    "group": "blocks",
+    "path": "blocks/error-page",
+    "components": [
+      "ErrorPage"
+    ],
+    "composables": []
+  },
+  {
+    "name": "landing",
+    "group": "blocks",
+    "path": "blocks/landing",
+    "components": [
+      "ContactSection",
+      "CtaSection",
+      "FaqSection",
+      "FeatureGrid",
+      "HeroSection",
+      "LandingFooter",
+      "LandingNavbar",
+      "LandingSection",
+      "LogoCloud",
+      "PricingSection",
+      "StatsSection",
+      "TestimonialSection"
+    ],
+    "composables": []
+  }
+]

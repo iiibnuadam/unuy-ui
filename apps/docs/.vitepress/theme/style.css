@@ -1,0 +1,29 @@
+/* Tailwind without preflight so VitePress keeps its own typography. */
+@import "tailwindcss/theme.css" layer(theme);
+/* Unlayered so utilities beat VitePress's unlayered element resets. */
+@import "tailwindcss/utilities.css";
+@import "@unuy/vue/style.css";
+@source "../../";
+
+:root {
+  --vp-c-brand-1: var(--unu-700);
+  --vp-c-brand-2: var(--unu-600);
+  --vp-c-brand-3: var(--unu-600);
+  --vp-c-brand-soft: color-mix(in oklab, var(--unu-600) 14%, transparent);
+}
+.dark {
+  --vp-c-brand-1: var(--unu-400);
+  --vp-c-brand-2: var(--unu-500);
+  --vp-c-brand-3: var(--unu-600);
+}
+
+/* Demos opt out of .vp-doc typography (class vp-raw) and get a minimal preflight. */
+@layer base {
+  .unu-demo, .unu-demo *, [data-reka-popper-content-wrapper] *, [role="dialog"] * { box-sizing: border-box; }
+  .unu-demo { font-size: 14px; line-height: 1.5; }
+  .unu-demo :where(p, h1, h2, h3, ul, ol, li, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
+  .unu-demo :where(ul, ol) { list-style: none; }
+  .unu-demo :where(a) { color: inherit; text-decoration: none; font-weight: inherit; }
+  .unu-demo :where(table) { display: table; margin: 0; border-collapse: collapse; }
+  .unu-demo :where(tr, th, td) { border: 0; background: none; }
+}
