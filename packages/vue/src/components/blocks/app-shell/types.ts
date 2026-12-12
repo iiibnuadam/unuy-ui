@@ -37,7 +37,23 @@ export function linkProps(link: LinkComponent, to?: string): Record<string, unkn
   return link === "a" ? { href: to } : { to }
 }
 
-export function isActive(item: NavItem, path: string): boolean {
-  if (item.to && (path === item.to || (item.to !== "/" && path.startsWith(`${item.to}/`)))) return true
-  return !!item.children?.some(c => isActive(c, path))
+function matches(to: string | undefined, path: string): to is string {
+  return !!to && (path === to || (to !== "/" && path.startsWith(`${to}/`)))
+}
+
+/** The nav `to` that best matches `path`: the longest one, so `/dashboard` isn't active on `/dashboard/students`. */
+export function activePath(nav: NavGroup[], path: string): string | undefined {
+  let best: string | undefined
+  const walk = (items: NavItem[]) => items.forEach((i) => {
+    if (matches(i.to, path) && i.to.length > (best?.length ?? -1)) best = i.to
+    if (i.children) walk(i.children)
+  })
+  nav.forEach(g => walk(g.items))
+  return best
+}
+
+/** `active` is the result of `activePath`. */
+export function isActive(item: NavItem, active: string | undefined): boolean {
+  if (item.to && item.to === active) return true
+  return !!item.children?.some(c => isActive(c, active))
 }

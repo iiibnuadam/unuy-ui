@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -12,7 +11,7 @@ import {
 import { CircleHelp, Trash2, TriangleAlert } from "@lucide/vue"
 import { cn } from "cn"
 import { computed } from "vue"
-import { buttonVariants } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { confirmState } from "./useConfirm"
 
 const tone = computed(() => ({
@@ -44,12 +43,10 @@ function close(value: boolean) {
         <AlertDialogCancel :class="buttonVariants({ variant: 'outline', size: 'sm' })" @click="close(false)">
           {{ confirmState.cancelText ?? "Batal" }}
         </AlertDialogCancel>
-        <AlertDialogAction
-          :class="buttonVariants({ variant: confirmState.variant === 'destructive' ? 'destructive' : 'default', size: 'sm' })"
-          @click="close(true)"
-        >
+        <!-- Not AlertDialogAction: it closes first, and update:open would resolve false before this click runs. -->
+        <Button :variant="confirmState.variant === 'destructive' ? 'destructive' : 'default'" size="sm" @click="close(true)">
           {{ confirmState.confirmText ?? "Ya, lanjutkan" }}
-        </AlertDialogAction>
+        </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

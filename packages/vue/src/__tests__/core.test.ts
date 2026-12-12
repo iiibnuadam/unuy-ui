@@ -1,21 +1,34 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { isActive } from '../components/blocks/app-shell/types'
+import { activePath, isActive } from '../components/blocks/app-shell/types'
 import { DataTable } from '../components/ui/data-table'
+import { DynamicForm } from '../components/ui/dynamic-form'
+import { ConfirmDialogProvider } from '../components/ui/confirm-dialog'
 import { confirmState, useConfirm } from '../components/ui/confirm-dialog/useConfirm'
 import { ListEditor } from '../components/ui/list-editor'
 import { PasswordInput } from '../components/ui/password-input'
 import { Rating } from '../components/ui/rating'
 import manifest from '../manifest.json'
 
-describe('isActive', () => {
-  it('matches exact path, nested path and children, but not prefixes of other words', () => {
-    expect(isActive({ title: 'a', to: '/students' }, '/students')).toBe(true)
-    expect(isActive({ title: 'a', to: '/students' }, '/students/12')).toBe(true)
-    expect(isActive({ title: 'a', to: '/students' }, '/students-archive')).toBe(false)
-    expect(isActive({ title: 'home', to: '/' }, '/students')).toBe(false)
-    expect(isActive({ title: 'p', children: [{ title: 'c', to: '/courses/rpkps' }] }, '/courses/rpkps')).toBe(true)
+describe('activePath / isActive', () => {
+  const nav = [{ items: [
+    { title: 'Dashboard', to: '/dashboard' },
+    { title: 'Mahasiswa', to: '/dashboard/students' },
+    { title: 'Arsip', to: '/students' },
+    { title: 'Kuliah', children: [{ title: 'RPKPS', to: '/courses/rpkps' }] },
+  ] }]
+  const active = (path: string) => activePath(nav, path)
+
+  it('picks the longest matching path, so a parent route is not active on its child', () => {
+    expect(active('/dashboard')).toBe('/dashboard')
+    expect(active('/dashboard/students/12')).toBe('/dashboard/students')
+    expect(isActive(nav[0]!.items[0]!, active('/dashboard/students'))).toBe(false)
+  })
+
+  it('ignores prefixes of other words and activates parents of an active child', () => {
+    expect(active('/students-archive')).toBeUndefined()
+    expect(isActive(nav[0]!.items[3]!, active('/courses/rpkps'))).toBe(true)
   })
 })
 
@@ -108,5 +121,29 @@ describe('form helpers', () => {
     expect(w.props('modelValue')).toBe(3)
     await w.findAll('input')[2]!.trigger('click')
     expect(w.props('modelValue')).toBe(0)
+  })
+})
+
+describe('DynamicForm', () => {
+  it('shows initial values in text inputs and submits edits', async () => {
+    const w = mount(DynamicForm, { props: { fields: [{ name: 'nim', type: 'text', label: 'NIM' }], initialValues: { nim: '22010001' } } })
+    const input = w.find('input#nim')
+    expect((input.element as HTMLInputElement).value).toBe('22010001')
+    await input.setValue('22010002')
+    await w.find('form').trigger('submit')
+    await new Promise(r => setTimeout(r, 10))
+    expect(w.emitted('submit')?.[0]?.[0]).toEqual({ nim: '22010002' })
+  })
+})
+
+describe('ConfirmDialogProvider', () => {
+  it('resolves true when the confirm button is clicked', async () => {
+    const w = mount(ConfirmDialogProvider, { attachTo: document.body })
+    const answer = useConfirm()({ title: 'Hapus?', confirmText: 'Hapus' })
+    await new Promise(r => setTimeout(r, 50))
+    const btn = [...document.querySelectorAll('button')].find(b => b.textContent?.trim() === 'Hapus')!
+    btn.click()
+    expect(await answer).toBe(true)
+    w.unmount()
   })
 })

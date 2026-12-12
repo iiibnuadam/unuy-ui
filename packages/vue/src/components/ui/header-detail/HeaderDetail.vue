@@ -49,7 +49,7 @@ defineEmits<{ back: [] }>()
           <slot />
         </div>
       </div>
-      <div v-if="$slots.actions" class="flex flex-wrap gap-2">
+      <div v-if="$slots.actions" class="text-foreground flex flex-wrap gap-2">
         <slot name="actions" />
       </div>
     </div>

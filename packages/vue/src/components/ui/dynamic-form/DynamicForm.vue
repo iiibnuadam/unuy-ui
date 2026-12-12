@@ -5,6 +5,7 @@ import type { FieldConfig } from "./types"
 import { toTypedSchema } from "@vee-validate/zod"
 import { cn } from "cn"
 import { Field as VeeField, useForm } from "vee-validate"
+import { defineAsyncComponent } from "vue"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { DatePicker } from "@/components/ui/date-picker"
@@ -13,10 +14,12 @@ import { FileUpload } from "@/components/ui/file-upload"
 import { Input } from "@/components/ui/input"
 import { MultiSelect } from "@/components/ui/multi-select"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { RichTextEditor } from "@/components/ui/rich-text-editor"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+
+// TipTap is ~400 KB: load it only when a form has a richtext field.
+const RichTextEditor = defineAsyncComponent(() => import("@/components/ui/rich-text-editor/RichTextEditor.vue"))
 
 const props = withDefaults(defineProps<{
   fields: FieldConfig[]
@@ -61,7 +64,7 @@ defineExpose({ form })
             <FieldLabel v-if="f.label && f.type !== 'checkbox' && f.type !== 'switch'" :for="f.name">{{ f.label }}</FieldLabel>
 
             <slot v-if="f.type === 'custom'" :name="`field-${f.name}`" :field="field" :value="value" :handle-change="handleChange" :errors="errors" />
-            <Textarea v-else-if="f.type === 'textarea'" :id="f.name" v-bind="field" :rows="f.rows ?? 4" :placeholder="f.placeholder" :disabled="f.disabled" :aria-invalid="!!errors.length" />
+            <Textarea v-else-if="f.type === 'textarea'" :id="f.name" :name="field.name" :model-value="value ?? ''" :rows="f.rows ?? 4" :placeholder="f.placeholder" :disabled="f.disabled" :aria-invalid="!!errors.length" @update:model-value="handleChange" @blur="field.onBlur" />
             <Select v-else-if="f.type === 'select'" :model-value="value" :disabled="f.disabled" @update:model-value="handleChange">
               <SelectTrigger :id="f.name" class="w-full" :aria-invalid="!!errors.length"><SelectValue :placeholder="f.placeholder ?? 'Pilih...'" /></SelectTrigger>
               <SelectContent>
@@ -81,7 +84,7 @@ defineExpose({ form })
             <DatePicker v-else-if="f.type === 'date'" :model-value="value" :placeholder="f.placeholder" :disabled="f.disabled" @update:model-value="handleChange" />
             <FileUpload v-else-if="f.type === 'file'" :model-value="value ?? []" :accept="f.accept" :multiple="f.multiple" :disabled="f.disabled" @update:model-value="handleChange" />
             <RichTextEditor v-else-if="f.type === 'richtext'" :model-value="value ?? ''" :placeholder="f.placeholder" :disabled="f.disabled" @update:model-value="handleChange" />
-            <Input v-else :id="f.name" v-bind="field" :type="f.type" :placeholder="f.placeholder" :disabled="f.disabled" :aria-invalid="!!errors.length" />
+            <Input v-else :id="f.name" :name="field.name" :model-value="value ?? ''" :type="f.type" :placeholder="f.placeholder" :disabled="f.disabled" :aria-invalid="!!errors.length" @update:model-value="handleChange" @blur="field.onBlur" />
 
             <FieldDescription v-if="f.description">{{ f.description }}</FieldDescription>
             <FieldError v-if="errors.length">{{ errors[0] }}</FieldError>

@@ -199,7 +199,7 @@ function pinClass(column: Column<TData, unknown>, head = false) {
                 <ArrowDown v-else-if="header.column.getIsSorted() === 'desc'" class="size-3.5" />
                 <ChevronsUpDown v-else class="size-3.5 opacity-40" />
               </button>
-              <FlexRender v-else-if="!header.isPlaceholder" :render="header.column.columnDef.header" :props="header.getContext()" />
+              <FlexRender v-else-if="!header.isPlaceholder && header.column.columnDef.header !== ''" :render="header.column.columnDef.header" :props="header.getContext()" />
             </TableHead>
           </TableRow>
         </TableHeader>
