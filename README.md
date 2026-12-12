@@ -64,7 +64,7 @@ Menambah komponen: lihat [AGENTS.md](./AGENTS.md#menambah-komponen).
 ## Rilis
 
 1. Naikkan `version` di `packages/tokens/package.json` dan `packages/vue/package.json` (sama), update `CHANGELOG.md`.
-2. Commit, buat GitHub Release dengan tag `vX.Y.Z`.
+2. Commit, lalu `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 3. Workflow **Release** mem-publish ke npm (butuh secret `NPM_TOKEN`). Docs ter-deploy otomatis ke GitHub Pages setiap push ke `main`.
 
 ## Lisensi

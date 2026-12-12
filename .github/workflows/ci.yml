@@ -12,10 +12,10 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @unuy/vue build
       - run: pnpm --filter @unuy/vue typecheck
       - run: pnpm --filter @unuy/vue test
-      - run: pnpm --filter @unuy/vue build
       - run: pnpm --filter unu-nuxt-starter build
       - run: pnpm --filter unu-vue-starter build
       - run: pnpm --filter docs build

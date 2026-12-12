@@ -1,9 +1,9 @@
-# Publish to npm when a GitHub release is published (tag vX.Y.Z).
+# Publish to npm when a version tag is pushed:  git tag v0.1.0 && git push origin v0.1.0
 # Needs the NPM_TOKEN repository secret (an npm automation token with publish rights to @unuy).
 name: Release
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm, registry-url: 'https://registry.npmjs.org' }
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Check tag matches package versions
         run: |
           TAG="${GITHUB_REF_NAME#v}"
