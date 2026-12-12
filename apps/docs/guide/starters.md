@@ -1,6 +1,22 @@
 # Starter / Boilerplate
 
-Dua starter kosong siap pakai. Keduanya sudah berisi: tema UNU, layout dashboard (sidebar + navbar + breadcrumb + ⌘K), layout auth, halaman login, halaman error, toast, dialog konfirmasi, dan `AGENTS.md`.
+Dua starter yang langsung jalan, bukan template kosong. Keduanya berisi aplikasi contoh **Data Mahasiswa** yang lengkap, jadi pola yang biasa dipakai sudah ada contohnya dan tinggal ditiru:
+
+| Fitur | Contoh di starter |
+|---|---|
+| Login + proteksi halaman | halaman login, sesi (token + user), redirect ke `/login?redirect=…`, logout |
+| Layout | dashboard (sidebar + navbar + breadcrumb + ⌘K), auth, halaman error |
+| Dashboard | 4 `StatCard` + tabel "Baru ditambahkan" |
+| CRUD list | filter prodi, pencarian (debounce), pagination dari server, loading / error / kosong / tidak ditemukan |
+| Tambah & ubah | dialog `DynamicForm` + validasi zod |
+| Hapus | `useConfirm` → toast → refresh tabel |
+| Detail | `HeaderDetail` + tabs (Biodata / Riwayat dengan `Timeline`) |
+| Pengaturan | `SettingsLayout` + `SettingsRow` + `Switch` |
+| API | satu pintu (base URL, token, error toast, 401 → logout) + **mock API** supaya jalan tanpa backend |
+
+::: tip Login demo
+Email apa saja, password **`unu`**.
+:::
 
 ## Nuxt 4
 
@@ -9,22 +25,216 @@ npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
 cd my-app && pnpm install && pnpm dev
 ```
 
+### Struktur folder
+
 ```
-app/
-├─ app.vue              # Toaster + ConfirmDialogProvider
-├─ app.config.ts        # nama aplikasi + menu sidebar
-├─ assets/css/main.css  # Tailwind + @unuy/vue/style.css
-├─ layouts/
-│  ├─ dashboard.vue     # <UiAppShell>
-│  └─ auth.vue          # <UiAuthLayout>
-├─ pages/
-│  ├─ login.vue
-│  └─ dashboard/index.vue
-└─ error.vue            # <UiErrorPage>
-AGENTS.md               # aturan untuk AI agent
+my-app/
+├─ app/                              # kode frontend (Nuxt 4 srcDir)
+│  ├─ app.vue                        # root: <NuxtLayout> + Toaster + ConfirmDialogProvider
+│  ├─ app.config.ts                  # nama aplikasi + menu sidebar
+│  ├─ error.vue                      # halaman 404 / 500 (<UiErrorPage>)
+│  ├─ assets/css/main.css            # Tailwind v4 + @unuy/vue/style.css
+│  │
+│  ├─ layouts/
+│  │  ├─ dashboard.vue               # <UiAppShell>: sidebar, navbar, breadcrumb, menu user + logout
+│  │  └─ auth.vue                    # <UiAuthLayout>: panel hijau + form
+│  │
+│  ├─ middleware/
+│  │  └─ auth.global.ts              # belum login → /login?redirect=…  (lewati: definePageMeta({ public: true }))
+│  │
+│  ├─ composables/                   # auto-import
+│  │  ├─ useAuth.ts                  # token + user di cookie, login(), logout(), loggedIn
+│  │  ├─ useApi.ts                   # $fetch + base URL + Bearer token + toast error + 401 → logout
+│  │  └─ useStudentApi.ts            # list / get / create / update / remove → satu fungsi per endpoint
+│  │
+│  ├─ components/
+│  │  └─ students/
+│  │     └─ FormDialog.vue           # dialog tambah/ubah → dipakai sebagai <StudentsFormDialog>
+│  │
+│  ├─ utils/
+│  │  └─ format.ts                   # formatDate(), formatNumber() (id-ID), auto-import
+│  │
+│  └─ pages/                         # URL = path file
+│     ├─ index.vue                   # /                → redirect ke /dashboard
+│     ├─ login.vue                   # /login           → layout auth, public
+│     └─ dashboard/
+│        ├─ index.vue                # /dashboard       → StatCard + tabel terbaru
+│        ├─ settings.vue             # /dashboard/settings
+│        └─ students/
+│           ├─ index.vue             # /dashboard/students     → list + filter + CRUD
+│           └─ [id].vue              # /dashboard/students/12  → detail
+│
+├─ shared/                           # auto-import di app/ DAN server/
+│  ├─ types/
+│  │  ├─ api.ts                      # Paginated<T>, Breadcrumb, AuthUser
+│  │  └─ student.ts                  # Student, StudentInput, StudentQuery
+│  └─ utils/
+│     └─ student.ts                  # PRODI, STATUS (label + warna badge), studentSchema (zod)
+│
+├─ server/                           # MOCK API — hapus kalau sudah ada backend
+│  ├─ utils/db.ts                    # data di memori (36 mahasiswa), reset saat restart
+│  └─ api/
+│     ├─ auth/login.post.ts          # POST /api/auth/login
+│     ├─ stats.get.ts                # GET  /api/stats
+│     └─ students/
+│        ├─ index.get.ts             # GET    /api/students?page&pageSize&q&prodi
+│        ├─ index.post.ts            # POST   /api/students
+│        ├─ [id].get.ts              # GET    /api/students/:id
+│        ├─ [id].put.ts              # PUT    /api/students/:id
+│        └─ [id].delete.ts           # DELETE /api/students/:id
+│
+├─ nuxt.config.ts                    # modul @unuy/vue/nuxt, titleTemplate, runtimeConfig.public.apiBase
+├─ index.d.ts                        # tipe definePageMeta: breadcrumbs, public
+├─ .env.example                      # NUXT_PUBLIC_API_BASE
+├─ AGENTS.md                         # aturan untuk AI agent (CLAUDE.md menunjuk ke sini)
+└─ package.json
 ```
 
-Menambah halaman: buat `app/pages/dashboard/xxx.vue` dengan `definePageMeta({ layout: 'dashboard', breadcrumbs: [...] })`, lalu tambahkan menunya di `app/app.config.ts`.
+### Alur login
+
+1. `middleware/auth.global.ts` jalan sebelum setiap halaman. Kalau belum ada token, user diarahkan ke `/login?redirect=/halaman-tujuan`.
+2. `pages/login.vue` memanggil `useAuth().login()`, yang mengirim `POST /api/auth/login`. Token dan user disimpan di cookie, jadi sesi tetap ada setelah reload dan tetap terbaca saat SSR.
+3. Setelah login, user dikembalikan ke `redirect`, atau ke `/dashboard` kalau tidak ada.
+4. Menu user di navbar memanggil `logout()`. Response `401` dari API juga otomatis logout (lihat `useApi`).
+
+```ts
+// pages/login.vue
+await login({ email, password })
+await navigateTo((route.query.redirect as string) || '/dashboard')
+
+// halaman yang tidak perlu login
+definePageMeta({ layout: 'auth', public: true })
+```
+
+### Lapisan API
+
+Semua request lewat `useApi()`, jadi base URL, token, dan error ditangani di satu tempat. Halaman tidak menulis URL sendiri; mereka memanggil fungsi per endpoint:
+
+```ts
+// composables/useStudentApi.ts
+export function useStudentApi() {
+  const api = useApi()
+  return {
+    list: (query: StudentQuery) => api<Paginated<Student>>('/students', { query }),
+    get: (id: number) => api<Student>(`/students/${id}`),
+    create: (body: StudentInput) => api<Student>('/students', { method: 'POST', body }),
+    update: (id: number, body: StudentInput) => api<Student>(`/students/${id}`, { method: 'PUT', body }),
+    remove: (id: number) => api(`/students/${id}`, { method: 'DELETE' }),
+  }
+}
+```
+
+Di halaman, `useAsyncData` + `watch` akan fetch ulang setiap kali filter berubah:
+
+```ts
+// pages/dashboard/students/index.vue
+const page = ref(1)
+const q = ref('')
+const { data, pending, error, refresh } = await useAsyncData(
+  'students',
+  () => api.list({ page: page.value, pageSize: 10, q: q.value }),
+  { watch: [page, q] },
+)
+```
+
+```vue
+<UiDataTable
+  v-model:page="page" manual
+  :columns="columns" :data="data?.data ?? []" :total="data?.total ?? 0"
+  :loading="pending" :error="error?.message" :search-active="!!q"
+  @retry="refresh"
+/>
+```
+
+### Pindah ke backend asli
+
+1. Isi `.env`:
+   ```bash
+   NUXT_PUBLIC_API_BASE=https://api.unu-jogja.ac.id/v1
+   ```
+2. Pastikan endpoint backend mengikuti bentuk yang sama: list mengembalikan `{ data, total }`, dan error mengembalikan `{ message }`. Kalau berbeda, cukup ubah `useStudentApi.ts`; halaman tidak perlu disentuh.
+3. Hapus folder `server/` (mock).
+
+### Contoh: menambah modul baru (Dosen)
+
+**1. Tipe + skema** di `shared/` (auto-import di frontend dan mock server):
+
+```ts
+// shared/types/lecturer.ts
+export interface Lecturer { id: number, nidn: string, name: string, prodi: string }
+export type LecturerInput = Omit<Lecturer, 'id'>
+```
+
+```ts
+// shared/utils/lecturer.ts
+import { z } from 'zod'
+export const lecturerSchema = z.object({
+  nidn: z.string().regex(/^\d{10}$/, 'NIDN harus 10 digit'),
+  name: z.string().min(3),
+  prodi: z.enum(PRODI),
+})
+```
+
+**2. Fungsi API**:
+
+```ts
+// app/composables/useLecturerApi.ts
+export function useLecturerApi() {
+  const api = useApi()
+  return {
+    list: (query: { page?: number, q?: string }) => api<Paginated<Lecturer>>('/lecturers', { query }),
+    create: (body: LecturerInput) => api<Lecturer>('/lecturers', { method: 'POST', body }),
+  }
+}
+```
+
+**3. Halaman**: salin `pages/dashboard/students/index.vue` ke `pages/dashboard/lecturers/index.vue`, lalu ganti kolom dan API-nya:
+
+```vue
+<script setup lang="ts">
+import type { ColumnDef } from '@unuy/vue/data-table'
+import { Plus, UserRound } from '@lucide/vue'
+
+definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: 'Akademik' }, { title: 'Dosen' }] })
+
+const api = useLecturerApi()
+const page = ref(1)
+const q = ref('')
+const { data, pending, error, refresh } = await useAsyncData('lecturers', () => api.list({ page: page.value, q: q.value }), { watch: [page, q] })
+
+const columns: ColumnDef<Lecturer>[] = [
+  { accessorKey: 'nidn', header: 'NIDN' },
+  { accessorKey: 'name', header: 'Nama' },
+  { accessorKey: 'prodi', header: 'Program Studi' },
+]
+</script>
+
+<template>
+  <UiPageHeader title="Dosen" description="Kelola data dosen" :icon="UserRound">
+    <template #actions><UiButton><Plus /> Tambah</UiButton></template>
+  </UiPageHeader>
+  <UiSearchInput v-model="q" :debounce="300" class="mb-4" />
+  <UiDataTable v-model:page="page" manual :columns="columns" :data="data?.data ?? []" :total="data?.total ?? 0"
+               :loading="pending" :error="error?.message" :search-active="!!q" @retry="refresh" />
+</template>
+```
+
+**4. Menu**: tambahkan item di `app/app.config.ts`. Item aktif mengikuti URL, termasuk halaman turunan seperti `/dashboard/lecturers/5`.
+
+```ts
+{ label: 'Akademik', items: [
+  { title: 'Mahasiswa', to: '/dashboard/students', icon: GraduationCap },
+  { title: 'Dosen', to: '/dashboard/lecturers', icon: UserRound },
+] },
+```
+
+**5. (Opsional) Mock**: tambahkan `server/api/lecturers/index.get.ts`. Langkah ini bisa dilewati kalau backend sudah ada.
+
+::: tip Konvensi Nuxt yang sering bikin bingung
+- Komponen di `components/students/FormDialog.vue` dipakai sebagai `<StudentsFormDialog>` (nama folder + nama file).
+- Komponen UNUY UI di template ditulis `<UiButton>`, tapi di `h()` (sel tabel) harus di-import: `import { Badge } from '@unuy/vue/badge'`.
+- `breadcrumbs` diisi di `definePageMeta` masing-masing halaman, dan layout membacanya dari `route.meta`.
+:::
 
 ## Vue 3 + Vite
 
@@ -33,18 +243,104 @@ npx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
 cd my-app && pnpm install && pnpm dev
 ```
 
+Isinya aplikasi yang sama, tanpa SSR dan tanpa auto-import: semua komponen di-import manual dari `@unuy/vue/<nama>`.
+
+### Struktur folder
+
 ```
-src/
-├─ main.ts            # router
-├─ App.vue            # pilih layout dari route.meta.layout
-├─ nav.ts             # nama aplikasi + menu sidebar
-├─ layouts/           # DashboardLayout, AuthLayout
-└─ pages/             # LoginPage, DashboardPage, NotFoundPage
+my-app/
+├─ src/
+│  ├─ main.ts                        # createApp + router
+│  ├─ App.vue                        # pilih layout dari route.meta.layout + Toaster + ConfirmDialogProvider
+│  ├─ router.ts                      # semua route + meta (layout, breadcrumbs, public, title) + auth guard
+│  ├─ nav.ts                         # nama aplikasi + menu sidebar
+│  ├─ assets/main.css                # Tailwind v4 + @unuy/vue/style.css
+│  │
+│  ├─ layouts/
+│  │  ├─ DashboardLayout.vue         # <AppShell>: sidebar, navbar, breadcrumb, menu user + logout
+│  │  └─ AuthLayout.vue              # <AuthLayout>
+│  │
+│  ├─ api/
+│  │  ├─ client.ts                   # api(): base URL, token, JSON, toast error, 401 → logout
+│  │  ├─ students.ts                 # studentApi.list / get / create / update / remove / stats
+│  │  └─ mock.ts                     # backend palsu di memori; dipakai kalau VITE_API_BASE kosong
+│  │
+│  ├─ composables/
+│  │  ├─ useAuth.ts                  # token + user di localStorage, login(), logout(), loggedIn
+│  │  └─ useAsync.ts                 # { data, loading, error, refresh } + fetch ulang saat filter berubah
+│  │
+│  ├─ components/
+│  │  └─ students/
+│  │     └─ StudentFormDialog.vue    # dialog tambah/ubah (DynamicForm + zod)
+│  │
+│  ├─ types/index.ts                 # Student, StudentInput, Paginated<T>, AuthUser, Breadcrumb
+│  ├─ utils/
+│  │  ├─ student.ts                  # PRODI, STUDENT_STATUS, studentSchema (zod)
+│  │  └─ format.ts                   # formatDate(), formatNumber()
+│  │
+│  └─ pages/
+│     ├─ LoginPage.vue               # /login
+│     ├─ DashboardPage.vue           # /dashboard
+│     ├─ SettingsPage.vue            # /settings
+│     ├─ NotFoundPage.vue            # 404
+│     └─ students/
+│        ├─ StudentListPage.vue      # /students
+│        └─ StudentDetailPage.vue    # /students/:id
+│
+├─ vite.config.ts                    # plugin vue + tailwind, alias @ → src
+├─ .env.example                      # VITE_API_BASE
+├─ AGENTS.md
+└─ package.json
 ```
+
+### Route + auth guard
+
+```ts
+// src/router.ts
+{ path: '/students', component: () => import('@/pages/students/StudentListPage.vue'),
+  meta: { title: 'Mahasiswa', breadcrumbs: [{ title: 'Akademik' }, { title: 'Mahasiswa' }] } },
+{ path: '/login', component: () => import('@/pages/LoginPage.vue'),
+  meta: { layout: 'auth', public: true } },
+
+router.beforeEach((to) => {
+  if (!to.meta.public && !useAuth().loggedIn.value) return { path: '/login', query: { redirect: to.fullPath } }
+})
+```
+
+### Fetch data di halaman
+
+Vue tidak punya `useAsyncData`, jadi starter menyertakan `useAsync` (sekitar 30 baris). Composable ini menangani loading, error, fetch ulang saat filter berubah, dan mengabaikan response lama:
+
+```ts
+const page = ref(1)
+const q = ref('')
+const { data, loading, error, refresh } = useAsync(
+  () => studentApi.list({ page: page.value, q: q.value }),
+  [page, q], // fetch ulang saat ini berubah
+)
+```
+
+### Pindah ke backend asli
+
+```bash
+# .env
+VITE_API_BASE=https://api.unu-jogja.ac.id/v1
+```
+
+Setelah itu hapus `src/api/mock.ts` beserta baris `mockApi` di `client.ts`. Kalau bentuk response backend berbeda, sesuaikan di `src/api/students.ts`.
+
+### Menambah modul baru
+
+Langkahnya sama dengan Nuxt, dengan lokasi file berikut:
+- tipe di `src/types/`
+- fungsi API di `src/api/lecturers.ts`
+- halaman di `src/pages/lecturers/`
+- route di `src/router.ts`
+- menu di `src/nav.ts`
 
 ## Halaman siap copy
 
-Halaman lengkap (CRUD list, detail, dashboard, landing page) ada di [Templates](/templates/). Copy file-nya ke `pages/`.
+Halaman lengkap lain (landing page, kampus, editor) ada di [Templates](/templates/).
 
 ## Mengubah project lama
 

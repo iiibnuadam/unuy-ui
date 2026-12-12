@@ -8,5 +8,9 @@ export default defineNuxtConfig({
   unu: { prefix: 'Ui' },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
-  app: { head: { htmlAttrs: { lang: 'id' } } },
+  app: { head: { htmlAttrs: { lang: 'id' }, titleTemplate: '%s · Nama Aplikasi' } },
+  runtimeConfig: {
+    // Override with NUXT_PUBLIC_API_BASE in .env. "/api" = the mock API in server/api.
+    public: { apiBase: '/api' },
+  },
 })

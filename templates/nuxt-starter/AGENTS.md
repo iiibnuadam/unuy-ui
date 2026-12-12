@@ -62,6 +62,14 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 11. UI copy in Indonesian.
 
 ## Project conventions
-- Nuxt: pages in `app/pages`, `definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: '…' }] })`; sidebar menu in `app/app.config.ts`.
+Follow the Mahasiswa example (`students`) when adding a module. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+- **Types + zod schema** in `shared/types/<x>.ts` and `shared/utils/<x>.ts` (auto-imported in app and server).
+- **API calls** only through `useApi()`; one composable per resource, e.g. `app/composables/useStudentApi.ts` (`list/get/create/update/remove`). Pages never write URLs.
+- **Pages** in `app/pages/dashboard/<x>/index.vue` (list) and `[id].vue` (detail): `definePageMeta({ layout: 'dashboard', breadcrumbs: [...] })`, data via `useAsyncData(key, fn, { watch: [filters] })`.
+- **Sidebar menu** in `app/app.config.ts`.
+- **Auth:** `useAuth()` (cookie session). `middleware/auth.global.ts` protects every page; public pages set `definePageMeta({ public: true })`.
+- **Mock API** lives in `server/api` + `server/utils/db.ts`. With a real backend set `NUXT_PUBLIC_API_BASE` and delete `server/`.
+- Components in `app/components/<dir>/<Name>.vue` are named `<DirName>` (e.g. `students/FormDialog.vue` → `<StudentsFormDialog>`).
+- In `h()` (table cells) import components from the package: `import { Badge } from '@unuy/vue/badge'`. `<UiBadge>` only works in templates.
 - Use `NuxtLink` for internal links; pass it to blocks via `:link="NuxtLink"` (from `#components`).
 - SSR-safe: no `window`/`document` at module scope.

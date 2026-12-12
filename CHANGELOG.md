@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Fix `useConfirm`: clicking the confirm button resolved `false` (the dialog closed before the click handler ran), so confirmed actions never ran.
+- Fix `DynamicForm`: `initialValues` were not shown in text, number, email and textarea fields, so edit forms opened empty.
+- Fix `AppSidebar`: only the most specific menu item is active (`/dashboard` is no longer highlighted on `/dashboard/students`). New helper `activePath(nav, path)`.
+- Fix `HeaderDetail`: outline buttons in the `actions` slot were white on white.
+- Fix `DataTable`: a column with `header: ''` caused an SSR hydration mismatch.
+- `DynamicForm` loads the rich-text editor (TipTap, ~400 KB) only when a form has a `richtext` field.
+- Starters: both are now a working Data Mahasiswa app (login + auth guard, dashboard, CRUD list, detail, settings, API layer with a mock backend). The docs show the full folder tree and how to add a module.
+
 ## 0.2.0
 
 - `DataTable`: freeze columns left/right (`pin`), row selection (`selectable`, `rowKey`, v-model `selection`), v-model `columnVisibility`, `maxHeight` with sticky header, `dense`, `striped`.

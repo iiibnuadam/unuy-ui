@@ -62,6 +62,13 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 11. UI copy in Indonesian.
 
 ## Project conventions
-- Pages in `src/pages`, routes in `src/main.ts` (`meta: { layout, breadcrumbs }`); sidebar menu in `src/nav.ts`.
+Follow the Mahasiswa example (`students`) when adding a module. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+- **Types** in `src/types/`, constants + zod schema in `src/utils/<x>.ts`.
+- **API calls** only through `api()` in `src/api/client.ts`; one file per resource, e.g. `src/api/students.ts` (`list/get/create/update/remove`). Pages never write URLs.
+- **Mock API** in `src/api/mock.ts`, used while `VITE_API_BASE` is empty. With a real backend set `VITE_API_BASE` and delete the mock.
+- **Pages** in `src/pages/<x>/`; data via `useAsync(fn, [filters])` (`src/composables/useAsync.ts`).
+- **Routes** in `src/router.ts` with `meta: { title, breadcrumbs, layout?, public? }`; the guard redirects guests to `/login?redirect=…`.
+- **Sidebar menu** in `src/nav.ts`.
+- **Auth:** `useAuth()` (`src/composables/useAuth.ts`, localStorage session).
+- Import every component: `import { Button } from '@unuy/vue/button'`. Alias `@` = `src`.
 - Use `RouterLink` for internal links; pass it to blocks via `:link="RouterLink"`.
-

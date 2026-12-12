@@ -1,21 +1,22 @@
 <script setup lang="ts">
 import type { LoginPayload } from '@unuy/vue/blocks/auth'
 
-definePageMeta({ layout: 'auth' })
+definePageMeta({ layout: 'auth', public: true })
 
+const { login } = useAuth()
+const route = useRoute()
 const loading = ref(false)
 const error = ref<string | null>(null)
 
-async function login(payload: LoginPayload) {
+async function submit(payload: LoginPayload) {
   loading.value = true
   error.value = null
   try {
-    // TODO: call your auth API with payload.email / payload.password
-    await new Promise(r => setTimeout(r, 500))
-    await navigateTo('/dashboard')
+    await login({ email: payload.email, password: payload.password })
+    await navigateTo((route.query.redirect as string) || '/dashboard')
   }
-  catch (e) {
-    error.value = e instanceof Error ? e.message : 'Gagal masuk'
+  catch (e: any) {
+    error.value = e?.data?.message ?? 'Gagal masuk'
   }
   finally {
     loading.value = false
@@ -24,5 +25,11 @@ async function login(payload: LoginPayload) {
 </script>
 
 <template>
-  <UiLoginForm :loading="loading" :error="error" sso-label="Masuk dengan SSO UNU" @submit="login" @sso="navigateTo('/sso', { external: true })" />
+  <UiLoginForm
+    :loading="loading"
+    :error="error"
+    description="Demo: email apa saja, password &quot;unu&quot;."
+    forgot-href="#"
+    @submit="submit"
+  />
 </template>

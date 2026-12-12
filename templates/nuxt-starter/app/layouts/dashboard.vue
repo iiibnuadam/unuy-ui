@@ -3,14 +3,9 @@ import { NuxtLink } from '#components'
 
 const route = useRoute()
 const { app, nav } = useAppConfig()
-
-// Pages set breadcrumbs with: definePageMeta({ breadcrumbs: [{ title: 'Pengguna' }] })
-const breadcrumbs = computed(() => (route.meta.breadcrumbs as { title: string, to?: string }[] | undefined) ?? [])
-
-function logout() {
-  // TODO: clear session
-  navigateTo('/login')
-}
+const { user, logout } = useAuth()
+// Each page sets its own: definePageMeta({ breadcrumbs: [...] })
+const breadcrumbs = computed(() => route.meta.breadcrumbs ?? [])
 </script>
 
 <template>
@@ -20,7 +15,7 @@ function logout() {
     :app-name="app.name"
     :app-subtitle="app.subtitle"
     :breadcrumbs="breadcrumbs"
-    :user="{ name: 'Admin UNU', email: 'admin@unu-jogja.ac.id', role: 'Super Administrator' }"
+    :user="user ? { name: user.name, email: user.email, role: user.role } : undefined"
     :link="NuxtLink"
     :navigate="(to) => navigateTo(to)"
     @logout="logout"

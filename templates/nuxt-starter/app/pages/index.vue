@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// Landing page placeholder. Build it from the landing blocks:
-// <UiLandingNavbar>, <UiHeroSection>, <UiFeatureGrid>, <UiFaqSection>, <UiLandingFooter> …
-await navigateTo('/login', { replace: true })
+// "/" → dashboard (the auth middleware sends guests to /login).
+// Want a public landing page instead? Add definePageMeta({ public: true }) and build it from
+// <UiLandingNavbar>, <UiHeroSection>, <UiFeatureGrid> … or the campus blocks <UiCampusHero> …
+await navigateTo('/dashboard', { replace: true })
 </script>
 
 <template>

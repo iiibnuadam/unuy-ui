@@ -1,6 +1,9 @@
 declare module '#app' {
   interface PageMeta {
-    breadcrumbs?: { title: string, to?: string }[]
+    /** Static breadcrumbs for the dashboard layout. */
+    breadcrumbs?: Breadcrumb[]
+    /** Skip the auth middleware (login, landing page). */
+    public?: boolean
   }
 }
 export {}

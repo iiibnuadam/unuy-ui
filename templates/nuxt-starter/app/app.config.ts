@@ -1,20 +1,16 @@
-import { Home, Settings, Users } from '@lucide/vue'
 import type { NavGroup } from '@unuy/vue/blocks/app-shell'
+import { GraduationCap, Home, Settings } from '@lucide/vue'
 
 export default defineAppConfig({
   app: {
     name: 'Nama Aplikasi',
     subtitle: 'Universitas Nahdlatul Ulama Yogyakarta',
   },
-  // Sidebar menu. Items with `children` become collapsible sub-menus.
+  // Sidebar menu. `label` = group heading. Items with `children` become collapsible sub-menus.
+  // The active item follows the current URL (also for nested pages like /dashboard/students/12).
   nav: [
     { items: [{ title: 'Dashboard', to: '/dashboard', icon: Home }] },
-    {
-      label: 'Master Data',
-      items: [
-        { title: 'Pengguna', icon: Users, children: [{ title: 'Daftar Pengguna', to: '/dashboard/users' }] },
-      ],
-    },
-    { label: 'Pengaturan', items: [{ title: 'Pengaturan', to: '/dashboard/settings', icon: Settings }] },
+    { label: 'Akademik', items: [{ title: 'Mahasiswa', to: '/dashboard/students', icon: GraduationCap }] },
+    { label: 'Sistem', items: [{ title: 'Pengaturan', to: '/dashboard/settings', icon: Settings }] },
   ] satisfies NavGroup[],
 })
