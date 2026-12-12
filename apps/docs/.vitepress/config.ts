@@ -12,7 +12,11 @@ export default defineConfig({
   description: 'UI framework UNU untuk Vue & Nuxt — shadcn-vue yang disesuaikan dengan design system UNU, siap dipakai developer dan AI agent.',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['meta', { name: 'theme-color', content: '#16a34a' }]],
+  head: [
+    ['meta', { name: 'theme-color', content: '#16a34a' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap' }],
+  ],
   vite: {
     plugins: [tailwindcss()],
     ssr: { noExternal: ['@unuy/vue'] },
@@ -57,6 +61,8 @@ export default defineConfig({
             { text: 'App Shell', link: '/blocks/app-shell' },
             { text: 'Auth', link: '/blocks/auth' },
             { text: 'Landing', link: '/blocks/landing' },
+            { text: 'Landing Kampus', link: '/blocks/campus' },
+            { text: 'Settings', link: '/blocks/settings' },
             { text: 'Error Page', link: '/blocks/error-page' },
           ],
         },

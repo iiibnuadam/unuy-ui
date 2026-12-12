@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowLeft } from "@lucide/vue"
 import { computed } from "vue"
 import { Button } from "@/components/ui/button"
 
@@ -7,7 +8,10 @@ const props = withDefaults(defineProps<{
   title?: string
   description?: string
   homeHref?: string
-}>(), { code: 404, homeHref: "/" })
+  homeLabel?: string
+  /** Illustration URL; replaces the big code number. */
+  image?: string
+}>(), { code: 404, homeHref: "/", homeLabel: "Kembali ke beranda" })
 
 defineEmits<{ retry: [] }>()
 
@@ -23,13 +27,14 @@ const text = computed(() => copy[String(props.code)] ?? copy[500]!)
 
 <template>
   <main class="flex min-h-dvh flex-col items-center justify-center gap-6 p-6 text-center">
-    <p class="text-primary text-7xl font-semibold tabular-nums">{{ code }}</p>
+    <img v-if="image" :src="image" alt="" class="w-48 max-w-full">
+    <p v-else class="text-primary text-7xl font-semibold tabular-nums">{{ code }}</p>
     <div class="space-y-2">
       <h1 class="text-2xl font-semibold">{{ title ?? text[0] }}</h1>
       <p class="text-muted-foreground max-w-md">{{ description ?? text[1] }}</p>
     </div>
     <div class="flex flex-wrap justify-center gap-2">
-      <Button as="a" :href="homeHref">Kembali ke beranda</Button>
+      <Button as="a" :href="homeHref"><ArrowLeft /> {{ homeLabel }}</Button>
       <Button v-if="Number(code) >= 500" variant="outline" @click="$emit('retry')">Coba lagi</Button>
       <slot />
     </div>

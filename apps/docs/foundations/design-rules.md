@@ -2,6 +2,8 @@
 
 Ringkasan visual design system UNU. Komponen UNUY UI sudah mengikuti aturan ini — bagian ini untuk saat menulis layout & halaman sendiri.
 
+Sumber desain: Figma UNU, yang memakai kit [Preline UI](https://preline.co/) dengan token UNU (hijau UNU, Inter, ikon lucide). UNUY UI dibangun di atas shadcn-vue, tetapi ukuran dan bentuknya mengikuti Preline: kontrol setinggi 38 / 46 / 62px (`sm` / default / `lg`), radius `rounded-lg` untuk kontrol dan menu, `rounded-xl` untuk kartu dan modal, bayangan tipis `shadow-2xs`, header tabel huruf kapital kecil abu-abu. Saat menyalin pola dari Preline, ganti kelas warnanya dengan token (`bg-primary`, `text-muted-foreground`, `border-border`).
+
 ## Warna
 
 - **Hanya token.** `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-accent`. Lihat [Theming](/guide/theming).

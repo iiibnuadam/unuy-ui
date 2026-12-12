@@ -1138,7 +1138,27 @@
       "LoginForm",
       "ModuleSelector",
       "OtpForm",
-      "ResetPasswordForm"
+      "ResetPasswordForm",
+      "RoleSelector"
+    ],
+    "composables": []
+  },
+  {
+    "name": "campus",
+    "group": "blocks",
+    "path": "blocks/campus",
+    "components": [
+      "CampusFooter",
+      "CampusHero",
+      "CampusNavbar",
+      "CampusSection",
+      "ChecklistMedia",
+      "FeatureTiles",
+      "GalleryCarousel",
+      "ProgramCards",
+      "QuoteCarousel",
+      "StickyCta",
+      "WhatsAppFab"
     ],
     "composables": []
   },
@@ -1168,6 +1188,17 @@
       "PricingSection",
       "StatsSection",
       "TestimonialSection"
+    ],
+    "composables": []
+  },
+  {
+    "name": "settings",
+    "group": "blocks",
+    "path": "blocks/settings",
+    "components": [
+      "SettingsLayout",
+      "SettingsRow",
+      "SettingsSection"
     ],
     "composables": []
   }

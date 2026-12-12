@@ -9,9 +9,18 @@ async function remove() {
   if (await confirm({ title: 'Hapus mahasiswa?', description: 'Data yang dihapus tidak bisa dikembalikan.', confirmText: 'Hapus', variant: 'destructive' }))
     toast.success('Terhapus')
 }
+async function signOut() {
+  if (await confirm({ title: 'Keluar dari aplikasi?', description: 'Perubahan yang belum disimpan akan hilang.', confirmText: 'Keluar', variant: 'warning' }))
+    toast('Anda telah keluar')
+}
+async function ask() {
+  await confirm({ title: 'Kirim pengajuan?', description: 'Pengajuan akan diteruskan ke BAAK.', confirmText: 'Kirim' })
+}
 </script>
 
 <Demo center>
+  <UiButton variant="outline" @click="ask">Default</UiButton>
+  <UiButton variant="outline" @click="signOut">Warning</UiButton>
   <UiButton variant="destructive" @click="remove">Hapus</UiButton>
   <UiConfirmDialogProvider />
   <UiToaster />
@@ -43,4 +52,4 @@ async function remove(row: Student) {
 | `title` | — |
 | `description` | — |
 | `confirmText` / `cancelText` | `'Ya, lanjutkan'` / `'Batal'` |
-| `variant` | `'default' \| 'destructive'` |
+| `variant` | `'default' \| 'warning' \| 'destructive'` — ikon di lingkaran (gaya Preline); `destructive` juga membuat tombol konfirmasi merah |

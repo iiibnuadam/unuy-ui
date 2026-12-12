@@ -1,6 +1,25 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.2.0
+
+- `DataTable`: freeze columns left/right (`pin`), row selection (`selectable`, `rowKey`, v-model `selection`), v-model `columnVisibility`, `maxHeight` with sticky header, `dense`, `striped`.
+- New campus landing blocks in the style of the public UNU sites (web-unu, web-pmb, ortu-asuh): `CampusNavbar`, `CampusHero`, `CampusSection`, `FeatureTiles`, `ChecklistMedia`, `ProgramCards`, `QuoteCarousel`, `GalleryCarousel`, `CampusFooter`, `StickyCta`, `WhatsAppFab`.
+- `@unuy/tokens`: marketing palette `ink`, `ink-light`, `landing`, `gold-dark`, `straw`, and `font-display` (Philosopher).
+- `Button` variant `gold`. `Table` accepts `containerClass`.
+- Docs: a page with a live demo for every shadcn-vue component (65), campus landing demo, freeze-column demo.
+- Visual base aligned with the UNU Figma (Preline UI kit + UNU tokens): controls 46px tall (`Button`, `Input`, `Select`, `NativeSelect`, `NumberField`, `InputGroup`, `SearchInput`, `MultiSelect`) with `rounded-lg`; menus use `rounded-lg` items, uppercase section labels; table headers uppercase/muted with roomier cells; `Card` `shadow-2xs`; dialogs `rounded-xl`.
+- **Breaking (visual):** button sizes follow the Figma scale (`sm` 38px, `default` 46px, `lg` 62px, `xs` 28px; `icon*` match). Use `size="xs"` or `size="sm"` where a compact look is needed.
+- `Switch`: Preline size (44×24) by default, `size="sm"` for the old one, `icons` shows ✕/✓.
+- `ConfirmDialog`: centered layout with an icon circle; new `variant: 'warning'`.
+- `HeaderDetail`: `fields` info strip (status / URL / last update), `title` optional.
+- `AppShell`: navbar search box "Aksi Cepat ⌘K" on the left, breadcrumb moved into the page body, "Masuk sebagai" header in the user menu, new slots `sidebar-context`, `navbar-actions`, `user-menu`; active sub-menu item gets a left bar.
+- `@unuy/tokens` aligned with the Figma colors: `unu-*` = Tailwind green, `primary` #15803d (hover unu-800), text #1f2937, borders #e2e8f0, radius 8px.
+- `Badge` rewritten to the Figma spec: variants `default`, `soft`, `secondary`, `outline`, `destructive`, `success`, `warning`, `info`; `size: 'sm' | 'default' | 'lg'` (18/28/38px); `shape: 'rounded' | 'pill'`. **Breaking (visual):** the default badge is now 28px.
+- `DialogHeader` is centered (title + subtitle), as in the Figma form modals.
+- Auth: `AuthLayout variant="photo"` (full campus photo, welcome text in `#intro`, copyright footer) and new `RoleSelector` ("Pilih Hak Akses"). `ErrorPage` takes `image` and `homeLabel`.
+- New block `settings`: `SettingsLayout`, `SettingsSection`, `SettingsRow`.
+
+## 0.1.0
 
 First release of UNUY UI as an npm package (replaces the `unu-design-system` Nuxt layer).
 

@@ -47,6 +47,28 @@ describe('DataTable', () => {
     await nextTick()
     expect(w.findAll('tbody tr')).toHaveLength(2)
   })
+
+  it('freezes pinned columns with sticky offsets and adds a selection column', async () => {
+    const cols = [
+      { accessorKey: 'nim', header: 'NIM', size: 100 },
+      { accessorKey: 'name', header: 'Nama', size: 160 },
+      { accessorKey: 'prodi', header: 'Prodi' },
+      { id: 'actions', header: '', size: 50 },
+    ]
+    const data = [{ nim: 'a1', name: 'A', prodi: 'IF' }, { nim: 'b2', name: 'B', prodi: 'AK' }]
+    const w = mount(DataTable, { props: { columns: cols, data, pin: { left: ['nim', 'name'], right: ['actions'] }, selectable: true, rowKey: 'nim' } as any })
+    const cells = w.findAll('tbody tr')[0]!.findAll('td')
+    // select(40) | nim(100) | name(160) | prodi | actions
+    expect(cells[0]!.attributes('style')).toContain('left: 0px')
+    expect(cells[1]!.attributes('style')).toContain('left: 40px')
+    expect(cells[2]!.attributes('style')).toContain('left: 140px')
+    expect(cells[3]!.classes()).not.toContain('sticky')
+    expect(cells[4]!.attributes('style')).toContain('right: 0px')
+    expect(cells[4]!.classes()).toContain('sticky')
+
+    await w.findAll('tbody [role=checkbox]')[1]!.trigger('click')
+    expect(w.emitted('update:selection')?.at(-1)).toEqual([{ b2: true }])
+  })
 })
 
 describe('manifest', () => {

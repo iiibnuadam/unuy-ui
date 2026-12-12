@@ -9,16 +9,20 @@ import { badgeVariants } from "."
 
 const props = defineProps<PrimitiveProps & {
   variant?: BadgeVariants["variant"]
+  /** `sm` 18px · `default` 28px · `lg` 38px */
+  size?: BadgeVariants["size"]
+  /** `rounded` (6px) or `pill` */
+  shape?: BadgeVariants["shape"]
   class?: HTMLAttributes["class"]
 }>()
 
-const delegatedProps = reactiveOmit(props, "class")
+const delegatedProps = reactiveOmit(props, "class", "variant", "size", "shape")
 </script>
 
 <template>
   <Primitive
     data-slot="badge"
-    :class="cn(badgeVariants({ variant }), props.class)"
+    :class="cn(badgeVariants({ variant, size, shape }), props.class)"
     v-bind="delegatedProps"
   >
     <slot />

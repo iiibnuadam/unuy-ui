@@ -14,4 +14,4 @@ defineProps<{ error: NuxtError }>()
 </template>
 ```
 
-`code`: 401, 403, 404, 500, 503 punya teks bawaan; kode lain memakai teks 500. Props `title`, `description`, `homeHref` untuk mengganti. Tombol "Coba lagi" muncul untuk kode ≥ 500 (emit `retry`).
+`code`: 401, 403, 404, 500, 503 punya teks bawaan; kode lain memakai teks 500. Props `title`, `description`, `homeHref`, `homeLabel` untuk mengganti. `image` mengganti angka kode dengan ilustrasi (mis. halaman "Kendala Login"). Tombol "Coba lagi" muncul untuk kode ≥ 500 (emit `retry`).

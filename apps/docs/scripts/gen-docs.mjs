@@ -2,14 +2,58 @@
 // Components with a hand-written page in components/<name>.md link there; shadcn-vue
 // primitives without one link to the shadcn-vue docs (same API).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import base1 from './base-docs.mjs'
+import base2 from './base-docs-2.mjs'
 
 const manifest = JSON.parse(readFileSync(new URL('../../../packages/vue/src/manifest.json', import.meta.url), 'utf8'))
 const page = name => new URL(`../components/${name}.md`, import.meta.url)
 const title = name => name.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')
 
 const ui = manifest.filter(e => e.group === 'ui')
-const own = ui.filter(e => existsSync(page(e.name)))
-const base = ui.filter(e => !existsSync(page(e.name)))
+const baseDocs = { ...base1, ...base2 }
+const GEN = '<!-- AUTO-GENERATED from scripts/base-docs*.mjs — edit there -->'
+
+// Write a page for every base component (overwrites only pages this script made).
+for (const e of ui) {
+  const doc = baseDocs[e.name]
+  if (!doc) continue
+  const file = page(e.name)
+  if (existsSync(file) && !readFileSync(file, 'utf8').startsWith(GEN)) continue
+  const used = e.components.filter(c => new RegExp(`<Ui${c}[\\s/>]`).test(doc.demo))
+  const md = [
+    GEN,
+    '',
+    `# ${title(e.name)}`,
+    '',
+    doc.d,
+    '',
+    doc.s && doc.live !== false ? `<script setup>\n${doc.s}\n</script>\n` : '',
+    doc.live === false ? '' : `<Demo${doc.center ? ' center' : ''}>\n${doc.demo}\n</Demo>\n`,
+    '```vue',
+    ...(doc.s ? ['<script setup lang="ts">', doc.s, '</script>', '', '<template>', doc.demo, '</template>'] : [doc.demo]),
+    '```',
+    '',
+    doc.note ?? '',
+    '',
+    '## Import',
+    '',
+    'Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:',
+    '',
+    '```ts',
+    `import { ${(used.length ? used : e.components).map(c => c).join(', ')} } from '@unuy/vue/${e.name}'`,
+    '```',
+    '',
+    `Komponen: ${e.components.map(c => `\`Ui${c}\``).join(', ')}${e.composables.length ? ` · composable: ${e.composables.map(c => `\`${c}\``).join(', ')}` : ''}`,
+    '',
+    `API lengkap (props, events, slots) sama dengan [shadcn-vue ${title(e.name)}](https://www.shadcn-vue.com/docs/components/${e.name}); style sudah memakai token UNU.`,
+    '',
+  ].join('\n').replace(/\n{3,}/g, '\n\n')
+  writeFileSync(file, md)
+}
+
+const isBase = e => !!baseDocs[e.name]
+const own = ui.filter(e => !isBase(e) && existsSync(page(e.name)))
+const base = ui.filter(e => isBase(e) || !existsSync(page(e.name)))
 
 const row = e => {
   const link = existsSync(page(e.name)) ? `[${title(e.name)}](./${e.name})` : `[${title(e.name)}](https://www.shadcn-vue.com/docs/components/${e.name})`
@@ -36,7 +80,7 @@ ${own.map(row).join('\n')}
 
 ## Komponen dasar (shadcn-vue)
 
-API sama dengan shadcn-vue; style sudah memakai token UNU. Link mengarah ke dokumentasi shadcn-vue.
+API sama dengan shadcn-vue; style sudah memakai token UNU.
 
 | Komponen | Import | Tag |
 |---|---|---|
@@ -52,5 +96,6 @@ writeFileSync(new URL('../components/index.md', import.meta.url), md)
 writeFileSync(new URL('../components/sidebar.json', import.meta.url), JSON.stringify([
   { text: 'Komponen', items: [{ text: 'Semua komponen', link: '/components/' }] },
   { text: 'Komponen UNU', items: own.map(e => ({ text: title(e.name), link: `/components/${e.name}` })) },
+  { text: 'Komponen dasar', collapsed: false, items: base.filter(e => existsSync(page(e.name))).map(e => ({ text: title(e.name), link: `/components/${e.name}` })) },
 ], null, 2) + '\n')
 console.log(`gen-docs: ${own.length} documented, ${base.length} base`)

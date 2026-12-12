@@ -5,8 +5,8 @@ export interface ConfirmOptions {
   description?: string
   confirmText?: string
   cancelText?: string
-  /** `destructive` makes the confirm button red. */
-  variant?: "default" | "destructive"
+  /** Icon and color: `warning` (yellow ⚠), `destructive` (red, red confirm button). */
+  variant?: "default" | "warning" | "destructive"
 }
 
 interface ConfirmState extends ConfirmOptions {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 // Demo frame for the docs previews. In a real app this is layouts/dashboard.vue.
 import type { NavGroup } from '@unuy/vue/blocks/app-shell'
-import { BookOpen, Calendar, GraduationCap, Home, Settings, Users } from '@lucide/vue'
+import { BookOpen, Calendar, ChevronRight, Grip, GraduationCap, Home, Settings, Users } from '@lucide/vue'
 
-defineProps<{ path: string, breadcrumbs: { title: string, to?: string }[] }>()
+defineProps<{ path: string, breadcrumbs: { title: string, to?: string }[], context?: string }>()
 
 const nav: NavGroup[] = [
   { items: [{ title: 'Dashboard', to: '/dashboard', icon: Home }] },
@@ -32,6 +32,14 @@ const nav: NavGroup[] = [
     :user="{ name: 'Ahmad Fauzi', email: 'ahmad@unu-jogja.ac.id', role: 'Kaprodi Informatika' }"
     :navigate="() => {}"
   >
+    <template v-if="context" #sidebar-context>
+      <button type="button" class="hover:bg-muted flex w-full items-center justify-between rounded-lg border px-4 py-3 text-sm font-medium shadow-2xs">
+        {{ context }}<ChevronRight class="text-muted-foreground size-4" />
+      </button>
+    </template>
+    <template #navbar-actions>
+      <UiButton variant="ghost" size="icon" aria-label="Aplikasi lain"><Grip class="text-primary" /></UiButton>
+    </template>
     <slot />
   </UiAppShell>
   <UiConfirmDialogProvider />

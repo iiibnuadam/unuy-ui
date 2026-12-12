@@ -39,6 +39,9 @@ const { state } = useSidebar()
     <SidebarHeader class="h-16 justify-center border-b">
       <AppLogo :name="appName" :subtitle="appSubtitle" :src="logoSrc" :icon-only="state === 'collapsed'" />
     </SidebarHeader>
+    <div v-if="$slots.context && state !== 'collapsed'" class="border-b p-3">
+      <slot name="context" />
+    </div>
     <SidebarContent>
       <SidebarGroup v-for="(group, gi) in nav" :key="group.label ?? gi">
         <SidebarGroupLabel v-if="group.label" class="text-xs font-semibold tracking-wide uppercase">{{ group.label }}</SidebarGroupLabel>
@@ -56,7 +59,7 @@ const { state } = useSidebar()
                 <CollapsibleContent>
                   <SidebarMenuSub>
                     <SidebarMenuSubItem v-for="child in item.children" :key="child.title">
-                      <SidebarMenuSubButton as-child :is-active="isActive(child, currentPath)">
+                      <SidebarMenuSubButton as-child :is-active="isActive(child, currentPath)" class="relative data-[active=true]:before:bg-primary data-[active=true]:before:absolute data-[active=true]:before:left-2.5 data-[active=true]:before:h-4 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:pl-5">
                         <component :is="link" v-bind="linkProps(link, child.to)">
                           <span>{{ child.title }}</span>
                         </component>

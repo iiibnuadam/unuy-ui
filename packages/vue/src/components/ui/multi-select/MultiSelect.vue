@@ -71,7 +71,7 @@ function remove(value: string) {
         role="combobox"
         :aria-expanded="open"
         :disabled="disabled"
-        class="w-full min-h-9 px-3 py-1.5 text-sm bg-background border border-input rounded-lg shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 text-left cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+        class="w-full min-h-11.5 px-4 py-2 text-sm bg-background border border-input rounded-lg transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 text-left cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
       >
         <template v-if="modelValue.length === 0">
           <div class="flex items-center justify-between">

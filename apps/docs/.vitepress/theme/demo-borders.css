@@ -1,0 +1,3 @@
+/* VitePress resets borders to currentColor. Restore the token for demos and portals.
+   Imported before Tailwind utilities so `border-*` color utilities still win (same specificity, later). */
+.unu-demo, .unu-demo *, [data-reka-popper-content-wrapper] *, [role="dialog"] *, [role="alertdialog"] * { border-color: var(--color-border); }

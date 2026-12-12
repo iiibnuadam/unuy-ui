@@ -1,11 +1,12 @@
 <script setup lang="ts" generic="TData">
-import type { ColumnDef, SortingState } from "@tanstack/vue-table"
-import type { HTMLAttributes } from "vue"
+import type { Column, ColumnDef, ColumnPinningState, RowSelectionState, SortingState, VisibilityState } from "@tanstack/vue-table"
+import type { CSSProperties, HTMLAttributes } from "vue"
 import { FlexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useVueTable } from "@tanstack/vue-table"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "@lucide/vue"
 import { cn } from "cn"
-import { computed, ref } from "vue"
+import { computed, h, ref } from "vue"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { EmptyState } from "@/components/ui/empty-state"
 import {
   Pagination,
@@ -37,6 +38,21 @@ const props = withDefaults(defineProps<{
   emptyDescription?: string
   /** Hide the "Total N data" line and pagination. */
   hideFooter?: boolean
+  /**
+   * Freeze columns to the left or right edge while the table scrolls horizontally.
+   * Column ids (accessorKey or id). Give pinned columns a `size` so offsets line up.
+   */
+  pin?: ColumnPinningState
+  /** Adds a checkbox column (pinned left). Use with `v-model:selection`. */
+  selectable?: boolean
+  /** Row id for selection keys; defaults to the row index. */
+  rowKey?: keyof TData & string
+  /** Max height of the scroll area (e.g. `"420px"`); the header stays sticky. */
+  maxHeight?: string
+  /** Tighter rows. */
+  dense?: boolean
+  /** Zebra rows. */
+  striped?: boolean
   class?: HTMLAttributes["class"]
 }>(), { pageSize: 10 })
 
@@ -45,19 +61,57 @@ defineEmits<{ retry: [] }>()
 const page = defineModel<number>("page", { default: 1 })
 const sorting = defineModel<SortingState>("sorting", { default: () => [] })
 const localSorting = ref<SortingState>(sorting.value)
+/** Selected row ids → `true`. Rows: `data.filter(r => selection[r.id])`. */
+const selection = defineModel<RowSelectionState>("selection", { default: () => ({}) })
+/** Hidden columns: `{ email: false }`. */
+const columnVisibility = defineModel<VisibilityState>("columnVisibility", { default: () => ({}) })
+
+const selectColumn: ColumnDef<TData, any> = {
+  id: "__select",
+  size: 40,
+  enableSorting: false,
+  enableHiding: false,
+  header: ({ table }) => h(Checkbox, {
+    "modelValue": table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate"),
+    "aria-label": "Pilih semua",
+    "onUpdate:modelValue": (v: boolean | "indeterminate") => table.toggleAllPageRowsSelected(!!v),
+  }),
+  cell: ({ row }) => h(Checkbox, {
+    "modelValue": row.getIsSelected(),
+    "aria-label": "Pilih baris",
+    "onUpdate:modelValue": (v: boolean | "indeterminate") => row.toggleSelected(!!v),
+  }),
+}
+
+const allColumns = computed(() => props.selectable ? [selectColumn, ...props.columns] : props.columns)
+const pinning = computed<ColumnPinningState>(() => ({
+  left: [...(props.selectable ? ["__select"] : []), ...(props.pin?.left ?? [])],
+  right: props.pin?.right ?? [],
+}))
+
+function update<T>(u: T | ((old: T) => T), old: T): T {
+  return typeof u === "function" ? (u as (old: T) => T)(old) : u
+}
 
 const table = useVueTable({
   get data() { return props.data },
-  get columns() { return props.columns },
+  get columns() { return allColumns.value },
+  get enableRowSelection() { return props.selectable },
+  getRowId: (row, i) => (props.rowKey ? String(row[props.rowKey]) : String(i)),
   get manualPagination() { return props.manual },
   get manualSorting() { return props.manual },
   get pageCount() { return props.manual ? Math.ceil((props.total ?? 0) / props.pageSize) : undefined },
   state: {
     get sorting() { return localSorting.value },
     get pagination() { return { pageIndex: page.value - 1, pageSize: props.pageSize } },
+    get columnPinning() { return pinning.value },
+    get rowSelection() { return selection.value },
+    get columnVisibility() { return columnVisibility.value },
   },
+  onRowSelectionChange: u => (selection.value = update(u, selection.value)),
+  onColumnVisibilityChange: u => (columnVisibility.value = update(u, columnVisibility.value)),
   onSortingChange: (u) => {
-    localSorting.value = typeof u === "function" ? u(localSorting.value) : u
+    localSorting.value = update(u, localSorting.value)
     sorting.value = localSorting.value
     page.value = 1
   },
@@ -69,6 +123,34 @@ const table = useVueTable({
 const total = computed(() => props.manual ? (props.total ?? 0) : props.data.length)
 const rows = computed(() => table.getRowModel().rows)
 const isEmpty = computed(() => !props.loading && !props.error && rows.value.length === 0)
+const selectedCount = computed(() => Object.values(selection.value).filter(Boolean).length)
+const colCount = computed(() => table.getVisibleLeafColumns().length)
+
+function pinStyle(column: Column<TData, unknown>): CSSProperties | undefined {
+  const side = column.getIsPinned()
+  const size = column.getSize()
+  const width = side || size !== 150 ? `${size}px` : undefined
+  if (!side) return width ? { width } : undefined
+  return {
+    width,
+    minWidth: width,
+    maxWidth: width,
+    left: side === "left" ? `${column.getStart("left")}px` : undefined,
+    right: side === "right" ? `${column.getAfter("right")}px` : undefined,
+  }
+}
+
+function pinClass(column: Column<TData, unknown>, head = false) {
+  const side = column.getIsPinned()
+  if (!side) return undefined
+  return cn(
+    "sticky bg-card",
+    head ? "z-20" : "z-[1] group-hover/row:bg-muted group-data-[state=selected]/row:bg-muted",
+    !head && props.striped && "group-even/row:bg-[color-mix(in_oklch,var(--color-muted)_40%,var(--color-card))]",
+    side === "left" && column.getIsLastColumn("left") && "shadow-[6px_0_6px_-6px_rgb(0_0_0/0.15)]",
+    side === "right" && column.getIsFirstColumn("right") && "shadow-[-6px_0_6px_-6px_rgb(0_0_0/0.15)]",
+  )
+}
 </script>
 
 <template>
@@ -82,11 +164,20 @@ const isEmpty = computed(() => !props.loading && !props.error && rows.value.leng
       <slot name="empty" />
     </EmptyState>
 
-    <div v-else class="bg-card overflow-hidden rounded-lg border shadow-xs">
-      <Table>
+    <div
+      v-else
+      class="bg-card overflow-hidden rounded-lg border shadow-xs"
+      :style="maxHeight ? { '--dt-max-h': maxHeight } : undefined"
+    >
+      <Table :container-class="maxHeight && 'max-h-(--dt-max-h)'">
         <TableHeader class="bg-card sticky top-0 z-10 shadow-sm">
-          <TableRow v-for="group in table.getHeaderGroups()" :key="group.id">
-            <TableHead v-for="header in group.headers" :key="header.id" :style="{ width: header.getSize() !== 150 ? `${header.getSize()}px` : undefined }">
+          <TableRow v-for="group in table.getHeaderGroups()" :key="group.id" class="hover:bg-transparent">
+            <TableHead
+              v-for="header in group.headers"
+              :key="header.id"
+              :style="pinStyle(header.column)"
+              :class="cn(dense && 'h-8', pinClass(header.column, true))"
+            >
               <button
                 v-if="!header.isPlaceholder && header.column.getCanSort()"
                 type="button"
@@ -105,18 +196,28 @@ const isEmpty = computed(() => !props.loading && !props.error && rows.value.leng
         <TableBody>
           <template v-if="loading">
             <TableRow v-for="i in Math.min(pageSize, 5)" :key="`s${i}`">
-              <TableCell v-for="c in columns.length" :key="c"><Skeleton class="h-5 w-full" /></TableCell>
+              <TableCell v-for="c in colCount" :key="c"><Skeleton class="h-5 w-full" /></TableCell>
             </TableRow>
           </template>
           <TableRow v-else-if="error">
-            <TableCell :colspan="columns.length" class="py-10 text-center">
+            <TableCell :colspan="colCount" class="py-10 text-center">
               <p class="text-destructive mb-3 text-sm">{{ error }}</p>
               <Button variant="outline" size="sm" @click="$emit('retry')">Coba lagi</Button>
             </TableCell>
           </TableRow>
           <template v-else>
-            <TableRow v-for="row in rows" :key="row.id" :data-state="row.getIsSelected() ? 'selected' : undefined">
-              <TableCell v-for="cell in row.getVisibleCells()" :key="cell.id">
+            <TableRow
+              v-for="row in rows"
+              :key="row.id"
+              :data-state="row.getIsSelected() ? 'selected' : undefined"
+              :class="cn('group/row', striped && 'even:bg-muted/40')"
+            >
+              <TableCell
+                v-for="cell in row.getVisibleCells()"
+                :key="cell.id"
+                :style="pinStyle(cell.column)"
+                :class="cn(dense && 'py-1', pinClass(cell.column))"
+              >
                 <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
               </TableCell>
             </TableRow>
@@ -126,7 +227,9 @@ const isEmpty = computed(() => !props.loading && !props.error && rows.value.leng
     </div>
 
     <div v-if="!hideFooter && !isEmpty" class="flex flex-col items-center justify-between gap-2 sm:flex-row">
-      <p class="text-muted-foreground text-xs">Total {{ total }} data</p>
+      <p class="text-muted-foreground text-xs">
+        <template v-if="selectedCount">{{ selectedCount }} dipilih · </template>Total {{ total }} data
+      </p>
       <Pagination
         v-if="total > pageSize"
         v-slot="{ page: current }"

@@ -1,6 +1,7 @@
 /* Tailwind without preflight so VitePress keeps its own typography. */
 @import "tailwindcss/theme.css" layer(theme);
 /* Unlayered so utilities beat VitePress's unlayered element resets. */
+@import "./demo-borders.css";
 @import "tailwindcss/utilities.css";
 @import "@unuy/vue/style.css";
 @source "../../";

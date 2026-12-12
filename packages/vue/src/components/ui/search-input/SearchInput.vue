@@ -23,7 +23,7 @@ const model = defineModel<string>({ default: "" })
       type="search"
       :placeholder="placeholder"
       :aria-label="placeholder"
-      class="border-input bg-background placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-full border pr-8 pl-9 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:ring-3 [&::-webkit-search-cancel-button]:hidden"
+      class="border-input bg-background placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-11.5 w-full rounded-lg border pr-9 pl-10 text-sm outline-none transition-[color,box-shadow] focus-visible:ring-3 [&::-webkit-search-cancel-button]:hidden"
     >
     <button
       v-if="clearable && model"

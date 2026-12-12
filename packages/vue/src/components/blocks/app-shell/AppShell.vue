@@ -43,14 +43,20 @@ const paletteGroups = computed<CommandPaletteGroup[]>(() => [
 <template>
   <SidebarProvider>
     <AppSidebar :nav="nav" :current-path="currentPath" :app-name="appName" :app-subtitle="appSubtitle" :logo-src="logoSrc" :link="link">
+      <template v-if="$slots['sidebar-context']" #context>
+        <slot name="sidebar-context" />
+      </template>
       <template v-if="$slots['sidebar-footer']" #footer>
         <slot name="sidebar-footer" />
       </template>
     </AppSidebar>
     <SidebarInset class="min-w-0">
       <AppNavbar :user="user" search @search="paletteOpen = true" @logout="$emit('logout')">
-        <template #start>
-          <AppBreadcrumb v-if="breadcrumbs?.length" :items="breadcrumbs" :link="link" class="hidden md:block" />
+        <template v-if="$slots['navbar-actions']" #actions>
+          <slot name="navbar-actions" />
+        </template>
+        <template v-if="$slots['user-menu']" #user-menu>
+          <slot name="user-menu" />
         </template>
         <template #actions>
           <slot name="navbar-actions" />
@@ -60,6 +66,7 @@ const paletteGroups = computed<CommandPaletteGroup[]>(() => [
         </template>
       </AppNavbar>
       <main class="flex-1 p-4 md:p-6">
+        <AppBreadcrumb v-if="breadcrumbs?.length" :items="breadcrumbs" :link="link" class="mb-4" />
         <slot />
       </main>
     </SidebarInset>

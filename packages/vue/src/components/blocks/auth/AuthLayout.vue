@@ -2,8 +2,11 @@
 import { AppLogo } from "@/components/ui/app-logo"
 
 withDefaults(defineProps<{
-  /** `split` = image/brand panel on the left, form on the right. `centered` = card in the middle. */
-  variant?: "split" | "centered"
+  /**
+   * `split` = green brand panel left, form right. `photo` = full campus photo left,
+   * welcome text (`#intro`) + form + copyright right. `centered` = card in the middle.
+   */
+  variant?: "split" | "photo" | "centered"
   appName: string
   appSubtitle?: string
   logoSrc?: string
@@ -30,6 +33,21 @@ withDefaults(defineProps<{
         <AppLogo :name="appName" :subtitle="appSubtitle" :src="logoSrc" class="lg:hidden" />
         <slot />
       </div>
+    </main>
+  </div>
+
+  <div v-else-if="variant === 'photo'" class="grid min-h-dvh lg:grid-cols-[1.4fr_1fr]">
+    <img v-if="image" :src="image" alt="" class="hidden size-full object-cover lg:block">
+    <div v-else class="from-unu-800 to-unu-600 hidden bg-gradient-to-br lg:block" />
+    <main class="flex flex-col gap-10 p-6 sm:p-10">
+      <div class="space-y-3">
+        <AppLogo v-if="!$slots.intro" :name="appName" :subtitle="appSubtitle" :src="logoSrc" />
+        <slot name="intro" />
+      </div>
+      <div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center">
+        <slot />
+      </div>
+      <p class="text-muted-foreground text-center text-xs"><slot name="footer">© {{ new Date().getFullYear() }} Universitas Nahdlatul Ulama Yogyakarta</slot></p>
     </main>
   </div>
 

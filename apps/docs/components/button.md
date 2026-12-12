@@ -12,6 +12,7 @@ import { Plus, Trash2 } from '@lucide/vue'
   <UiButton variant="secondary">Sekunder</UiButton>
   <UiButton variant="ghost">Ghost</UiButton>
   <UiButton variant="success">Setujui</UiButton>
+  <UiButton variant="gold">Daftar Sekarang</UiButton>
   <UiButton variant="destructive"><Trash2 /> Hapus</UiButton>
   <UiButton variant="link">Link</UiButton>
   <UiButton loading>Menyimpan</UiButton>
@@ -25,7 +26,7 @@ import { Plus, Trash2 } from '@lucide/vue'
 
 | Prop | Tipe | Default |
 |---|---|---|
-| `variant` | `'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success'` | `'default'` |
+| `variant` | `'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gold'` | `'default'` |
 | `size` | `'default' \| 'xs' \| 'sm' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` |
 | `loading` | `boolean` — spinner + disabled | `false` |
 | `as` / `as-child` | dari reka-ui `Primitive` | `'button'` |
