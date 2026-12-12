@@ -1,5 +1,6 @@
-# Publish to npm when a version tag is pushed:  git tag v0.1.0 && git push origin v0.1.0
-# Needs the NPM_TOKEN repository secret (an npm automation token with publish rights to @unuy).
+# Publish to npm when a version tag is pushed:  git tag v0.2.0 && git push origin v0.2.0
+# Uses npm Trusted Publishing (OIDC) — no token. Each package must list this repo + release.yml
+# as a trusted publisher on npmjs.com (package → Settings → Trusted Publisher).
 name: Release
 on:
   push:
@@ -27,6 +28,8 @@ jobs:
           done
       - run: pnpm --filter @unuy/vue test
       - run: pnpm -r --filter "./packages/*" build
-      - run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # pnpm pack rewrites workspace:* to real versions; npm publish does the OIDC exchange.
+      - run: |
+          mkdir -p .tgz
+          for p in tokens vue; do (cd packages/$p && pnpm pack --pack-destination ../../.tgz); done
+          for t in .tgz/*.tgz; do npm publish "$t" --access public; done

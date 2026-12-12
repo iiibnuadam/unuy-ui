@@ -9,3 +9,4 @@ dist
 .env
 apps/docs/components/index.md
 apps/docs/components/sidebar.json
+.tgz
