@@ -14,9 +14,15 @@
 - `HeaderDetail`: `fields` info strip (status / URL / last update), `title` optional.
 - `AppShell`: navbar search box "Aksi Cepat ⌘K" on the left, breadcrumb moved into the page body, "Masuk sebagai" header in the user menu, new slots `sidebar-context`, `navbar-actions`, `user-menu`; active sub-menu item gets a left bar.
 - `@unuy/tokens` aligned with the Figma colors: `unu-*` = Tailwind green, `primary` #15803d (hover unu-800), text #1f2937, borders #e2e8f0, radius 8px.
+- `Checkbox` shows a dash for `indeterminate`.
 - `Badge` rewritten to the Figma spec: variants `default`, `soft`, `secondary`, `outline`, `destructive`, `success`, `warning`, `info`; `size: 'sm' | 'default' | 'lg'` (18/28/38px); `shape: 'rounded' | 'pill'`. **Breaking (visual):** the default badge is now 28px.
 - `DialogHeader` is centered (title + subtitle), as in the Figma form modals.
 - Auth: `AuthLayout variant="photo"` (full campus photo, welcome text in `#intro`, copyright footer) and new `RoleSelector` ("Pilih Hak Akses"). `ErrorPage` takes `image` and `homeLabel`.
+- New components from the Figma DS: `Rating`, `Timeline`, `TreeView` (reka-ui Tree, `checkable`), `PasswordInput` (strength bar + rule checklist), `ListEditor`.
+- New block `editor`: `EditorLayout` for full-page content editors (aside settings or live preview).
+- `FileUpload`: `progress` and `fileErrors` per file, `maxFiles`, `label` / `browseLabel`, `invalid`. `useConfirm` takes `icon`.
+- `DataTable`: v-model `pageSize` + `pageSizeOptions` select, `rowClick` event, footer reads "Menampilkan 1–10 dari N data".
+- More props: `SearchInput` `debounce` / `disabled`; `StatCard` `loading` / `href` / default slot; `RowActions` `disabled` / `align`; `MultiSelect` `max` / `invalid` / `id`; `DatePicker` `invalid` / `id`.
 - New block `settings`: `SettingsLayout`, `SettingsSection`, `SettingsRow`.
 
 ## 0.1.0

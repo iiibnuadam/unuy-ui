@@ -33,7 +33,7 @@ function close(value: boolean) {
     <AlertDialogContent class="sm:max-w-sm">
       <AlertDialogHeader class="items-center text-center sm:text-center">
         <span :class="cn('mb-3 flex size-15.5 items-center justify-center rounded-full ring-4', tone.class)" aria-hidden="true">
-          <component :is="tone.icon" class="size-6" />
+          <component :is="confirmState.icon ?? tone.icon" class="size-6" />
         </span>
         <AlertDialogTitle>{{ confirmState.title }}</AlertDialogTitle>
         <AlertDialogDescription v-if="confirmState.description">

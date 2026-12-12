@@ -17,6 +17,8 @@ const props = withDefaults(defineProps<{
   min?: string
   max?: string
   disabled?: boolean
+  invalid?: boolean
+  id?: string
   class?: HTMLAttributes["class"]
 }>(), {
   placeholder: "Pilih tanggal",
@@ -44,9 +46,11 @@ const label = computed(() => value.value
   <Popover v-model:open="open">
     <PopoverTrigger as-child>
       <Button
+        :id="id"
         variant="outline"
         :disabled="disabled"
-        :class="cn('w-full justify-start font-normal', !value && 'text-muted-foreground', props.class)"
+        :aria-invalid="invalid || undefined"
+        :class="cn('aria-invalid:border-destructive w-full justify-start font-normal', !value && 'text-muted-foreground', props.class)"
       >
         <CalendarIcon />
         {{ label }}

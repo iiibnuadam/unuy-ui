@@ -4,6 +4,9 @@ import { nextTick } from 'vue'
 import { isActive } from '../components/blocks/app-shell/types'
 import { DataTable } from '../components/ui/data-table'
 import { confirmState, useConfirm } from '../components/ui/confirm-dialog/useConfirm'
+import { ListEditor } from '../components/ui/list-editor'
+import { PasswordInput } from '../components/ui/password-input'
+import { Rating } from '../components/ui/rating'
 import manifest from '../manifest.json'
 
 describe('isActive', () => {
@@ -42,10 +45,11 @@ describe('DataTable', () => {
     const data = Array.from({ length: 12 }, (_, i) => ({ name: `Mhs ${i + 1}` }))
     const w = mount(DataTable, { props: { columns, data, pageSize: 5 } })
     expect(w.findAll('tbody tr')).toHaveLength(5)
-    expect(w.text()).toContain('Total 12 data')
+    expect(w.text()).toContain('Menampilkan 1–5 dari 12 data')
     await w.setProps({ page: 3 })
     await nextTick()
     expect(w.findAll('tbody tr')).toHaveLength(2)
+    expect(w.text()).toContain('Menampilkan 11–12 dari 12 data')
   })
 
   it('freezes pinned columns with sticky offsets and adds a selection column', async () => {
@@ -77,5 +81,32 @@ describe('manifest', () => {
     for (const e of manifest) expect(e.components.length, e.name).toBeGreaterThan(0)
     expect(manifest.find(e => e.name === 'confirm-dialog')?.composables).toContain('useConfirm')
     expect(manifest.find(e => e.name === 'sonner')?.composables).toContain('toast')
+  })
+})
+
+describe('form helpers', () => {
+  it('PasswordInput scores rules and reports the level', async () => {
+    const w = mount(PasswordInput, { props: { modelValue: 'abc', showHints: true } })
+    expect(w.text()).toContain('Lemah')
+    await w.setProps({ modelValue: 'Abcdef1!' })
+    expect(w.text()).toContain('Kuat')
+    expect((w.vm as any).valid).toBe(true)
+  })
+
+  it('ListEditor adds trimmed values and rejects duplicates', async () => {
+    const w = mount(ListEditor, { props: { 'modelValue': ['Akademik'], 'onUpdate:modelValue': (v: string[]) => w.setProps({ modelValue: v }) } })
+    await w.find('input').setValue('  akademik ')
+    expect(w.find('button[type=submit]').attributes('disabled')).toBeDefined()
+    await w.find('input').setValue('  Keuangan ')
+    await w.find('form').trigger('submit')
+    expect(w.props('modelValue')).toEqual(['Akademik', 'Keuangan'])
+  })
+
+  it('Rating picks a value and clears it when clearable', async () => {
+    const w = mount(Rating, { props: { 'modelValue': 0, 'clearable': true, 'onUpdate:modelValue': (v: number) => w.setProps({ modelValue: v }) } })
+    await w.findAll('input')[2]!.trigger('click')
+    expect(w.props('modelValue')).toBe(3)
+    await w.findAll('input')[2]!.trigger('click')
+    expect(w.props('modelValue')).toBe(0)
   })
 })

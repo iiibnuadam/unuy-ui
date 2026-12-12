@@ -63,6 +63,7 @@ export default defineConfig({
             { text: 'Landing', link: '/blocks/landing' },
             { text: 'Landing Kampus', link: '/blocks/campus' },
             { text: 'Settings', link: '/blocks/settings' },
+            { text: 'Editor', link: '/blocks/editor' },
             { text: 'Error Page', link: '/blocks/error-page' },
           ],
         },

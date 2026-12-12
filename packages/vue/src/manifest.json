@@ -596,6 +596,15 @@
     "composables": []
   },
   {
+    "name": "list-editor",
+    "group": "ui",
+    "path": "list-editor",
+    "components": [
+      "ListEditor"
+    ],
+    "composables": []
+  },
+  {
     "name": "marker",
     "group": "ui",
     "path": "marker",
@@ -736,6 +745,15 @@
     "composables": []
   },
   {
+    "name": "password-input",
+    "group": "ui",
+    "path": "password-input",
+    "components": [
+      "PasswordInput"
+    ],
+    "composables": []
+  },
+  {
     "name": "pin-input",
     "group": "ui",
     "path": "pin-input",
@@ -818,6 +836,15 @@
       "RangeCalendarHeading",
       "RangeCalendarNextButton",
       "RangeCalendarPrevButton"
+    ],
+    "composables": []
+  },
+  {
+    "name": "rating",
+    "group": "ui",
+    "path": "rating",
+    "components": [
+      "Rating"
     ],
     "composables": []
   },
@@ -1069,6 +1096,15 @@
     "composables": []
   },
   {
+    "name": "timeline",
+    "group": "ui",
+    "path": "timeline",
+    "components": [
+      "Timeline"
+    ],
+    "composables": []
+  },
+  {
     "name": "toggle",
     "group": "ui",
     "path": "toggle",
@@ -1116,6 +1152,15 @@
     "composables": []
   },
   {
+    "name": "tree-view",
+    "group": "ui",
+    "path": "tree-view",
+    "components": [
+      "TreeView"
+    ],
+    "composables": []
+  },
+  {
     "name": "app-shell",
     "group": "blocks",
     "path": "blocks/app-shell",
@@ -1159,6 +1204,15 @@
       "QuoteCarousel",
       "StickyCta",
       "WhatsAppFab"
+    ],
+    "composables": []
+  },
+  {
+    "name": "editor",
+    "group": "blocks",
+    "path": "blocks/editor",
+    "components": [
+      "EditorLayout"
     ],
     "composables": []
   },

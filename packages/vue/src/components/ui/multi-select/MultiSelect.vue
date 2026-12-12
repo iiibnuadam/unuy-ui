@@ -28,6 +28,11 @@ const props = withDefaults(
     searchPlaceholder?: string
     emptyText?: string
     disabled?: boolean
+    /** Maximum number of selected options; others are disabled once reached. */
+    max?: number
+    invalid?: boolean
+    id?: string
+    class?: string
   }>(),
   {
     placeholder: "Pilih...",
@@ -49,6 +54,7 @@ function isSelected(value: string): boolean {
 
 function toggle(value: string) {
   const current = props.modelValue
+  if (!current.includes(value) && props.max !== undefined && current.length >= props.max) return
   const next = current.includes(value)
     ? current.filter((v) => v !== value)
     : [...current, value]
@@ -70,7 +76,10 @@ function remove(value: string) {
         type="button"
         role="combobox"
         :aria-expanded="open"
+        :id="id"
         :disabled="disabled"
+        :aria-invalid="invalid || undefined"
+        :class="cn('aria-invalid:border-destructive aria-invalid:ring-destructive/20', props.class)"
         class="w-full min-h-11.5 px-4 py-2 text-sm bg-background border border-input rounded-lg transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 text-left cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
       >
         <template v-if="modelValue.length === 0">

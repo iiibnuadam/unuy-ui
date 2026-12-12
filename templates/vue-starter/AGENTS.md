@@ -18,22 +18,28 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 | App layout (sidebar, navbar, breadcrumb, ⌘K) | `AppShell` (`nav`, `currentPath`, `breadcrumbs`, `link`) |
 | Login / forgot / reset / OTP / pick module / pick role | `AuthLayout` (`split`/`photo`/`centered`), `LoginForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `OtpForm`, `ModuleSelector`, `RoleSelector` |
 | Page title + "Tambah" button | `PageHeader` (slot `actions`) |
-| Search box | `SearchInput` (v-model) |
-| Table with loading / empty / not-found / total / pagination | `DataTable` (`columns`, `data`, `loading`, `error`, `searchActive`, `manual`, `total`, v-model `page`) |
+| Search box | `SearchInput` (v-model, `debounce` ms) |
+| Table with loading / empty / not-found / total / pagination | `DataTable` (`columns`, `data`, `loading`, `error`, `searchActive`, `manual`, `total`, v-model `page`, v-model `page-size` + `page-size-options`, `@row-click`) |
 | Wide table: frozen columns, row checkboxes, hidden columns, fixed height | `DataTable` `pin="{ left: ['nim'], right: ['actions'] }"` (give pinned columns a `size`), `selectable` + `row-key` + v-model `selection`, v-model `column-visibility`, `max-height`, `dense`, `striped` |
 | ⋯ menu per row | `RowActions` (`actions: [{ label, icon, onSelect, variant }]`) |
 | "Are you sure?" | `await useConfirm()({ title, variant: 'destructive' })` — `ConfirmDialogProvider` is mounted in app.vue |
 | Form from a config + zod schema | `DynamicForm` (`fields`, `schema`, `initialValues`, `@submit`) |
 | Date | `DatePicker` (v-model ISO `YYYY-MM-DD`) · time: `<UiInput type="time">` |
 | Multi select / filter | `MultiSelect`, `Combobox`, `Select` |
-| Upload | `FileUpload` · rich text: `RichTextEditor` |
+| Upload | `FileUpload` (`multiple`, `max-files`, per-file `progress` / `file-errors`) · rich text: `RichTextEditor` |
 | Empty state | `EmptyState` (`variant="empty"` or `"search"`) |
 | Detail page banner | `HeaderDetail` |
-| Dashboard numbers | `StatCard` |
+| Dashboard numbers | `StatCard` (`loading`, `href`) |
+| Password with show/hide, strength bar, rule checklist | `PasswordInput` (`show-strength`, `show-hints`, `rules`) |
+| Star / heart rating | `Rating` (v-model, `max`, `readonly`, `clearable`) |
+| Activity log / status history | `Timeline` (`items: { title, description?, date?, time?, icon?, user?, tone? }[]`) |
+| Nested tree (units, folders, menus) with select / checkboxes | `TreeView` (`items: { id, label, children? }[]`, v-model id(s), v-model `expanded`, `checkable`) |
+| Editable list of strings (categories, requirements) | `ListEditor` (v-model `string[]`, `numbered`, `max`) |
+| Full-page content editor (write post, edit section with live preview) | `EditorLayout` (`title`, `back-href`, `status`, slots `actions`, `aside`, `preview`, `title-extra`) |
 | Toast | `toast.success('Tersimpan')` |
 | Landing page (neutral product/app) | `LandingNavbar`, `HeroSection`, `LogoCloud`, `FeatureGrid`, `StatsSection`, `TestimonialSection`, `PricingSection`, `FaqSection`, `CtaSection`, `ContactSection`, `LandingFooter` |
 | Settings page (section list + cards with switches) | `SettingsLayout` (`sections`, v-model active id), `SettingsSection` (`title`, slot `footer`), `SettingsRow` (`title`, `description`, `for`) + `Switch icons` |
-| Confirmation with icon | `useConfirm()({ title, description, variant: 'default' \| 'warning' \| 'destructive' })` |
+| Confirmation with icon | `useConfirm()({ title, description, variant: 'default' \| 'warning' \| 'destructive', icon? })` |
 | Detail/status banner | `HeaderDetail` (`title`, `subtitle`, `fields: { label, value?, icon? }[]`, slots `actions`, `field-<i>`) |
 | Campus / public UNU site (PMB, web-unu, ortu-asuh style) | `CampusNavbar` (transparent → white on scroll), `CampusHero` (photo + dark overlay + gold pill badge), `CampusSection` (`tone`: light, muted, cream, dark, landing), `FeatureTiles`, `ChecklistMedia`, `ProgramCards` (scholarships, admission paths), `QuoteCarousel`, `GalleryCarousel`, `CampusFooter`, `StickyCta`, `WhatsAppFab`. Brand colors: `bg-ink`, `bg-landing`, `text-gold`, `bg-gold-dark` / Button `variant="gold"`, `bg-cream`, `border-straw`, `font-display` (Philosopher, load it yourself) |
 | 403 / 404 / 500 | `ErrorPage :code` |

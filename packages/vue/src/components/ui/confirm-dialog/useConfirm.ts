@@ -1,3 +1,4 @@
+import type { Component } from "vue"
 import { reactive } from "vue"
 
 export interface ConfirmOptions {
@@ -7,6 +8,8 @@ export interface ConfirmOptions {
   cancelText?: string
   /** Icon and color: `warning` (yellow ⚠), `destructive` (red, red confirm button). */
   variant?: "default" | "warning" | "destructive"
+  /** Replace the variant icon (e.g. FileText for "Simpan draf?"). */
+  icon?: Component
 }
 
 interface ConfirmState extends ConfirmOptions {
@@ -26,6 +29,6 @@ export const confirmState: ConfirmState = reactive({ open: false, title: "" })
 export function useConfirm(): (options: ConfirmOptions) => Promise<boolean> {
   return options => new Promise<boolean>((resolve) => {
     confirmState.resolve?.(false)
-    Object.assign(confirmState, { confirmText: undefined, cancelText: undefined, description: undefined, variant: undefined }, options, { open: true, resolve })
+    Object.assign(confirmState, { confirmText: undefined, cancelText: undefined, description: undefined, variant: undefined, icon: undefined }, options, { open: true, resolve })
   })
 }

@@ -2,6 +2,7 @@
 import type { Component, HTMLAttributes } from "vue"
 import { TrendingDown, TrendingUp } from "@lucide/vue"
 import { cn } from "cn"
+import { Skeleton } from "@/components/ui/skeleton"
 
 const props = defineProps<{
   label: string
@@ -10,19 +11,24 @@ const props = defineProps<{
   /** Percent change, e.g. 12.5 or -3. Positive = up (green), negative = down (red). */
   change?: number
   hint?: string
+  /** Show a skeleton instead of the value. */
+  loading?: boolean
+  /** Makes the whole card a link. */
+  href?: string
   class?: HTMLAttributes["class"]
 }>()
 </script>
 
 <template>
-  <div data-slot="stat-card" :class="cn('bg-card text-card-foreground flex flex-col gap-3 rounded-xl border p-5 shadow-sm', props.class)">
+  <component :is="href ? 'a' : 'div'" :href="href" data-slot="stat-card" :class="cn(href && 'hover:border-primary/40 transition-colors focus-visible:ring-ring/50 outline-none focus-visible:ring-3', 'bg-card text-card-foreground flex flex-col gap-3 rounded-xl border p-5 shadow-2xs', props.class)">
     <div class="flex items-center justify-between gap-2">
       <p class="text-muted-foreground text-sm">{{ label }}</p>
       <div v-if="icon" class="bg-accent text-primary flex size-8 items-center justify-center rounded-lg">
         <component :is="icon" class="size-4" aria-hidden="true" />
       </div>
     </div>
-    <p class="text-2xl font-semibold tabular-nums">{{ value }}</p>
+    <Skeleton v-if="loading" class="h-8 w-24" />
+    <p v-else class="text-2xl font-semibold tabular-nums">{{ value }}</p>
     <p v-if="change !== undefined || hint" class="text-muted-foreground flex items-center gap-1 text-xs">
       <span
         v-if="change !== undefined"
@@ -33,5 +39,6 @@ const props = defineProps<{
       </span>
       {{ hint }}
     </p>
-  </div>
+    <slot />
+  </component>
 </template>

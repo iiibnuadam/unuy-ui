@@ -31,7 +31,8 @@ const props = withDefaults(defineProps<{
    */
   manual?: boolean
   total?: number
-  pageSize?: number
+  /** Show a rows-per-page select in the footer, e.g. `[10, 25, 50]`. Use with `v-model:page-size`. */
+  pageSizeOptions?: number[]
   /** A search or filter is active — empty result shows "not found" instead of "no data". */
   searchActive?: boolean
   emptyTitle?: string
@@ -54,9 +55,16 @@ const props = withDefaults(defineProps<{
   /** Zebra rows. */
   striped?: boolean
   class?: HTMLAttributes["class"]
-}>(), { pageSize: 10 })
+}>(), {})
 
-defineEmits<{ retry: [] }>()
+defineEmits<{
+  retry: []
+  /** A body row was clicked (not fired for clicks on buttons, links or inputs inside it). */
+  rowClick: [row: TData]
+}>()
+
+/** Rows per page. */
+const pageSize = defineModel<number>("pageSize", { default: 10 })
 
 const page = defineModel<number>("page", { default: 1 })
 const sorting = defineModel<SortingState>("sorting", { default: () => [] })
@@ -100,10 +108,10 @@ const table = useVueTable({
   getRowId: (row, i) => (props.rowKey ? String(row[props.rowKey]) : String(i)),
   get manualPagination() { return props.manual },
   get manualSorting() { return props.manual },
-  get pageCount() { return props.manual ? Math.ceil((props.total ?? 0) / props.pageSize) : undefined },
+  get pageCount() { return props.manual ? Math.ceil((props.total ?? 0) / pageSize.value) : undefined },
   state: {
     get sorting() { return localSorting.value },
-    get pagination() { return { pageIndex: page.value - 1, pageSize: props.pageSize } },
+    get pagination() { return { pageIndex: page.value - 1, pageSize: pageSize.value } },
     get columnPinning() { return pinning.value },
     get rowSelection() { return selection.value },
     get columnVisibility() { return columnVisibility.value },
@@ -211,6 +219,7 @@ function pinClass(column: Column<TData, unknown>, head = false) {
               :key="row.id"
               :data-state="row.getIsSelected() ? 'selected' : undefined"
               :class="cn('group/row', striped && 'even:bg-muted/40')"
+              @click="(e: MouseEvent) => !(e.target as HTMLElement).closest('button,a,input,label,[role=menuitem]') && $emit('rowClick', row.original)"
             >
               <TableCell
                 v-for="cell in row.getVisibleCells()"
@@ -227,9 +236,22 @@ function pinClass(column: Column<TData, unknown>, head = false) {
     </div>
 
     <div v-if="!hideFooter && !isEmpty" class="flex flex-col items-center justify-between gap-2 sm:flex-row">
+      <div class="flex items-center gap-3">
+      <select
+        v-if="pageSizeOptions?.length"
+        :value="pageSize"
+        aria-label="Baris per halaman"
+        class="border-input bg-background focus-visible:ring-ring/50 h-8 rounded-lg border px-2 text-xs outline-none focus-visible:ring-3"
+        @change="(e) => { pageSize = Number((e.target as HTMLSelectElement).value); page = 1 }"
+      >
+        <option v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</option>
+      </select>
       <p class="text-muted-foreground text-xs">
-        <template v-if="selectedCount">{{ selectedCount }} dipilih · </template>Total {{ total }} data
+        <template v-if="selectedCount">{{ selectedCount }} dipilih · </template>
+        <template v-if="total > pageSize">Menampilkan {{ (page - 1) * pageSize + 1 }}–{{ Math.min(page * pageSize, total) }} dari {{ total }} data</template>
+        <template v-else>Total {{ total }} data</template>
       </p>
+      </div>
       <Pagination
         v-if="total > pageSize"
         v-slot="{ page: current }"

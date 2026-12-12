@@ -150,7 +150,8 @@ const { data, pending, error, refresh } = await useFetch('/api/students', {
 | `error` | `string \| null` — tampilkan error + tombol retry (emit `retry`) | — |
 | `manual` | `boolean` — paginasi & sorting di server | `false` |
 | `total` | `number` — wajib saat `manual` | — |
-| `pageSize` | `number` | `10` |
+| `v-model:page-size` | `number` | `10` |
+| `pageSizeOptions` | `number[]` — select baris per halaman di footer, mis. `[10, 25, 50]` | — |
 | `v-model:page` | `number` (mulai 1) | `1` |
 | `v-model:sorting` | `SortingState` | `[]` |
 | `searchActive` | `boolean` — hasil kosong = "tidak ditemukan" | `false` |
@@ -163,5 +164,7 @@ const { data, pending, error, refresh } = await useFetch('/api/students', {
 | `v-model:column-visibility` | `Record<string, boolean>` (`false` = sembunyi) | `{}` |
 | `maxHeight` | `string` — area scroll, header sticky | — |
 | `dense` / `striped` | `boolean` | `false` |
+
+Emit `row-click(row)`: klik baris (tidak terpicu dari tombol/link di dalamnya). Footer: "Menampilkan 1–10 dari N data".
 
 Slot `empty`: tombol di empty state. Kolom tanpa sorting: `enableSorting: false`. Lebar kolom: `size: 80`.

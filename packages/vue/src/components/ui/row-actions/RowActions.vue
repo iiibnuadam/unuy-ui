@@ -22,17 +22,19 @@ export interface RowAction {
 defineProps<{
   actions: RowAction[]
   label?: string
+  disabled?: boolean
+  align?: "start" | "center" | "end"
 }>()
 </script>
 
 <template>
   <DropdownMenu>
     <DropdownMenuTrigger as-child>
-      <Button variant="ghost" size="icon-sm" :aria-label="label ?? 'Aksi'">
+      <Button variant="ghost" size="icon-sm" :disabled="disabled" :aria-label="label ?? 'Aksi'">
         <Ellipsis />
       </Button>
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" class="min-w-40">
+    <DropdownMenuContent :align="align ?? 'end'" class="min-w-40">
       <template v-for="(action, i) in actions" :key="action.label">
         <DropdownMenuSeparator v-if="action.variant === 'destructive' && i > 0" />
         <DropdownMenuItem
