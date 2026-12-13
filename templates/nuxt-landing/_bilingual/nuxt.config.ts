@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     ],
     defaultLocale: 'id',
     strategy: 'prefix_except_default',
-    // hreflang and canonical links need the public URL: NUXT_PUBLIC_I18N_BASE_URL=https://pmb.unu-jogja.ac.id
+    // The site's public URL, for hreflang and canonical links: set NUXT_PUBLIC_I18N_BASE_URL in .env (see .env.example).
     baseUrl: '',
     detectBrowserLanguage: false,
   },

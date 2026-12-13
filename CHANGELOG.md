@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `nuxt-starter` and `vue-starter` include the TipTap packages, so their build no longer warns `IMPORT_IS_UNDEFINED ... @tiptap/vue-3` (`DynamicForm` can render a rich-text field). The editor stays in a lazy chunk: pages without a rich-text field don't load it.
+- Bilingual `nuxt-landing` ships a `.env.example` with `NUXT_PUBLIC_I18N_BASE_URL`, the site's public URL for `hreflang` and canonical links.
+
 ## 0.2.4
 
 - Fix: `nuxt-starter`, `vue-starter` and `nuxt-cms` failed `build` outside this repo (`"useEditor" is not exported by "@tiptap/vue-3"`). `DynamicForm` lazy-loads `RichTextEditor`, whose named TipTap imports broke the bundle of apps without TipTap. `RichTextEditor` now uses a namespace import, so apps that never render a rich-text field build without installing TipTap.

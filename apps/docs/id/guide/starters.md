@@ -539,7 +539,7 @@ hero: {
 - Bahasa Indonesia tetap default di `/` dan `/kampus`; English di `/en` dan `/en/kampus` (`prefix_except_default`). Keduanya di-prerender.
 - Teks English ada di `app/data/en/product.ts` dan `app/data/en/campus.ts`, dengan bentuk yang sama seperti file Indonesia (TypeScript menandai key yang hilang). `useContent()` memilih file sesuai bahasa aktif.
 - Tombol **EN / ID** ada di kedua navbar (`LocaleSwitch.vue`, lewat slot `actions` navbar).
-- `<html lang>`, link `hreflang`, dan `og:locale` dibuat `useLocaleHead()` di `app.vue`. Isi `NUXT_PUBLIC_I18N_BASE_URL=https://domain-kamu` agar link alternatifnya URL absolut.
+- `<html lang>`, link `hreflang`, dan `og:locale` dibuat `useLocaleHead()` di `app.vue`. Isi `NUXT_PUBLIC_I18N_BASE_URL=https://domain-kamu` di `.env` (starter menyertakan `.env.example`) agar link alternatifnya URL absolut.
 
 ```bash
 pnpx create-unuy-ui-app@latest my-site --template nuxt-landing --i18n
