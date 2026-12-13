@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import base1 from './base-docs.mjs'
 import base2 from './base-docs-2.mjs'
+import { CATEGORIES, categoryOf } from './categories.mjs'
 
 const manifest = JSON.parse(readFileSync(new URL('../../../packages/vue/src/manifest.json', import.meta.url), 'utf8'))
 const page = name => new URL(`../components/${name}.md`, import.meta.url)
@@ -51,9 +52,9 @@ for (const e of ui) {
   writeFileSync(file, md)
 }
 
-const isBase = e => !!baseDocs[e.name]
-const own = ui.filter(e => !isBase(e) && existsSync(page(e.name)))
-const base = ui.filter(e => isBase(e) || !existsSync(page(e.name)))
+const missing = ui.filter(e => !categoryOf[e.name]).map(e => e.name)
+if (missing.length) throw new Error(`gen-docs: tambahkan kategori untuk ${missing.join(', ')} di CATEGORIES`)
+const groups = Object.keys(CATEGORIES).map(c => ({ c, items: ui.filter(e => categoryOf[e.name] === c).sort((a, b) => a.name.localeCompare(b.name)) }))
 
 const row = e => {
   const link = existsSync(page(e.name)) ? `[${title(e.name)}](./${e.name})` : `[${title(e.name)}](https://www.shadcn-vue.com/docs/components/${e.name})`
@@ -68,24 +69,16 @@ title: Semua komponen
 
 # Semua komponen
 
-${ui.length} komponen. Nuxt: auto-import dengan prefix \`Ui\`. Vue: \`import { Button } from '@unuy/vue/button'\`.
+${ui.length} komponen, dikelompokkan per fungsi. Nuxt: auto-import dengan prefix \`Ui\`. Vue: \`import { Button } from '@unuy/vue/button'\`.
 
-## Komponen UNU
+Setiap halaman punya contoh **Preview / Code**, mode layar Desktop / Tablet / Mobile, dan **Playground** Storybook untuk mencoba props. Buka [Storybook](/storybook/index.html){target="_blank"} untuk semua story.
 
-Komponen komposit dan komponen yang disesuaikan khusus UNU — dokumentasi lengkap di halaman masing-masing.
-
-| Komponen | Import | Tag |
-|---|---|---|
-${own.map(row).join('\n')}
-
-## Komponen dasar (shadcn-vue)
-
-API sama dengan shadcn-vue; style sudah memakai token UNU.
+${groups.map(g => `## ${g.c}
 
 | Komponen | Import | Tag |
 |---|---|---|
-${base.map(row).join('\n')}
-
+${g.items.map(row).join('\n')}
+`).join('\n')}
 ## Blocks
 
 | Block | Import | Tag |
@@ -95,7 +88,6 @@ ${manifest.filter(e => e.group === 'blocks').map(e => `| [${title(e.name)}](/blo
 writeFileSync(new URL('../components/index.md', import.meta.url), md)
 writeFileSync(new URL('../components/sidebar.json', import.meta.url), JSON.stringify([
   { text: 'Komponen', items: [{ text: 'Semua komponen', link: '/components/' }] },
-  { text: 'Komponen UNU', items: own.map(e => ({ text: title(e.name), link: `/components/${e.name}` })) },
-  { text: 'Komponen dasar', collapsed: false, items: base.filter(e => existsSync(page(e.name))).map(e => ({ text: title(e.name), link: `/components/${e.name}` })) },
+  ...groups.map(g => ({ text: g.c, collapsed: false, items: g.items.filter(e => existsSync(page(e.name))).map(e => ({ text: title(e.name), link: `/components/${e.name}` })) })),
 ], null, 2) + '\n')
-console.log(`gen-docs: ${own.length} documented, ${base.length} base`)
+console.log(`gen-docs: ${ui.length} komponen, ${groups.length} kategori`)

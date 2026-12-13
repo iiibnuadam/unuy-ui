@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/gen-docs.mjs && vitepress dev",
-    "build": "node scripts/gen-docs.mjs && vitepress build && node scripts/gen-llms.mjs",
+    "build": "node scripts/gen-docs.mjs && pnpm --filter storybook build && vitepress build && node scripts/gen-llms.mjs",
     "preview": "vitepress preview"
   },
   "dependencies": {

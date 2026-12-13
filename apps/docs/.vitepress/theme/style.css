@@ -28,3 +28,16 @@
   .unu-demo :where(table) { display: table; margin: 0; border-collapse: collapse; }
   .unu-demo :where(tr, th, td) { border: 0; background: none; }
 }
+
+/* <Demo>: Preview / Code tabs + viewport switch */
+.unu-demo-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-soft); }
+.unu-demo-tabs { display: flex; gap: 2px; }
+.unu-demo-tabs button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--vp-c-text-2); }
+.unu-demo-tabs button:hover { color: var(--vp-c-text-1); }
+.unu-demo-tabs button[aria-selected="true"], .unu-demo-tabs button[aria-pressed="true"] { background: var(--vp-c-bg); color: var(--vp-c-text-1); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.unu-demo-stage { background: repeating-conic-gradient(var(--vp-c-bg-soft) 0 25%, var(--vp-c-bg) 0 50%) 0 0 / 16px 16px; }
+.unu-demo-code { max-height: 640px; overflow: auto; }
+.unu-demo-code > div[class*='language-'] { margin: 0 !important; border-radius: 0 !important; }
+.unu-demo-foot { padding: 6px 12px; border-top: 1px solid var(--vp-c-divider); font-size: 13px; text-align: right; }
+.unu-demo-foot a { color: var(--vp-c-brand-1); font-weight: 500; text-decoration: none; }
+@media (max-width: 640px) { .unu-demo-vp-label { display: none; } }

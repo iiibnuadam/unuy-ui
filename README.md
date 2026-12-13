@@ -60,6 +60,7 @@ Node ≥ 22.19 (`nvm use`), pnpm 10.
 pnpm install
 pnpm --filter @unuy/vue build      # build library (starter & docs memakai dist)
 pnpm dev:docs                      # docs di http://localhost:5173/unuy-ui/
+pnpm dev:storybook                 # Storybook di http://localhost:6006 (story digenerate dari docs)
 pnpm --filter unu-nuxt-starter dev # coba di Nuxt
 pnpm --filter @unuy/vue test
 ```

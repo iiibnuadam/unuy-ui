@@ -38,6 +38,7 @@ const nav: NavGroup[] = [
       </button>
     </template>
     <template #navbar-actions>
+      <slot name="actions" />
       <UiButton variant="ghost" size="icon" aria-label="Aplikasi lain"><Grip class="text-primary" /></UiButton>
     </template>
     <slot />

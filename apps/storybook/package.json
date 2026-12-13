@@ -1,0 +1,32 @@
+{
+  "name": "storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen-stories.mjs",
+    "dev": "node scripts/gen-stories.mjs && storybook dev -p 6006",
+    "build": "node scripts/gen-stories.mjs && storybook build -o ../docs/public/storybook --quiet"
+  },
+  "dependencies": {
+    "@unuy/vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@lucide/vue": "^1.91.0",
+    "@storybook/vue3-vite": "^11.0.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tiptap/extension-placeholder": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@tiptap/vue-3": "^3.35.2",
+    "@vee-validate/zod": "^4.15.1",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vee-validate": "^4.15.1",
+    "vite": "^8.4.2",
+    "vue": "^3.5.47",
+    "vue-sonner": "^2.1.0",
+    "zod": "^3.25.76"
+  }
+}

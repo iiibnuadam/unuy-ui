@@ -2,6 +2,9 @@
 
 ## 0.2.1
 
+- New blocks: `ProfileHeader` + `ProfileDetails` (profile page), `NotificationBell` + `NotificationList` (navbar bell with popover, inbox), `WeeklySchedule` (class timetable; agenda list on mobile), `OnboardingChecklist` (steps with progress).
+- Storybook (`apps/storybook`, `pnpm dev:storybook`): 195 stories generated from the docs pages, with a Controls panel for each component's props and a "Semua Varian" grid. Deployed with the docs at `/storybook/`.
+- Docs: components are one list grouped by category (Form & Input, Data Display, Feedback, Overlay, Navigation, Layout, Chat); every example has Preview / Code tabs and a Desktop / Tablet / Mobile switch (block demos get real breakpoints); component pages embed the Storybook playground and variant grid.
 - New package `create-unuy-ui-app`: `npx create-unuy-ui-app@latest` asks for a folder and a starter (dashboard Nuxt/Vue, landing page, CMS), downloads it and installs dependencies (pnpm by default, `--pm npm|yarn|bun`).
 - Docs: every install command has pnpm / npm / yarn / bun tabs.
 - Fix `useConfirm`: clicking the confirm button resolved `false` (the dialog closed before the click handler ran), so confirmed actions never ran.

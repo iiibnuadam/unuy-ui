@@ -21,7 +21,7 @@ This file is for agents and developers changing **this repo**. Apps that *use* U
 1. Base shadcn-vue component: `cd packages/vue && npx shadcn-vue@latest add <name>`, then apply UNU tweaks.
 2. New UNU component: create `src/components/ui/<name>/<Name>.vue` + `index.ts` (`export { default as <Name> } from "./<Name>.vue"`, plus exported types/composables).
 3. `pnpm --filter @unuy/vue typecheck && pnpm --filter @unuy/vue test`.
-4. Docs: add `apps/docs/components/<name>.md` with a `<Demo>`, a code sample and a props table. Add the component to the "Reach for these" table in `templates/*/AGENTS.md` and `skills/unuy-ui/references/components.md` if agents should prefer it.
+4. Docs: add `apps/docs/components/<name>.md` with a `<Demo>`, then a ```vue fence (it becomes the Demo's **Code** tab), then a props table. Add the name to a category in `apps/docs/scripts/categories.mjs` (the build fails otherwise). Storybook stories are generated from the page: each `<Demo>` becomes "Contoh N", the first `<Ui<Name>>` element becomes "Playground" (Controls), and cva / union-literal props get "Semua Varian". Nothing to write by hand; check with `pnpm --filter storybook dev`. Add the component to the "Reach for these" table in `templates/*/AGENTS.md` and `skills/unuy-ui/references/components.md` if agents should prefer it.
 5. Add a line to `CHANGELOG.md`.
 
 ## Checks before you finish
@@ -30,5 +30,5 @@ pnpm --filter @unuy/vue typecheck
 pnpm --filter @unuy/vue test
 pnpm --filter @unuy/vue build
 pnpm --filter unu-nuxt-starter build && pnpm --filter unu-vue-starter build
-pnpm --filter docs build
+pnpm --filter docs build   # also builds Storybook into apps/docs/public/storybook
 ```

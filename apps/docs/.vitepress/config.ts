@@ -1,6 +1,30 @@
+import { existsSync, readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vitepress'
+import { defineConfig, type Plugin } from 'vitepress'
 import components from '../components/sidebar.json' with { type: 'json' }
+import { transformPage } from '../scripts/examples.mjs'
+
+const docs = new URL('../', import.meta.url)
+
+// Before VitePress parses markdown: the ```vue fence after a <Demo> becomes its Code tab,
+// component demos get their Storybook story id, and full-page demos (<Demo src="/preview/x" />)
+// get the example's source as Code.
+const demoCode: Plugin = {
+  name: 'unuy:demo-code',
+  enforce: 'pre',
+  transform(code, id) {
+    const m = id.match(/\/(components|blocks|templates)\/([\w-]+)\.md$/)
+    if (!m) return
+    if (m[1] === 'components') return transformPage(m[2], code)
+    return code.replace(/<Demo\b([^>]*?)src="([^"]+)"([^>]*?)\/>/g, (all, a, src, b) => {
+      const preview = new URL(`.${src}.md`, docs)
+      const file = existsSync(preview) && readFileSync(preview, 'utf8').match(/from '\.\.\/(examples\/[A-Z]\w*\.vue)'/)?.[1]
+      if (!file) return all
+      const fence = '`'.repeat(4)
+      return `<Demo${a}src="${src}"${b}>\n<template #code>\n\n${fence}vue [${file.split('/').pop()}]\n${readFileSync(new URL(file, docs), 'utf8').trim()}\n${fence}\n\n</template>\n</Demo>`
+    })
+  },
+}
 
 // GitHub Pages serves the repo at /<repo>/. Override with DOCS_BASE=/ for a custom domain.
 const base = (process.env.DOCS_BASE ?? '/unuy-ui/') as `/${string}/`
@@ -11,6 +35,7 @@ export default defineConfig({
   title: 'UNUY UI',
   description: 'UI framework UNU untuk Vue & Nuxt — shadcn-vue yang disesuaikan dengan design system UNU, siap dipakai developer dan AI agent.',
   cleanUrls: true,
+  ignoreDeadLinks: [/^\/storybook\//],
   lastUpdated: true,
   head: [
     ['meta', { name: 'theme-color', content: '#16a34a' }],
@@ -18,7 +43,7 @@ export default defineConfig({
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap' }],
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [demoCode, tailwindcss()],
     ssr: { noExternal: ['@unuy/vue'] },
   },
   themeConfig: {
@@ -28,6 +53,7 @@ export default defineConfig({
       { text: 'Komponen', link: '/components/' },
       { text: 'Blocks', link: '/blocks/app-shell' },
       { text: 'Templates', link: '/templates/' },
+      { text: 'Storybook', link: `${base}storybook/index.html`, target: '_blank' },
       { text: 'llms.txt', link: `${base}llms.txt`, target: '_blank' },
     ],
     sidebar: {
@@ -63,6 +89,10 @@ export default defineConfig({
             { text: 'Landing', link: '/blocks/landing' },
             { text: 'Landing Kampus', link: '/blocks/campus' },
             { text: 'Settings', link: '/blocks/settings' },
+            { text: 'Profile', link: '/blocks/profile' },
+            { text: 'Notifications', link: '/blocks/notifications' },
+            { text: 'Schedule', link: '/blocks/schedule' },
+            { text: 'Onboarding', link: '/blocks/onboarding' },
             { text: 'Editor', link: '/blocks/editor' },
             { text: 'Error Page', link: '/blocks/error-page' },
           ],

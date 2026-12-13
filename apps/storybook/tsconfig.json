@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "skipLibCheck": true,
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@unuy/vue": ["../../packages/vue/src/index.ts"],
+      "@unuy/vue/blocks/*": ["../../packages/vue/src/components/blocks/*/index.ts"],
+      "@unuy/vue/*": ["../../packages/vue/src/components/ui/*/index.ts"],
+      "@/*": ["../../packages/vue/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", ".storybook/*.ts"]
+}

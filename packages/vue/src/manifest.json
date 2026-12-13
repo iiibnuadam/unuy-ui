@@ -1273,6 +1273,44 @@
     "composables": []
   },
   {
+    "name": "notifications",
+    "group": "blocks",
+    "path": "blocks/notifications",
+    "components": [
+      "NotificationBell",
+      "NotificationList"
+    ],
+    "composables": []
+  },
+  {
+    "name": "onboarding",
+    "group": "blocks",
+    "path": "blocks/onboarding",
+    "components": [
+      "OnboardingChecklist"
+    ],
+    "composables": []
+  },
+  {
+    "name": "profile",
+    "group": "blocks",
+    "path": "blocks/profile",
+    "components": [
+      "ProfileDetails",
+      "ProfileHeader"
+    ],
+    "composables": []
+  },
+  {
+    "name": "schedule",
+    "group": "blocks",
+    "path": "blocks/schedule",
+    "components": [
+      "WeeklySchedule"
+    ],
+    "composables": []
+  },
+  {
     "name": "settings",
     "group": "blocks",
     "path": "blocks/settings",

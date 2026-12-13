@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "@unuy/vue/style.css";
+@source "../../../packages/vue/src";
+@source "../src";
+
+body { font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif); }
