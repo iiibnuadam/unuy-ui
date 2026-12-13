@@ -7,6 +7,7 @@
 - Skill: SEO audit and fixes for public pages (`references/seo/`), adapted from Kedata's `kedata-seo` / `claude-seo` v2.5.0 (MIT) to the Nuxt starters: `useSeoMeta`, prerender/SSR, `robots.txt`, sitemap, campus JSON-LD.
 - Skill: migration and conversion guides are bundled (`references/api/migration.md`): old `unu-design-system` layer → UNUY UI, and React / Vue / HTML vibe code → the UNUY stack.
 - `Calendar` / `DatePicker` month and year pickers and the `DataTable` rows-per-page picker use `Select` instead of the browser `<select>`, so their option lists follow the tokens. `NativeSelect` stays exported for old code but is marked as not used.
+- `nuxt-starter` and `nuxt-cms` use Nuxt layers: `layers/base` (API client, Pinia auth store, layouts, login, TanStack Query, mock route) plus one folder per module (`layers/students`, `layers/posts`) with its pages, components, composables, services, zod schemas, types, MSW mocks and Vitest tests. Data flows page → composable (TanStack Query) → service → `api()`. The mock API is MSW handlers served by Nuxt (`NUXT_MOCK=false` to turn it off), the same handlers the tests use. Public CMS pages wait for their data during SSR so articles are in the HTML.
 
 ## 0.2.1
 

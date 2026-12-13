@@ -3,13 +3,14 @@ import type { ColumnDef } from '@unuy/vue/data-table'
 import { GraduationCap, LayoutDashboard, PauseCircle, UserCheck, Users } from '@lucide/vue'
 import { Badge } from '@unuy/vue/badge'
 import { h } from 'vue'
+import type { Student } from '#layers/students/types/student.type'
 
 definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: 'Dashboard' }] })
 
-const api = useApi()
-const { data: stats, pending } = await useAsyncData('stats', () => api<{
-  total: number, active: number, leave: number, graduated: number, recent: Student[]
-}>('/stats'))
+useSeoMeta({ title: 'Dashboard' })
+
+// The root app composes features: it may use any layer's composables (layers never use the app).
+const { data: stats, isPending: pending } = useStudentStats()
 
 const columns: ColumnDef<Student>[] = [
   { accessorKey: 'nim', header: 'NIM', enableSorting: false },

@@ -1,25 +1,30 @@
 # Recipes
 
-Paths below are for `nuxt-starter`. In `vue-starter` the same pieces live in `src/types`, `src/api/<x>.ts`, `src/pages/<x>/`, `src/router.ts`, `src/nav.ts`, and pages fetch with `useAsync(fn, [filters])` instead of `useAsyncData`.
+Paths below are for `nuxt-starter` and `nuxt-cms` (Nuxt layers: one module = one folder in `layers/`, depending only on `layers/base`). In `vue-starter` the same pieces live in `src/types`, `src/api/<x>.ts`, `src/pages/<x>/`, `src/router.ts`, `src/nav.ts`, and pages fetch with `useAsync(fn, [filters])`.
 
 ## CRUD module (list + add/edit + delete + detail)
 
-Copy the Mahasiswa example and rename. Five pieces:
+Copy `layers/students` to `layers/<x>` and rename. Data flow: page → composable (TanStack Query) → service → `api()` from `#layers/base/services/api`.
 
-1. **Types + schema** in `shared/types/<x>.ts` and `shared/utils/<x>.ts` (zod schema used by the form and the server).
-2. **API composable** `app/composables/use<X>Api.ts`: one function per endpoint through `useApi()` (`list/get/create/update/remove`). List returns `{ data, total }`.
-3. **List page** `app/pages/dashboard/<x>/index.vue`:
+1. **Schema + types**: `schemas/<x>.schema.ts` (zod `xPayloadSchema`, the API contract, also used by the form) and `types/<x>.type.ts` (`X extends XPayload`, `XListParams`). Import by path.
+2. **Service** `services/<x>.service.ts`: plain object, one function per endpoint (`list/get/create/update/remove`). List returns `{ data, total }`. Only composables call it.
+3. **Composables** (auto-imported): `useXList(params)` / `useX(id)` with `useQuery` + `queryOptions` (key `['<x>', 'list', params]`, `placeholderData: keepPreviousData` for lists), `useXMutation()` returning `{ create, update, remove }` that invalidate `['<x>']`.
+4. **List page** `pages/dashboard/<x>/index.vue`:
    ```ts
    definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: 'Akademik' }, { title: 'Dosen' }] })
    const page = ref(1); const q = ref('')
    watch(q, () => (page.value = 1))
-   const { data, pending, error, refresh } = await useAsyncData('lecturers', () => api.list({ page: page.value, q: q.value }), { watch: [page, q] })
+   const { data, isFetching, error, refetch } = useLecturerList(() => ({ page: page.value, q: q.value }))
+   const { remove } = useLecturerMutation()
    ```
-   Template order: `UiPageHeader` (+ `<Plus /> Tambah` in `#actions`) → filters + `UiSearchInput :debounce="300"` → `UiDataTable manual v-model:page :total :loading :error :search-active @retry @row-click` → form dialog.
-   Row menu: `RowActions` with `{ label, icon, onSelect, variant: 'destructive' }`. Delete: `await useConfirm()({ title, variant: 'destructive' })` → `api.remove` → `toast.success` → `refresh()`.
-4. **Form dialog** `app/components/<x>/FormDialog.vue` (used as `<XFormDialog>`): `UiDialog` + `UiDynamicForm :fields :schema :initial-values :columns="2"`, emits `saved`.
-5. **Detail page** `app/pages/dashboard/<x>/[id].vue`: `UiHeaderDetail` (fields, back, `#actions`) + `UiTabs` (`TabsList variant="underline"`) + `UiTimeline` for history.
-6. **Menu** item in `app/app.config.ts`.
+   Template order: `UiPageHeader` (+ `<Plus /> Tambah` in `#actions`) → filters + `UiSearchInput :debounce="300"` → `UiDataTable manual v-model:page :total :loading="isFetching" :error="error?.message" :search-active @retry="refetch()" @row-click` → form dialog.
+   Row menu: `RowActions` with `{ label, icon, onSelect, variant: 'destructive' }`. Delete: `await useConfirm()({ title, variant: 'destructive' })` → `await remove.mutateAsync(id)` → `toast.success` (the list refetches itself).
+5. **Form dialog** `components/<X>FormDialog.vue` (prefix with the module): `UiDialog` + `UiDynamicForm :fields :schema :initial-values :columns="2"`, submit `xPayloadSchema.parse(values)` → `create/update.mutateAsync`.
+6. **Detail page** `pages/dashboard/<x>/[id].vue`: `const { data, isPending, error } = useX(id)` → skeleton / `UiEmptyState` / `UiHeaderDetail` + `UiTabs` (`TabsList variant="underline"`) + `UiTimeline`.
+7. **Mock + tests**: `mocks/handlers.ts` (MSW `http.get(\`${API}/<x>\`)`, picked up automatically), `__tests__/<x>.schema.test.ts` and `<x>.service.test.ts` (`pnpm test`).
+8. **Menu** item in `app/app.config.ts`.
+
+Public pages that must be in the server HTML (SEO): `const { data, suspense } = useX(...); await suspense()`.
 
 ## Dashboard page
 
@@ -38,14 +43,14 @@ Copy the Mahasiswa example and rename. Five pieces:
 
 ## CMS content type (`nuxt-cms`)
 
-To add e.g. "Agenda" next to "Berita": copy `shared/types/post.ts` + `shared/utils/post.ts`, `usePostApi`, `pages/admin/posts/*`, `components/posts/Editor.vue`, and the public pages; add an admin nav item.
+To add e.g. "Agenda" next to "Berita": copy `layers/posts` to `layers/agenda`, rename files and the query key, add an admin nav item.
 - Editor pages use `definePageMeta({ layout: false })` and `UiEditorLayout` (`#actions`, `#aside` for metadata, or `#preview`).
-- Rich text is HTML: sanitize on the server before storing (the mock uses sanitize-html). Public pages read only published items from the public endpoints.
+- Rich text is HTML: sanitize on the server before storing (the mock uses sanitize-html). Public pages read only published items through the public composables (`usePublishedPostList`, `usePublishedPost`) and `await suspense()` so the article is in the HTML.
 
 ## Auth
 
-Admin starters keep the session in `useAuth()` (Nuxt: cookies; Vue: localStorage). Protect pages in the global middleware / router guard; public pages opt out (`definePageMeta({ public: true })` in nuxt-starter, anything outside `/admin` in nuxt-cms, `meta.public` in vue-starter). Swap the mock `POST /api/auth/login` for the real SSO endpoint and keep the `{ token, user }` shape.
+Nuxt starters keep the session in `useAuthStore()` (Pinia, `layers/base/stores`, cookies); vue-starter in `useAuth()` (localStorage). Protect pages in the global middleware / router guard; public pages opt out (`definePageMeta({ public: true })` in the Nuxt starters, `meta.public` in vue-starter). Swap the mock `POST /api/auth/login` for the real SSO endpoint and keep the `{ token, user }` shape.
 
 ## Switching from mock to a real backend
 
-Set `NUXT_PUBLIC_API_BASE` (Nuxt) or `VITE_API_BASE` (Vue), delete the mock (`server/` or `src/api/mock.ts`), and adapt only the `use<X>Api` / `src/api/<x>.ts` functions if response shapes differ. Pages stay unchanged.
+Nuxt: set `NUXT_PUBLIC_API_BASE` and `NUXT_MOCK=false`; keep `layers/*/mocks` for the tests. Vue: set `VITE_API_BASE` and delete `src/api/mock.ts`. Adapt only the services (`layers/<x>/services/<x>.service.ts`) or `src/api/<x>.ts` if response shapes differ. Composables and pages stay unchanged.

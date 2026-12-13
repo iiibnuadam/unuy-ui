@@ -66,14 +66,30 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 11. UI copy in Indonesian.
 
 ## Project conventions
-Follow the Mahasiswa example (`students`) when adding a module. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
-- **Types + zod schema** in `shared/types/<x>.ts` and `shared/utils/<x>.ts` (auto-imported in app and server).
-- **API calls** only through `useApi()`; one composable per resource, e.g. `app/composables/useStudentApi.ts` (`list/get/create/update/remove`). Pages never write URLs.
-- **Pages** in `app/pages/dashboard/<x>/index.vue` (list) and `[id].vue` (detail): `definePageMeta({ layout: 'dashboard', breadcrumbs: [...] })`, data via `useAsyncData(key, fn, { watch: [filters] })`.
+Feature layers, one folder per module. Copy `layers/students` to add a module. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+
+```
+app/                 theme (assets/css), menu (app.config.ts), app.vue, error.vue
+layers/base/         foundation: services/api.ts, stores/useAuthStore.ts, auth middleware,
+                     layouts (auth, dashboard), login page, vue-query plugin, mock API route
+layers/<feature>/    one module = one folder, depends only on base:
+  pages/  components/  composables/  services/  schemas/  types/  utils/  mocks/  __tests__/
+```
+Every folder in `layers/` loads automatically (no `extends`). Base never imports a feature.
+
+**Data flow:** page → composable (`useXList`, `useX`, `useXMutation`, TanStack Query) → service (`xService.list/get/create/update/remove`) → `api()` from `#layers/base/services/api`.
+- Pages never call `api()` or write URLs. Services are plain objects; only composables call them.
+- Query keys start with the feature (`['students', 'list', params]`); mutations invalidate `['students']`.
+- Lists: `useXList(() => ({ page: page.value, q: q.value }))` returns `{ data, isFetching, error, refetch }` → `DataTable :loading="isFetching" :error="error?.message" @retry="refetch()"`.
+- Queries run in the browser. A page that must be in the server HTML (public, SEO) does `const { data, suspense } = useX(...); await suspense()`.
+- **Zod schema** in `schemas/<x>.schema.ts` is the API contract (`xPayloadSchema`, `XPayload`); entity types in `types/<x>.type.ts`. Import them explicitly (`import type { Student } from '#layers/students/types/student.type'`).
+- `composables/` and `utils/` are auto-imported; `services/`, `schemas/`, `types/`, `stores/` are imported by path.
+- Components in `layers/<feature>/components/` keep their file name: `StudentFormDialog.vue` → `<StudentFormDialog>`. Prefix them with the feature.
+- **Mock API:** MSW handlers in `layers/<feature>/mocks/handlers.ts`, served by Nuxt at `/api/**` (`layers/base/server/api/[...].ts`) during dev, SSR and tests. Real backend: `NUXT_PUBLIC_API_BASE=https://…` and `NUXT_MOCK=false`; keep the handlers for tests.
+- **Tests:** `pnpm test` (Vitest, `layers/**/__tests__/*.test.ts`). Test schemas and services; services run against the same MSW handlers.
+- **Auth:** `useAuthStore()` (Pinia, cookie token). `middleware/auth.global.ts` protects every page; public pages set `definePageMeta({ public: true })`. A 401 logs out.
 - **Sidebar menu** in `app/app.config.ts`.
-- **Auth:** `useAuth()` (cookie session). `middleware/auth.global.ts` protects every page; public pages set `definePageMeta({ public: true })`.
-- **Mock API** lives in `server/api` + `server/utils/db.ts`. With a real backend set `NUXT_PUBLIC_API_BASE` and delete `server/`.
-- Components in `app/components/<dir>/<Name>.vue` are named `<DirName>` (e.g. `students/FormDialog.vue` → `<StudentsFormDialog>`).
 - In `h()` (table cells) import components from the package: `import { Badge } from '@unuy/vue/badge'`. `<UiBadge>` only works in templates.
 - Use `NuxtLink` for internal links; pass it to blocks via `:link="NuxtLink"` (from `#components`).
 - SSR-safe: no `window`/`document` at module scope.
+- **New module:** copy `layers/students` → `layers/<x>`, rename files and the query key, add its `mocks/handlers.ts`, add a nav item in `app/app.config.ts`.

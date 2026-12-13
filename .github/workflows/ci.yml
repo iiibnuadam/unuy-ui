@@ -16,7 +16,8 @@ jobs:
       - run: pnpm --filter @unuy/vue build
       - run: pnpm --filter @unuy/vue typecheck
       - run: pnpm --filter @unuy/vue test
-      - run: pnpm --filter unu-nuxt-starter build
+      - run: pnpm --filter unu-nuxt-starter --filter unu-nuxt-cms test
+      - run: pnpm --filter unu-nuxt-starter --filter unu-nuxt-cms build
       - run: pnpm --filter unu-vue-starter build
       - run: pnpm --filter docs build
       # The skill's API reference is generated from the docs: fail if it wasn't committed.

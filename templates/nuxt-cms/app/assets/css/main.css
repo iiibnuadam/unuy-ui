@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@unuy/vue/style.css";
+/* Tailwind scans app/ only; also scan the feature layers. */
+@source "../../../layers";
 
 /* Project-specific overrides go here. Change tokens, not component classes:
 :root { --radius: 0.5rem; }

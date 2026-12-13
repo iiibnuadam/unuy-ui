@@ -66,14 +66,34 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 11. UI copy in Indonesian.
 
 ## Project conventions (CMS starter)
-Two halves: a **public site** (`/`, `/berita/:slug`, layout `public`) and an **admin** (`/admin/**`, layout `dashboard`, login required). Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
-- **Content model** in `shared/types/post.ts` + `shared/utils/post.ts` (`CATEGORIES`, `POST_STATUS`, `postSchema`, `slugify`). Shared by app and server.
-- **API** only through `usePostApi()`: admin endpoints (`/posts`, all statuses) and public ones (`/public/posts`, published only). Public pages must use the public functions so drafts never leak.
-- **Editor:** `components/posts/Editor.vue` (`<PostsEditor :post>`), a full-page `EditorLayout`; pages using it set `definePageMeta({ layout: false })`. Draft → "Simpan Draf", publish → confirm → "Terbitkan".
-- **Rich text is HTML.** The server sanitizes it on save (`cleanHtml` in `server/utils/db.ts`, sanitize-html). Keep that when you switch backends; the public page renders it with `v-html`.
-- **Auth:** `middleware/auth.global.ts` protects only `/admin`. Admin sidebar in `app/app.config.ts`.
-- **New content type** (e.g. Agenda): copy `post` types/schema, `usePostApi`, `pages/admin/posts/*`, the editor, and the public pages; add a nav item.
-- **SEO:** public pages call `useSeoMeta` (title, description, og:image from the cover).
-- **Mock API** in `server/api` + `server/utils/db.ts`. With a real backend set `NUXT_PUBLIC_API_BASE`, delete `server/`, and make sure the backend sanitizes HTML and hides drafts.
-- In `h()` (table cells) import components from the package: `import { Badge } from '@unuy/vue/badge'`.
+Two halves: a **public site** (`/`, `/berita/:slug`, layout `public`) and an **admin** (`/admin/**`, layout `dashboard`, login required). Both live in `layers/posts`. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+
+```
+app/                 theme (assets/css), menu (app.config.ts), app.vue, error.vue
+layers/base/         foundation: services/api.ts, stores/useAuthStore.ts, auth middleware,
+                     layouts (auth, dashboard), login page, vue-query plugin, mock API route
+layers/<feature>/    one module = one folder, depends only on base:
+  pages/  components/  composables/  services/  schemas/  types/  utils/  mocks/  __tests__/
+```
+Every folder in `layers/` loads automatically (no `extends`). Base never imports a feature.
+
+**Data flow:** page → composable (`useXList`, `useX`, `useXMutation`, TanStack Query) → service (`xService.list/get/create/update/remove`) → `api()` from `#layers/base/services/api`.
+- Pages never call `api()` or write URLs. Services are plain objects; only composables call them.
+- Query keys start with the feature (`['posts', 'list', params]`); mutations invalidate `['posts']`.
+- Lists: `useXList(() => ({ page: page.value, q: q.value }))` returns `{ data, isFetching, error, refetch }` → `DataTable :loading="isFetching" :error="error?.message" @retry="refetch()"`.
+- Queries run in the browser. A page that must be in the server HTML (public, SEO) does `const { data, suspense } = useX(...); await suspense()`.
+- **Zod schema** in `schemas/<x>.schema.ts` is the API contract (`xPayloadSchema`, `XPayload`); entity types in `types/<x>.type.ts`. Import them explicitly (`import type { Post } from '#layers/posts/types/post.type'`).
+- `composables/` and `utils/` are auto-imported; `services/`, `schemas/`, `types/`, `stores/` are imported by path.
+- Components in `layers/<feature>/components/` keep their file name: `PostEditor.vue` → `<PostEditor>`. Prefix them with the feature.
+- **Mock API:** MSW handlers in `layers/<feature>/mocks/handlers.ts`, served by Nuxt at `/api/**` (`layers/base/server/api/[...].ts`) during dev, SSR and tests. Real backend: `NUXT_PUBLIC_API_BASE=https://…` and `NUXT_MOCK=false`; keep the handlers for tests.
+- **Tests:** `pnpm test` (Vitest, `layers/**/__tests__/*.test.ts`). Test schemas and services; services run against the same MSW handlers.
+- **Auth:** `useAuthStore()` (Pinia, cookie token). `middleware/auth.global.ts` protects every page; public pages set `definePageMeta({ public: true })`. A 401 logs out.
+- **Sidebar menu** in `app/app.config.ts`.
+- In `h()` (table cells) import components from the package: `import { Badge } from '@unuy/vue/badge'`. `<UiBadge>` only works in templates.
+- Use `NuxtLink` for internal links; pass it to blocks via `:link="NuxtLink"` (from `#components`).
 - SSR-safe: no `window`/`document` at module scope.
+- **Public vs admin data:** admin composables (`usePostList`, `usePost`) hit `/posts` (all statuses); public ones (`usePublishedPostList`, `usePublishedPost`) hit `/public/posts` (published only). Public pages use only the public ones so drafts never leak.
+- **Editor:** `layers/posts/components/PostEditor.vue` (`<PostEditor :post>`), a full-page `EditorLayout`; pages using it set `definePageMeta({ layout: false })`. Draft → "Simpan Draf", publish → confirm → "Terbitkan".
+- **Rich text is HTML.** The mock sanitizes it on save (`cleanHtml` in `layers/posts/mocks/data.ts`, sanitize-html). Your backend must do the same; the public page renders it with `v-html`.
+- **SEO:** public pages `await suspense()` and call `useSeoMeta` (title, description, og:image from the cover).
+- **New content type** (e.g. Agenda): copy `layers/posts` → `layers/agenda`, rename, add a nav item.
