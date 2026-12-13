@@ -1,4 +1,5 @@
 import type { Component } from "vue"
+import type { IllustrationName } from "@/components/ui/illustration"
 import { reactive } from "vue"
 
 export interface ConfirmOptions {
@@ -10,6 +11,8 @@ export interface ConfirmOptions {
   variant?: "default" | "warning" | "destructive"
   /** Replace the variant icon (e.g. FileText for "Simpan draf?"). */
   icon?: Component
+  /** Show an illustration instead of the icon, e.g. `success` after saving, `error` when it failed. */
+  illustration?: IllustrationName
 }
 
 interface ConfirmState extends ConfirmOptions {
@@ -29,6 +32,6 @@ export const confirmState: ConfirmState = reactive({ open: false, title: "" })
 export function useConfirm(): (options: ConfirmOptions) => Promise<boolean> {
   return options => new Promise<boolean>((resolve) => {
     confirmState.resolve?.(false)
-    Object.assign(confirmState, { confirmText: undefined, cancelText: undefined, description: undefined, variant: undefined, icon: undefined }, options, { open: true, resolve })
+    Object.assign(confirmState, { confirmText: undefined, cancelText: undefined, description: undefined, variant: undefined, icon: undefined, illustration: undefined }, options, { open: true, resolve })
   })
 }

@@ -7,8 +7,8 @@ Open only the file you need.
 | File | Covers |
 |---|---|
 | [components-form-input.md](components-form-input.md) | Form & Input: button, button-group, checkbox, combobox, date-picker, date-range-picker, calendar, range-calendar, dynamic-form, field, file-upload, form, input, input-group, input-otp, pin-input, label, list-editor, multi-select, native-select, select, number-field, password-input, search-input, radio-group, rating, rich-text-editor, slider, switch, tags-input, textarea, toggle, toggle-group, questionnaire |
-| [components-data-display.md](components-data-display.md) | Data Display: data-table, table, row-actions, chart, stat-card, card, badge, avatar, avatar-group, app-logo, item, timeline, trace, tree-view, change-diff, code-block, kbd, marker, blockquote, carousel, attachment, empty, empty-state |
-| [components-feedback.md](components-feedback.md) | Feedback: alert, sonner, progress, skeleton, spinner |
+| [components-data-display.md](components-data-display.md) | Data Display: data-table, table, row-actions, chart, stat-card, card, badge, avatar, avatar-group, app-logo, item, timeline, trace, tree-view, change-diff, code-block, kbd, marker, blockquote, carousel, attachment, empty, empty-state, illustration |
+| [components-feedback.md](components-feedback.md) | Feedback: alert, sonner, progress, skeleton, spinner, loader |
 | [components-overlay.md](components-overlay.md) | Overlay: dialog, alert-dialog, confirm-dialog, import-dialog, sheet, drawer, popover, hover-card, tooltip, dropdown-menu, context-menu |
 | [components-navigation.md](components-navigation.md) | Navigation: sidebar, navigation-menu, menubar, breadcrumb, tabs, pagination, stepper, command, command-palette |
 | [components-layout.md](components-layout.md) | Layout: page-header, header-detail, accordion, collapsible, resizable, scroll-area, separator, aspect-ratio, device |

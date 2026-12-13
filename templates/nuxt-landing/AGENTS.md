@@ -27,7 +27,9 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 | Date / date range | `DatePicker` (v-model ISO `YYYY-MM-DD`) · `DateRangePicker` (v-model `{ start, end }`) · time: `<UiInput type="time">` |
 | Multi select / filter | `MultiSelect`, `Combobox`, `Select` |
 | Upload | `FileUpload` (`multiple`, `max-files`, per-file `progress` / `file-errors`) · rich text: `RichTextEditor` |
-| Empty state | `EmptyState` (`variant="empty"` or `"search"`) |
+| Empty state | `EmptyState` (`variant="empty"` or `"search"`); it shows the standard UNU illustration |
+| Illustration (empty, success, locked, error…) | `Illustration name="documents"` — 12 bundled UNU-line images; never copy `NotFound.png` / `Done.png` into `public/` |
+| Waiting screen (SSO callback, role switch, big import) | `await useLoader().wrap(fn, { title })` — mount `<UiLoaderProvider />` in app.vue first; inline `Loader` (`variant="logo"` or `"illustration"`) |
 | Detail page banner | `HeaderDetail` |
 | Dashboard numbers | `StatCard` (`loading`, `href`) |
 | Password with show/hide, strength bar, rule checklist | `PasswordInput` (`show-strength`, `show-hints`, `rules`) |
@@ -47,7 +49,7 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 | Notifications (navbar bell + inbox page) | `NotificationBell` (`items`, `@select`, `@mark-all-read`, slot `footer`) in AppShell `navbar-actions`; `NotificationList` for a full page (`items: { id, title, description?, time, read?, icon?, tone? }[]`) |
 | Weekly class schedule / timetable | `WeeklySchedule` (`events: { id, day, start: 'HH:MM', end, title, subtitle?, room?, tone? }[]`, `days`, `start-hour`, `end-hour`, `@select`); agenda list on mobile |
 | Onboarding / "complete your data" checklist | `OnboardingChecklist` (`steps: { id, title, description?, done?, action? }[]`, `title`, `dismissible`, `@action`, `@dismiss`) |
-| Confirmation with icon | `useConfirm()({ title, description, variant: 'default' \| 'warning' \| 'destructive', icon? })` |
+| Confirmation with icon | `useConfirm()({ title, description, variant: 'default' \| 'warning' \| 'destructive', icon?, illustration? })` |
 | Detail/status banner | `HeaderDetail` (`title`, `subtitle`, `fields: { label, value?, icon? }[]`, slots `actions`, `field-<i>`) |
 | Campus / public UNU site (PMB, web-unu, ortu-asuh style) | `CampusNavbar` (transparent → white on scroll), `CampusHero` (photo + dark overlay + gold pill badge), `CampusSection` (`tone`: light, muted, cream, dark, landing), `FeatureTiles`, `ChecklistMedia`, `ProgramCards` (scholarships, admission paths), `QuoteCarousel`, `GalleryCarousel`, `CampusFooter`, `StickyCta`, `WhatsAppFab`. Brand colors: `bg-ink`, `bg-landing`, `text-gold`, `bg-gold-dark` / Button `variant="gold"`, `bg-cream`, `border-straw`, `font-display` (Philosopher, load it yourself) |
 | 403 / 404 / 500 | `ErrorPage :code` |

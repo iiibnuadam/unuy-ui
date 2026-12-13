@@ -13,6 +13,9 @@ async function signOut() {
   if (await confirm({ title: 'Keluar dari aplikasi?', description: 'Perubahan yang belum disimpan akan hilang.', confirmText: 'Keluar', variant: 'warning' }))
     toast('Anda telah keluar')
 }
+async function saved() {
+  await confirm({ title: 'Data tersimpan', description: 'Perubahan sudah disimpan.', confirmText: 'Oke', illustration: 'success' })
+}
 async function ask() {
   await confirm({ title: 'Kirim pengajuan?', description: 'Pengajuan akan diteruskan ke BAAK.', confirmText: 'Kirim' })
 }
@@ -22,6 +25,7 @@ async function ask() {
   <UiButton variant="outline" @click="ask">Default</UiButton>
   <UiButton variant="outline" @click="signOut">Warning</UiButton>
   <UiButton variant="destructive" @click="remove">Hapus</UiButton>
+  <UiButton variant="outline" @click="saved">Ilustrasi</UiButton>
   <UiConfirmDialogProvider />
   <UiToaster />
 </Demo>
@@ -54,3 +58,4 @@ async function remove(row: Student) {
 | `confirmText` / `cancelText` | `'Ya, lanjutkan'` / `'Batal'` |
 | `variant` | `'default' \| 'warning' \| 'destructive'` — ikon di lingkaran (gaya Preline); `destructive` juga membuat tombol konfirmasi merah |
 | `icon` | `Component` — ganti ikon varian, mis. `FileText` untuk "Simpan draf?" |
+| `illustration` | nama [ilustrasi](/components/illustration) menggantikan ikon, mis. `'success'` setelah simpan, `'error'` saat gagal |

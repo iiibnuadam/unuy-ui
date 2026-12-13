@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue"
 import { computed } from "vue"
+import type { IllustrationName } from "@/components/ui/illustration"
 import { Button } from "@/components/ui/button"
+import { Illustration } from "@/components/ui/illustration"
 
 const props = withDefaults(defineProps<{
   code?: number | string
@@ -9,7 +11,9 @@ const props = withDefaults(defineProps<{
   description?: string
   homeHref?: string
   homeLabel?: string
-  /** Illustration URL; replaces the big code number. */
+  /** Illustration by name (e.g. `locked` for 403, `connection-error` for 500); replaces the big code number. */
+  illustration?: IllustrationName
+  /** Your own picture URL; replaces the big code number. */
   image?: string
 }>(), { code: 404, homeHref: "/", homeLabel: "Kembali ke beranda" })
 
@@ -28,6 +32,7 @@ const text = computed(() => copy[String(props.code)] ?? copy[500]!)
 <template>
   <main class="flex min-h-dvh flex-col items-center justify-center gap-6 p-6 text-center">
     <img v-if="image" :src="image" alt="" class="w-48 max-w-full">
+    <Illustration v-else-if="illustration" :name="illustration" class="w-56" />
     <p v-else class="text-primary text-7xl font-semibold tabular-nums">{{ code }}</p>
     <div class="space-y-2">
       <h1 class="text-2xl font-semibold">{{ title ?? text[0] }}</h1>

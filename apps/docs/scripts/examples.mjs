@@ -98,7 +98,7 @@ function topKeys(body) { // keys at depth 0 of an object literal body
 export function variantOptions(name, component) {
   const dir = new URL(`${name}/`, lib)
   if (!existsSync(dir)) return {}
-  const files = Object.fromEntries(readdirSync(dir).map(f => [f, readFileSync(new URL(f, dir), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')]))
+  const files = Object.fromEntries(readdirSync(dir).filter(f => /\.(vue|ts)$/.test(f)).map(f => [f, readFileSync(new URL(f, dir), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')]))
   const main = files[`${component}.vue`] ?? ''
   const props = main.match(/defineProps<([\s\S]*?)>\(\)/)?.[1] ?? main.match(/interface \w*Props[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? ''
   const declared = key => new RegExp(`\\b${key}\\??\\s*:`).test(props) || /VariantProps|Variants\[/.test(props) || /VariantProps|Variants\[/.test(main)

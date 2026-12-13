@@ -542,6 +542,15 @@
     "composables": []
   },
   {
+    "name": "illustration",
+    "group": "ui",
+    "path": "illustration",
+    "components": [
+      "Illustration"
+    ],
+    "composables": []
+  },
+  {
     "name": "import-dialog",
     "group": "ui",
     "path": "import-dialog",
@@ -630,6 +639,18 @@
       "ListEditor"
     ],
     "composables": []
+  },
+  {
+    "name": "loader",
+    "group": "ui",
+    "path": "loader",
+    "components": [
+      "Loader",
+      "LoaderProvider"
+    ],
+    "composables": [
+      "useLoader"
+    ]
   },
   {
     "name": "marker",

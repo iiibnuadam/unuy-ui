@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New `Illustration`: the UNU line illustrations used across SIAKAD, OBA, Portal and PMB, bundled in the package (12 names: `empty`, `search`, `documents`, `tasks`, `locked`, `success`, `error`, `warning`, `danger`, `document-warning`, `document-parse`, `connection-error`; ~66 KB in all, each loaded only when shown). Apps no longer need their own copies in `public/`.
+- `EmptyState` shows the `empty` / `search` illustration by default (so do `DataTable` and `ListEditor`); new prop `illustration` picks another, `icon` brings back the icon circle. `useConfirm` and `ErrorPage` take `illustration` too.
+- New `Loader`, `LoaderProvider` and `useLoader()`: a waiting screen with the UNU emblem in a spinning ring (or the `tasks` illustration), inline or fullscreen. `useLoader().wrap(fn, { title })` shows it while `fn` runs. The starters mount `LoaderProvider`.
+- `AppLogo` bundles the UNU emblem instead of loading it from a hashed SIAKAD URL that broke on every SIAKAD deploy.
 - Sidebar: menu items, sub-items and item actions are pill-shaped on hover and focus too, matching the active item (they were `rounded-md` until active).
 - `AuthLayout variant="photo"` follows the SIAKAD login: 7:5 photo / form split, muted right panel, footer bar (slot `footer`), new `imageAlt` prop. The Nuxt and Vue starters use it with the UNU building photo (`public/img/unu-building.jpg`).
 - Docs: UNUY UI wordmark with the UNU Yogyakarta emblem, Bricolage Grotesque for the wordmark and headings, favicon and apple-touch icon, SEO (canonical, Open Graph and Twitter tags with a share image, sitemap, robots.txt, `noindex` on demo frames), and a Tech Stack page listing every dependency with its version and role.

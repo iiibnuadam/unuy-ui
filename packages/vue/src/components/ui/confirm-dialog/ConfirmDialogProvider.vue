@@ -12,6 +12,7 @@ import { CircleHelp, Trash2, TriangleAlert } from "@lucide/vue"
 import { cn } from "cn"
 import { computed } from "vue"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { Illustration } from "@/components/ui/illustration"
 import { confirmState } from "./useConfirm"
 
 const tone = computed(() => ({
@@ -31,7 +32,8 @@ function close(value: boolean) {
   <AlertDialog :open="confirmState.open" @update:open="(v) => !v && close(false)">
     <AlertDialogContent class="sm:max-w-sm">
       <AlertDialogHeader class="items-center text-center sm:text-center">
-        <span :class="cn('mb-3 flex size-15.5 items-center justify-center rounded-full ring-4', tone.class)" aria-hidden="true">
+        <Illustration v-if="confirmState.illustration" :name="confirmState.illustration" class="mb-1 w-40" />
+        <span v-else :class="cn('mb-3 flex size-15.5 items-center justify-center rounded-full ring-4', tone.class)" aria-hidden="true">
           <component :is="confirmState.icon ?? tone.icon" class="size-6" />
         </span>
         <AlertDialogTitle>{{ confirmState.title }}</AlertDialogTitle>

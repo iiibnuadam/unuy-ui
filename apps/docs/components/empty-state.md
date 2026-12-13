@@ -1,6 +1,6 @@
 # Empty State
 
-Dua kondisi wajib dibedakan: **belum ada data** dan **pencarian tidak ditemukan**. `DataTable` memilih otomatis lewat prop `searchActive`.
+Dua kondisi wajib dibedakan: **belum ada data** dan **pencarian tidak ditemukan**. `DataTable` memilih otomatis lewat prop `searchActive`. Gambarnya memakai [ilustrasi standar](/components/illustration) `empty` dan `search`.
 
 <script setup>
 import { Plus } from '@lucide/vue'
@@ -12,6 +12,8 @@ import { Plus } from '@lucide/vue'
       <UiButton size="sm"><Plus /> Tambah Mahasiswa</UiButton>
     </UiEmptyState>
     <UiEmptyState variant="search" />
+    <UiEmptyState illustration="documents" title="Pilih filter terlebih dahulu" description="Pilih tahun akademik dan program studi untuk melihat data." />
+    <UiEmptyState :icon="Plus" title="Pakai ikon" description="Kalau ilustrasi terlalu besar, misalnya di dalam kartu kecil." class="p-8" />
   </div>
 </Demo>
 
@@ -20,12 +22,14 @@ import { Plus } from '@lucide/vue'
   <UiButton size="sm"><Plus /> Tambah Mahasiswa</UiButton>
 </UiEmptyState>
 <UiEmptyState variant="search" />
+<UiEmptyState illustration="documents" title="Pilih filter terlebih dahulu" description="Pilih tahun akademik dan program studi untuk melihat data." />
 ```
 
 | Prop | Tipe | Default |
 |---|---|---|
 | `variant` | `'empty' \| 'search'` | `'empty'` |
 | `title`, `description` | `string` | teks bawaan per varian |
-| `icon` | `Component` | `Inbox` / `SearchX` |
-| `image` | `string` — URL ilustrasi, menggantikan ikon | — |
+| `illustration` | nama [ilustrasi](/components/illustration), atau `false` untuk ikon | `'empty'` / `'search'` |
+| `icon` | `Component` — tampilkan ikon (dalam lingkaran) alih-alih ilustrasi | — |
+| `image` | `string` — URL gambar sendiri | — |
 | slot default | tombol aksi | — |

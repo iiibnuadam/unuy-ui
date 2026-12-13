@@ -70,6 +70,7 @@ async function remove(row: Student) {
 | `confirmText` / `cancelText` | `'Ya, lanjutkan'` / `'Batal'` |
 | `variant` | `'default' \| 'warning' \| 'destructive'` — ikon di lingkaran (gaya Preline); `destructive` juga membuat tombol konfirmasi merah |
 | `icon` | `Component` — ganti ikon varian, mis. `FileText` untuk "Simpan draf?" |
+| `illustration` | nama [ilustrasi](/components/illustration) menggantikan ikon, mis. `'success'` setelah simpan, `'error'` saat gagal |
 
 ---
 
