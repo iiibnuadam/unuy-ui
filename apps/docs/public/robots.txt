@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iiibnuadam.github.io/unuy-ui/sitemap.xml
+Sitemap: https://unuy-ui.ibnuadam.my.id/sitemap.xml
