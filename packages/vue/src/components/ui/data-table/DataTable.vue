@@ -181,7 +181,7 @@ function pinClass(column: Column<TData, unknown>, head = false) {
       :style="maxHeight ? { '--dt-max-h': maxHeight } : undefined"
     >
       <Table :container-class="maxHeight && 'max-h-(--dt-max-h)'">
-        <TableHeader class="bg-card sticky top-0 z-10 shadow-sm">
+        <TableHeader class="sticky top-0 z-10">
           <TableRow v-for="group in table.getHeaderGroups()" :key="group.id" class="hover:bg-transparent">
             <TableHead
               v-for="header in group.headers"

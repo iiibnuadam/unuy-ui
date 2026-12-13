@@ -75,7 +75,7 @@ defineExpose({ score, level, valid })
         :required="required"
         :aria-invalid="invalid || undefined"
         :class="cn(
-          'placeholder:text-muted-foreground dark:bg-input/30 border-input h-10 w-full min-w-0 rounded-lg border bg-transparent px-4 py-2.5 text-base outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+          'placeholder:text-muted-foreground dark:bg-input/30 border-input h-10 w-full min-w-0 rounded-lg border bg-background px-4 py-2.5 text-base outline-none transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
           'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3',
           'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
           toggleable && 'pe-11',

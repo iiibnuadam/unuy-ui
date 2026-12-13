@@ -9,6 +9,8 @@
   - `AppBreadcrumb`: earlier items are muted, the current page normal weight (no more bold).
   - `DataTable`: pagination and the total sit inside the table card; headers are `text-xs font-semibold uppercase`, sortable ones too.
   - `StatCard`: uppercase label, plain muted icon at the top right.
+  - Form controls (`Input`, `Select`, `NativeSelect`, `Textarea`, `NumberField`, `PasswordInput`) are white (`bg-background`) instead of transparent, so filters stay white on the grey content area. Table headers have a `bg-muted` background.
+  - Profile menu (`AppNavbar` / `AppShell`): large avatar, full name, "role • module", "Saat ini Anda sedang mengakses", and bordered rows "Ubah Role" (inline list of `user.roles`), "Ubah Modul", "Keluar Sesi". New `ShellUser` fields `roles` and `module`; new emits `changeRole(role)` and `changeModule`.
   - `AuthLayout variant="photo"` puts the form in a white card. `LoginForm` says "Kata Sandi" and has a password placeholder.
 - New `ModuleRolePicker` block (`@unuy/vue/blocks/auth`): after SSO, pick a module, then a role in it, in one card (SIAKAD). `v-model:module`, `v-model:role`, `submit({ module, role })`, `back`, Indonesian `labels`.
 - Starters require `@unuy/vue` ^0.2.5 and get a welcome banner on the dashboard. Docs: login example with email + Google, new module picker example.

@@ -50,11 +50,11 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 | `currentPath` | `string` | active path (to highlight and open sub-menus) |
 | `appName`, `appSubtitle`, `logoSrc` | `string` | identity in the sidebar (`AppLogo`) |
 | `breadcrumbs` | `{ title, to? }[]` | last item = current page |
-| `user` | `{ name, email?, avatar?, role? }` | user menu at the top right |
+| `user` | `{ name, email?, avatar?, role?, roles?, module? }` | profile menu at the top right (SIAKAD): two or more `roles` show "Ubah Role", `module` shows the current module and "Ubah Modul" |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
 | `navigate` | `(to) => void` | used by the command palette |
 | `commands` | `CommandPaletteGroup[]` | extra ⌘K groups, e.g. quick actions |
 
-Slots: default (content), `navbar-actions` (e.g. notifications, role picker), `user-menu` (extra user menu items), `sidebar-footer`. Emits: `logout`.
+Slots: default (content), `navbar-actions` (e.g. notifications, role picker), `user-menu` (extra user menu items), `sidebar-footer`. Emits: `logout`, `changeRole(role)`, `changeModule`.
 
 Its parts are also exported on their own: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.
