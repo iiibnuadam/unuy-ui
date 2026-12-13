@@ -4,7 +4,10 @@ export {
   entrySummary,
   findComponent,
   findEntry,
+  findMonorepoRoot,
   loadCatalog,
+  loadLiveCatalog,
+  resolveCatalogPath,
   searchEntries,
   suggestEntryName,
 } from './catalog.js'

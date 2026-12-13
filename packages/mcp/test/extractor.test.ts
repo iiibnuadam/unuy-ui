@@ -1,17 +1,49 @@
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
-import { extractCatalog, loadCatalog } from '../src/index.js'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { extractCatalog, loadCatalog, type Catalog } from '../src/index.js'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
+let fresh: Catalog
+
+beforeAll(async () => {
+  fresh = await extractCatalog({ repoRoot })
+}, 30000)
+
 describe('extractCatalog', () => {
-  it('extracts every component entry from the monorepo', async () => {
-    const catalog = await extractCatalog({ repoRoot })
+  it('extracts every component entry from the monorepo', () => {
+    const catalog = fresh
     expect(catalog.entries.length).toBeGreaterThanOrEqual(100)
     expect(catalog.version).toMatch(/^\d+\.\d+\.\d+$/)
     const totalComponents = catalog.entries.reduce((n, e) => n + e.components.length, 0)
     expect(totalComponents).toBeGreaterThan(400)
+  })
+
+  it('keeps the bundled catalog in sync with components, blocks, tokens, templates, starters, and skill', () => {
+    const bundled = loadCatalog()
+    const strip = (c: Catalog) => ({ ...c, generatedAt: '' })
+    expect(
+      strip(bundled),
+      'MCP catalog is stale. Run `pnpm --filter @unuy/mcp build` (or `pnpm dev:mcp` while editing) and commit any affected docs/skill references.',
+    ).toEqual(strip(fresh))
+  })
+
+  it('covers every manifest entry, docs page template, and starter', () => {
+    const catalog = loadCatalog()
+    const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'packages/vue/src/manifest.json'), 'utf8')) as { name: string; group: 'ui' | 'blocks' }[]
+    for (const item of manifest) {
+      expect(catalog.entries.some(e => e.name === item.name && e.group === item.group), `missing ${item.group}/${item.name}`).toBe(true)
+    }
+
+    const exampleFiles = fs.readdirSync(path.join(repoRoot, 'apps/docs/examples')).filter(f => f.endsWith('Page.vue'))
+    expect(catalog.templates.length).toBe(exampleFiles.length)
+
+    for (const starter of ['nuxt-starter', 'vue-starter', 'nuxt-landing', 'nuxt-cms']) {
+      const info = catalog.starters.find(s => s.name === starter)!
+      expect(info.agentsMd).toContain('UNUY UI')
+    }
   })
 
   it('resolves CVA unions, defaults, JSDoc, and inherited reka-ui props on Button', () => {

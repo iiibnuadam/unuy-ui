@@ -24,7 +24,7 @@ features:
   - title: Blocks & page templates
     details: App shell (sidebar + navbar + breadcrumb + ⌘K), halaman auth, section landing page, halaman CRUD, detail, dashboard, error.
   - title: Ramah AI agent
-    details: Skill `unuy-ui` untuk Claude Code, Codex, Antigravity, Kimi, Cursor, dan agent lain, AGENTS.md siap copy, aturan desain tertulis, dan komponen komposit yang membuat agent menulis lebih sedikit kode.
+    details: Skill `unuy-ui` plus server `@unuy/mcp` (props, varian, dan v-model persis hasil ekstraksi source, template halaman utuh, dan `validate_code`) untuk Kimi Code, Claude Code, Cursor, dan agent lain.
   - title: Token, bukan warna acak
     details: Tailwind v4 theme di @unuy/tokens — hijau UNU sebagai primary, status success/warning/info, dark mode via .dark.
 ---

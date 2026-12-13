@@ -24,7 +24,7 @@ features:
   - title: Blocks & page templates
     details: App shell (sidebar + navbar + breadcrumb + ⌘K), auth pages, landing page sections, CRUD, detail, dashboard and error pages.
   - title: Built for AI agents
-    details: The `unuy-ui` skill for Claude Code, Codex, Antigravity, Kimi, Cursor and other agents, a ready-to-copy AGENTS.md, written design rules, and composite components so agents write less code.
+    details: The `unuy-ui` skill plus the `@unuy/mcp` server (exact source-extracted props, variants and v-models, full page templates, and `validate_code`) for Kimi Code, Claude Code, Cursor and other agents.
   - title: Tokens, not random colors
     details: A Tailwind v4 theme in @unuy/tokens — UNU green as primary, success/warning/info status colors, dark mode via .dark.
 ---

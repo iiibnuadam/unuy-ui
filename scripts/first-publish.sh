@@ -10,10 +10,10 @@ pnpm install --frozen-lockfile
 pnpm -r --filter "./packages/*" build
 
 rm -rf .tgz && mkdir .tgz
-for p in tokens vue; do (cd packages/$p && pnpm pack --pack-destination ../../.tgz); done
+for p in tokens vue create-unuy-ui-app mcp; do (cd packages/$p && pnpm pack --pack-destination ../../.tgz); done
 for t in .tgz/*.tgz; do
   echo "→ publishing $t"
   npm publish "$t" --access public
 done
 rm -rf .tgz
-echo "Done: $(npm view @unuy/tokens version) / $(npm view @unuy/vue version)"
+echo "Done: $(npm view @unuy/tokens version) / $(npm view @unuy/vue version) / $(npm view @unuy/mcp version)"

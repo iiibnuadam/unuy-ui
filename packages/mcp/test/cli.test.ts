@@ -64,4 +64,21 @@ describe('unuy-mcp CLI', () => {
     expect(res.status).toBe(0)
     expect(res.stdout).toContain('No UNUY UI issues')
   })
+
+  it('loads a custom catalog via --catalog and extracts live from source via loadLiveCatalog', async () => {
+    const { loadLiveCatalog, resolveCatalogPath } = await import('../src/index.js')
+    const bundledPath = resolveCatalogPath()
+    expect(fs.existsSync(bundledPath)).toBe(true)
+
+    const dir = makeTmp()
+    const custom = JSON.parse(fs.readFileSync(bundledPath, 'utf8'))
+    custom.version = '9.9.9'
+    const customPath = path.join(dir, 'catalog.json')
+    fs.writeFileSync(customPath, JSON.stringify(custom))
+    expect(resolveCatalogPath(customPath)).toBe(customPath)
+
+    const repoRoot = path.resolve(pkgDir, '../..')
+    const live = await loadLiveCatalog(repoRoot)
+    expect(live.entries.length).toBeGreaterThanOrEqual(100)
+  })
 })

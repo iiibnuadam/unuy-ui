@@ -1,14 +1,43 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { Catalog, ComponentEntry, ComponentGroup, ComponentMeta } from './types.js'
+import { extractCatalog } from './extractor/index.js'
 import { closestMatch, kebabCase, normalizeComponentName, normalizeEntryName } from './utils.js'
 
 let cached: Catalog | undefined
 
-export function loadCatalog(): Catalog {
-  if (cached) return cached
-  const url = new URL('./generated/catalog.json', import.meta.url)
-  cached = JSON.parse(fs.readFileSync(url, 'utf8')) as Catalog
+export function resolveCatalogPath(explicitPath?: string): string {
+  const custom = explicitPath ?? process.env.UNUY_MCP_CATALOG
+  return custom ? path.resolve(custom) : fileURLToPath(new URL('./generated/catalog.json', import.meta.url))
+}
+
+export function loadCatalog(catalogPath?: string): Catalog {
+  const custom = catalogPath ?? process.env.UNUY_MCP_CATALOG
+  if (!custom && cached) return cached
+  const catalog = JSON.parse(fs.readFileSync(resolveCatalogPath(custom), 'utf8')) as Catalog
+  if (!custom) cached = catalog
+  return catalog
+}
+
+export function findMonorepoRoot(startDir = path.dirname(fileURLToPath(import.meta.url))): string | undefined {
+  let dir = path.resolve(startDir)
+  for (let i = 0; i < 8; i++) {
+    if (fs.existsSync(path.join(dir, 'pnpm-workspace.yaml')) && fs.existsSync(path.join(dir, 'packages/vue/src/components'))) {
+      return dir
+    }
+    const parent = path.dirname(dir)
+    if (parent === dir) break
+    dir = parent
+  }
+  return undefined
+}
+
+/** Extracts the catalog directly from a local unuy-ui checkout instead of the bundled JSON. */
+export async function loadLiveCatalog(repoRoot?: string): Promise<Catalog> {
+  const root = repoRoot ?? findMonorepoRoot()
+  if (!root) throw new Error('Could not find the unuy-ui monorepo root (expected packages/vue/src/components). Pass --repo <path>.')
+  cached = await extractCatalog({ repoRoot: root })
   return cached
 }
 

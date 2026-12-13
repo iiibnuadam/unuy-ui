@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { loadCatalog } from './catalog.js'
+import { loadCatalog, loadLiveCatalog } from './catalog.js'
 import { createUnuyMcpServer } from './server.js'
 import { validateCode } from './validator/check.js'
 
@@ -25,6 +25,11 @@ Usage:
   unuy-mcp init [options]                Add the UNUY UI MCP server to your AI client config
   unuy-mcp check <file.vue> [options]    Validate a Vue/Nuxt file against UNUY UI APIs & design rules
 
+Options for serve:
+  --catalog <path>  Load a specific catalog.json (or set UNUY_MCP_CATALOG)
+  --live            Extract the catalog live from a local unuy-ui checkout (or set UNUY_MCP_LIVE=1)
+  --repo <path>     Path to the unuy-ui monorepo root (used with --live)
+
 Options for init:
   --client <name>   kimi | claude | cursor | vscode | all (default: all)
   --global          Write to user-level config instead of the current project
@@ -43,12 +48,13 @@ Examples:
 function parseFlags(args: string[]) {
   const positional: string[] = []
   const flags: Record<string, string | boolean> = {}
+  const valueFlags = new Set(['client', 'dir', 'framework', 'catalog', 'repo'])
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!
     if (a.startsWith('--')) {
       const key = a.slice(2)
       const next = args[i + 1]
-      if (next && !next.startsWith('--') && (key === 'client' || key === 'dir' || key === 'framework')) {
+      if (next && !next.startsWith('--') && valueFlags.has(key)) {
         flags[key] = next
         i++
       } else {
@@ -146,17 +152,21 @@ async function runCheck(args: string[]) {
   if (!result.valid) process.exitCode = 1
 }
 
-async function runServe() {
-  const catalog = loadCatalog()
+async function runServe(args: string[]) {
+  const { flags } = parseFlags(args)
+  const live = Boolean(flags.live) || process.env.UNUY_MCP_LIVE === '1'
+  const catalog = live
+    ? await loadLiveCatalog(flags.repo ? String(flags.repo) : undefined)
+    : loadCatalog(flags.catalog ? String(flags.catalog) : undefined)
   const server = createUnuyMcpServer(catalog)
   const transport = new StdioServerTransport()
   await server.connect(transport)
-  console.error(`@unuy/mcp v${catalog.version} running on stdio (${catalog.entries.length} component entries)`)
+  console.error(`@unuy/mcp v${catalog.version} running on stdio (${catalog.entries.length} component entries${live ? ', live from source' : ''})`)
 }
 
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2)
-  if (!cmd || cmd === 'serve') return runServe()
+  if (!cmd || cmd === 'serve') return runServe(cmd ? rest : process.argv.slice(2))
   if (cmd === '--help' || cmd === '-h' || cmd === 'help') {
     process.stdout.write(HELP)
     return

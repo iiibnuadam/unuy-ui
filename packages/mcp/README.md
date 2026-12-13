@@ -84,13 +84,71 @@ npx -y @unuy/mcp@latest check src/pages/Home.vue --framework vue
 
 Exits with code `1` if any `error`-severity issue is found (warnings do not fail the command). Pass `--json` for machine-readable output.
 
-## Development (in this monorepo)
+## Recommended agent workflow (cara pakai)
+
+Pair `@unuy/mcp` with the `unuy-ui` skill (`npx skills add iiibnuadam/unuy-ui`):
+
+1. **Find the right piece:** `search_components({ query: "frozen columns pagination table" })` → `data-table` + `blocks/table`.
+2. **Read the exact contract:** `get_component_api({ name: "data-table" })` → `columns`, `data`, `manual`, `:total`, `v-model:page`, `v-model:page-size`, `:pin`, `:loading`, `:error`, `@retry`, `@row-click`.
+3. **Start from working code:** `get_page_template({ name: "crud" })` or `get_component_examples({ name: "data-table" })`.
+4. **Write the `.vue` file**, then call `validate_code({ code, filename })` and fix all `error` issues (and clean up warnings).
+5. **Build & check visually:** `pnpm build` (Nuxt: `npx nuxi typecheck`), then check light/dark mode, narrow widths, and loading/error/empty states.
+
+Or invoke a built-in MCP prompt directly from your client: `build-page`, `build-crud`, or `migrate-to-unuy`.
+
+### Keeping `@unuy/vue` and `@unuy/mcp` versions aligned
+
+Install matching versions in your app (`pnpm add @unuy/vue@latest && npx -y @unuy/mcp@latest init`). The catalog is regenerated from `@unuy/vue` source on every release. If the installed `@unuy/vue` version differs from the MCP catalog version, tool responses include a `versionNote` so the agent knows.
+
+## Development & sync flow (in this monorepo)
+
+Every catalog entry is derived from a single source of truth — there is no hand-maintained API list to forget:
+
+| You change | Extracted from | Exposed through |
+|---|---|---|
+| Component (`packages/vue/src/components/ui/<name>/`) | `<script setup>` props/models/emits/slots + `index.ts` CVA & types | `search_components`, `get_component_api`, `validate_code` |
+| Block (`packages/vue/src/components/blocks/<group>/`) | Exported `.vue` files + `types.ts` / composables | `get_component_api`, `get_starter_guide`, `validate_code` |
+| Design tokens (`packages/tokens/theme.css`) | `:root`, `.dark`, `@theme inline` | `get_design_tokens`, `validate_code` |
+| Component/block docs (`apps/docs/components/*.md`, `apps/docs/blocks/*.md`) | Description, ```vue fences, usage notes | `get_component_examples`, `search_components` |
+| Page template (`apps/docs/examples/*Page.vue`) | Full `.vue` SFC + `<Ui*>` usage | `get_page_template` |
+| Starter (`templates/<name>/AGENTS.md`, `package.json`) | Starter conventions & description | `get_starter_guide` |
+| Skill & guides (`skills/unuy-ui/references/*`, `apps/docs/guide/*`) | Design rules, recipes, migration, SEO | `get_guide`, `search_components` (`useFor`) |
+
+### Watch mode while editing
 
 ```bash
-pnpm --filter @unuy/mcp build   # tsc + extract catalog into dist/generated/catalog.json
-pnpm --filter @unuy/mcp test    # build + vitest (extractor, validator, MCP server, CLI)
-pnpm --filter @unuy/mcp typecheck
+pnpm dev:mcp   # or: pnpm --filter @unuy/mcp dev
 ```
+
+Runs `tsc` once, extracts `dist/generated/catalog.json` + `src/generated/catalog.json`, then watches `packages/vue/src`, `packages/tokens/theme.css`, `apps/docs/{components,blocks,guide,foundations,examples,scripts}`, `skills/unuy-ui`, and `templates/` (ignoring `node_modules`, `.nuxt`, `dist`, `.output`). Saving a file rebuilds the catalog in ~2s and prints a count diff (e.g. `props: 2189 → 2191`).
+
+To have an MCP client read **live from source on startup** instead of the bundled JSON:
+
+```json
+{
+  "mcpServers": {
+    "unuy-ui": {
+      "command": "node",
+      "args": ["/path/to/unuy-ui/packages/mcp/dist/cli.js", "serve", "--live"],
+      "env": { "UNUY_MCP_LIVE": "1" }
+    }
+  }
+}
+```
+
+You can also point any client at a specific file with `--catalog /path/to/catalog.json` (or `UNUY_MCP_CATALOG`).
+
+### Checks & release
+
+```bash
+pnpm --filter @unuy/mcp build       # tsc + extract catalog into dist/generated/catalog.json
+pnpm --filter @unuy/mcp test        # build + vitest (includes a catalog-vs-source freshness test)
+pnpm --filter @unuy/mcp typecheck
+pnpm --filter docs build            # regenerates skills/unuy-ui/references/api (commit it)
+```
+
+- `test/extractor.test.ts` fails if `loadCatalog()` differs from a fresh `extractCatalog()` of the repo, or if any manifest entry / page template / starter is missing.
+- `.github/workflows/release.yml` runs `@unuy/mcp` tests and publishes `mcp` after `tokens`, `vue`, and `create-unuy-ui-app` on every `v*` tag (and `@unuy/mcp`'s `prepack` rebuilds the catalog during `pnpm pack`).
 
 Programmatic use:
 

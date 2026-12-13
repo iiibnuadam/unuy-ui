@@ -6,6 +6,8 @@
   "engines": { "node": ">=22.19" },
   "scripts": {
     "build": "pnpm -r --filter ./packages/* build",
+    "build:mcp": "pnpm --filter @unuy/mcp build",
+    "dev:mcp": "pnpm --filter @unuy/mcp dev",
     "dev:docs": "pnpm --filter docs dev",
     "dev:storybook": "pnpm --filter storybook dev",
     "build:docs": "pnpm --filter docs build",

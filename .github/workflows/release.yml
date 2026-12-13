@@ -30,10 +30,11 @@ jobs:
           done
       - run: pnpm --filter @unuy/vue test
       - run: pnpm -r --filter "./packages/*" build
+      - run: pnpm --filter @unuy/mcp test
       # pnpm pack rewrites workspace:* to real versions; npm publish does the OIDC exchange.
       # Libraries first; versions already on npm are skipped (e.g. a first manual publish of a new package).
       - run: |
-          for p in tokens vue create-unuy-ui-app; do
+          for p in tokens vue create-unuy-ui-app mcp; do
             N=$(node -p "require('./packages/$p/package.json').name")
             V=$(node -p "require('./packages/$p/package.json').version")
             if npm view "$N@$V" version >/dev/null 2>&1; then echo "skip $N@$V (already published)"; continue; fi
