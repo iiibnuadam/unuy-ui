@@ -2,6 +2,7 @@
 
 ## 0.2.1
 
+- Tokens: dark-mode `--primary`, `--ring`, `--sidebar-primary` and `--sidebar-ring` use `unu-700` instead of `unu-600`, so white text on primary buttons meets WCAG AA (contrast 5.0, was 3.3).
 - Docs: the Theming & Token page shows every token live from `theme.css`: the UNU green scale, gold and landing palettes, semantic tokens in light and dark with WCAG contrast, radius, typography, dark-mode setup, and a theme playground that writes the CSS override for you.
 - New blocks: `ProfileHeader` + `ProfileDetails` (profile page), `NotificationBell` + `NotificationList` (navbar bell with popover, inbox), `WeeklySchedule` (class timetable; agenda list on mobile), `OnboardingChecklist` (steps with progress).
 - Storybook (`apps/storybook`, `pnpm dev:storybook`): 195 stories generated from the docs pages, with a Controls panel for each component's props and a "Semua Varian" grid. Deployed with the docs at `/storybook/`.
