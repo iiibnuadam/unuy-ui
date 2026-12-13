@@ -68,16 +68,17 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 11. UI copy in Indonesian.
 
 ## Project conventions (CMS starter)
-Two halves: a **public site** (`/`, `/berita/:slug`, layout `public`) and an **admin** (`/admin/**`, layout `dashboard`, login required). Both live in `layers/posts`. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+Two halves: a **public site** (`/`, `/berita/:slug`, layout `public`) and an **admin** (`/admin/**`, layout `dashboard`, login required). Their pages are in `app/pages` (layouts in `app/layouts`); the logic of both is in `layers/posts`. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
 
 ```
-app/                 theme (assets/css), menu (app.config.ts), app.vue, error.vue
+app/                 theme (assets/css), menu (app.config.ts), app.vue, error.vue,
+                     layouts/ and EVERY page: pages/<route>.vue (all routes in one folder)
 layers/base/         foundation: services/api.ts, stores/useAuthStore.ts, auth middleware,
-                     layouts (auth, dashboard), login page, vue-query plugin, mock API route
-layers/<feature>/    one module = one folder, depends only on base:
-  pages/  components/  composables/  services/  schemas/  types/  utils/  mocks/  __tests__/
+                     vue-query plugin, mock API route
+layers/<feature>/    the logic of one module, depends only on base (no pages/, no layouts/):
+  components/  composables/  services/  schemas/  types/  utils/  mocks/  __tests__/
 ```
-Every folder in `layers/` loads automatically (no `extends`). Base never imports a feature.
+Every folder in `layers/` loads automatically (no `extends`). Base never imports a feature. Pages stay thin: they call the feature's composables and render UNUY UI components.
 
 **Data flow:** page → composable (`useXList`, `useX`, `useXMutation`, TanStack Query) → service (`xService.list/get/create/update/remove`) → `api()` from `#layers/base/services/api`.
 - Pages never call `api()` or write URLs. Services are plain objects; only composables call them.
@@ -98,4 +99,4 @@ Every folder in `layers/` loads automatically (no `extends`). Base never imports
 - **Editor:** `layers/posts/components/PostEditor.vue` (`<PostEditor :post>`), a full-page `EditorLayout`; pages using it set `definePageMeta({ layout: false })`. Draft → "Simpan Draf", publish → confirm → "Terbitkan".
 - **Rich text is HTML.** The mock sanitizes it on save (`cleanHtml` in `layers/posts/mocks/data.ts`, sanitize-html). Your backend must do the same; the public page renders it with `v-html`.
 - **SEO:** public pages `await suspense()` and call `useSeoMeta` (title, description, og:image from the cover).
-- **New content type** (e.g. Agenda): copy `layers/posts` → `layers/agenda`, rename, add a nav item.
+- **New content type** (e.g. Agenda): copy `layers/posts` → `layers/agenda` and the pages it needs (`app/pages/admin/posts` → `app/pages/admin/agenda`), rename, add a nav item.

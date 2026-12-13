@@ -1,15 +1,15 @@
 # Recipes
 
-Paths below are for `nuxt-starter` and `nuxt-cms` (Nuxt layers: one module = one folder in `layers/`, depending only on `layers/base`). In `vue-starter` the same pieces live in `src/types`, `src/api/<x>.ts`, `src/pages/<x>/`, `src/router.ts`, `src/nav.ts`, and pages fetch with `useAsync(fn, [filters])`.
+Paths below are for `nuxt-starter` and `nuxt-cms` (Nuxt layers, like SIAKAD: every page in `app/pages`, the logic of each module in its own folder in `layers/`, depending only on `layers/base`). In `vue-starter` the same pieces live in `src/types`, `src/api/<x>.ts`, `src/pages/<x>/`, `src/router.ts`, `src/nav.ts`, and pages fetch with `useAsync(fn, [filters])`.
 
 ## CRUD module (list + add/edit + delete + detail)
 
-Copy `layers/students` to `layers/<x>` and rename. Data flow: page → composable (TanStack Query) → service → `api()` from `#layers/base/services/api`.
+Copy `layers/students` to `layers/<x>` and `app/pages/dashboard/students` to `app/pages/dashboard/<x>`, then rename. Data flow: page → composable (TanStack Query) → service → `api()` from `#layers/base/services/api`.
 
 1. **Schema + types**: `schemas/<x>.schema.ts` (zod `xPayloadSchema`, the API contract, also used by the form) and `types/<x>.type.ts` (`X extends XPayload`, `XListParams`). Import by path.
 2. **Service** `services/<x>.service.ts`: plain object, one function per endpoint (`list/get/create/update/remove`). List returns `{ data, total }`. Only composables call it.
 3. **Composables** (auto-imported): `useXList(params)` / `useX(id)` with `useQuery` + `queryOptions` (key `['<x>', 'list', params]`, `placeholderData: keepPreviousData` for lists), `useXMutation()` returning `{ create, update, remove }` that invalidate `['<x>']`.
-4. **List page** `pages/dashboard/<x>/index.vue`:
+4. **List page** `app/pages/dashboard/<x>/index.vue`:
    ```ts
    definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: 'Akademik' }, { title: 'Dosen' }] })
    const page = ref(1); const q = ref('')
@@ -20,7 +20,7 @@ Copy `layers/students` to `layers/<x>` and rename. Data flow: page → composabl
    Template order: `UiPageHeader` (+ `<Plus /> Tambah` in `#actions`) → filters + `UiSearchInput :debounce="300"` → `UiDataTable manual v-model:page :total :loading="isFetching" :error="error?.message" :search-active @retry="refetch()" @row-click` → form dialog.
    Row menu: `RowActions` with `{ label, icon, onSelect, variant: 'destructive' }`. Delete: `await useConfirm()({ title, variant: 'destructive' })` → `await remove.mutateAsync(id)` → `toast.success` (the list refetches itself).
 5. **Form dialog** `components/<X>FormDialog.vue` (prefix with the module): `UiDialog` + `UiDynamicForm :fields :schema :initial-values :columns="2"`, submit `xPayloadSchema.parse(values)` → `create/update.mutateAsync`.
-6. **Detail page** `pages/dashboard/<x>/[id].vue`: `const { data, isPending, error } = useX(id)` → skeleton / `UiEmptyState` / `UiHeaderDetail` + `UiTabs` (`TabsList variant="underline"`) + `UiTimeline`.
+6. **Detail page** `app/pages/dashboard/<x>/[id].vue`: `const { data, isPending, error } = useX(id)` → skeleton / `UiEmptyState` / `UiHeaderDetail` + `UiTabs` (`TabsList variant="underline"`) + `UiTimeline`.
 7. **Mock + tests**: `mocks/handlers.ts` (MSW `http.get(\`${API}/<x>\`)`, picked up automatically), `__tests__/<x>.schema.test.ts` and `<x>.service.test.ts` (`pnpm test`).
 8. **Menu** item in `app/app.config.ts`.
 
@@ -44,7 +44,7 @@ Public pages that must be in the server HTML (SEO): `const { data, suspense } = 
 
 ## CMS content type (`nuxt-cms`)
 
-To add e.g. "Agenda" next to "Berita": copy `layers/posts` to `layers/agenda`, rename files and the query key, add an admin nav item.
+To add e.g. "Agenda" next to "Berita": copy `layers/posts` to `layers/agenda` and `app/pages/admin/posts` to `app/pages/admin/agenda`, rename files and the query key, add an admin nav item.
 - Editor pages use `definePageMeta({ layout: false })` and `UiEditorLayout` (`#actions`, `#aside` for metadata, or `#preview`).
 - Rich text is HTML: sanitize on the server before storing (the mock uses sanitize-html). Public pages read only published items through the public composables (`usePublishedPostList`, `usePublishedPost`) and `await suspense()` so the article is in the HTML.
 

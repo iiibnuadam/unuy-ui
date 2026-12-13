@@ -68,16 +68,17 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 11. UI copy in Indonesian.
 
 ## Project conventions
-Feature layers, one folder per module. Copy `layers/students` to add a module. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+Pages in `app/pages`, logic in feature layers (one folder per module), like SIAKAD. Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
 
 ```
-app/                 theme (assets/css), menu (app.config.ts), app.vue, error.vue
+app/                 theme (assets/css), menu (app.config.ts), app.vue, error.vue,
+                     layouts/ and EVERY page: pages/<route>.vue (all routes in one folder)
 layers/base/         foundation: services/api.ts, stores/useAuthStore.ts, auth middleware,
-                     layouts (auth, dashboard), login page, vue-query plugin, mock API route
-layers/<feature>/    one module = one folder, depends only on base:
-  pages/  components/  composables/  services/  schemas/  types/  utils/  mocks/  __tests__/
+                     vue-query plugin, mock API route
+layers/<feature>/    the logic of one module, depends only on base (no pages/, no layouts/):
+  components/  composables/  services/  schemas/  types/  utils/  mocks/  __tests__/
 ```
-Every folder in `layers/` loads automatically (no `extends`). Base never imports a feature.
+Every folder in `layers/` loads automatically (no `extends`). Base never imports a feature. Pages stay thin: they call the feature's composables and render UNUY UI components.
 
 **Data flow:** page → composable (`useXList`, `useX`, `useXMutation`, TanStack Query) → service (`xService.list/get/create/update/remove`) → `api()` from `#layers/base/services/api`.
 - Pages never call `api()` or write URLs. Services are plain objects; only composables call them.
@@ -94,4 +95,4 @@ Every folder in `layers/` loads automatically (no `extends`). Base never imports
 - In `h()` (table cells) import components from the package: `import { Badge } from '@unuy/vue/badge'`. `<UiBadge>` only works in templates.
 - Use `NuxtLink` for internal links; pass it to blocks via `:link="NuxtLink"` (from `#components`).
 - SSR-safe: no `window`/`document` at module scope.
-- **New module:** copy `layers/students` → `layers/<x>`, rename files and the query key, add its `mocks/handlers.ts`, add a nav item in `app/app.config.ts`.
+- **New module:** copy `layers/students` → `layers/<x>` and `app/pages/dashboard/students` → `app/pages/dashboard/<x>`, rename files and the query key, add its `mocks/handlers.ts`, add a nav item in `app/app.config.ts`.

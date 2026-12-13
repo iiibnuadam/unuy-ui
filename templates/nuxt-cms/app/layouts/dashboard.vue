@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
-import { useAuthStore } from '../stores/useAuthStore'
+import { useAuthStore } from '#layers/base/stores/useAuthStore'
 
 const route = useRoute()
 const { app, nav } = useAppConfig()

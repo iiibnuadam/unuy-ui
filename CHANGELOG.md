@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `nuxt-starter` and `nuxt-cms` follow the SIAKAD layout: every page and layout lives in `app/` (`app/pages`, `app/layouts`), and `layers/<feature>` keeps only the module's logic (components, composables, services, schemas, types, mocks, tests). Routes are unchanged. Docs, the starters' `AGENTS.md` and the skill describe the new layout. Existing apps can keep pages in layers; Nuxt loads both.
 - `nuxt-starter` and `vue-starter` include the TipTap packages, so their build no longer warns `IMPORT_IS_UNDEFINED ... @tiptap/vue-3` (`DynamicForm` can render a rich-text field). The editor stays in a lazy chunk: pages without a rich-text field don't load it.
 - Bilingual `nuxt-landing` ships a `.env.example` with `NUXT_PUBLIC_I18N_BASE_URL`, the site's public URL for `hreflang` and canonical links.
 

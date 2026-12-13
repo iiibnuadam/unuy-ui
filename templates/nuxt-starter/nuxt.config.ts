@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 // Every folder in layers/ is loaded automatically (layers/base + one layer per feature).
-// app/ is the top: theme, menu (app.config.ts), error page and pages that combine features.
+// app/ is the top: theme, menu (app.config.ts), error page, layouts and every page (all routes).
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   modules: ['@unuy/vue/nuxt'],

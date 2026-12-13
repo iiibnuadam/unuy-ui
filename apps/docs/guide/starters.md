@@ -76,7 +76,7 @@ Install the [`unuy-ui` skill](./ai-agents#_1-install-the-unuy-ui-skill) so the a
 | Detail | `HeaderDetail` + tabs (Profile / History with `Timeline`) |
 | Settings | `SettingsLayout` + `SettingsRow` + `Switch` |
 | API | one entry point (base URL, token, error toast, 401 → logout) + a **mock API** so it runs without a backend |
-| Structure (Nuxt) | one module = one folder in `layers/`, data through TanStack Query, zod schemas, Vitest tests |
+| Structure (Nuxt) | every page in `app/pages`, each module's logic in its own `layers/` folder, data through TanStack Query, zod schemas, Vitest tests |
 
 ## Nuxt 4
 
@@ -102,20 +102,23 @@ bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
 
 ### Folder structure
 
-The Nuxt starter uses [Nuxt Layers](https://nuxt.com/docs/guide/going-further/layers): one module = one folder in `layers/`. Every folder in `layers/` loads automatically (no `extends`).
+The Nuxt starter uses [Nuxt Layers](https://nuxt.com/docs/guide/going-further/layers), the same way SIAKAD does: **every page and layout lives in `app/`**, so all routes are in one place, and the logic of each module (components, data, services, mocks, tests) lives in its own folder in `layers/`. Every folder in `layers/` loads automatically (no `extends`).
 
 ```
 my-app/
-├─ app/                              # top layer: theme, menu, cross-module pages
+├─ app/                              # top layer: theme, menu, layouts and EVERY page (all routes)
 │  ├─ app.vue                        # root: <NuxtLayout> + Toaster + ConfirmDialogProvider
 │  ├─ app.config.ts                  # app name, start page (home), sidebar menu
 │  ├─ error.vue                      # 404 / 500 page (<UiErrorPage>)
 │  ├─ assets/css/main.css            # Tailwind v4 + @unuy/vue/style.css + @source layers
+│  ├─ layouts/                       # dashboard.vue (<UiAppShell>), auth.vue (<UiAuthLayout>)
 │  └─ pages/
 │     ├─ index.vue                   # /                    → redirects to /dashboard
+│     ├─ login.vue                   # /login
 │     └─ dashboard/
 │        ├─ index.vue                # /dashboard           → StatCards + latest table
-│        └─ settings.vue             # /dashboard/settings
+│        ├─ settings.vue             # /dashboard/settings
+│        └─ students/                # index.vue (list + filter + CRUD), [id].vue (detail)
 │
 ├─ layers/
 │  ├─ base/                          # FOUNDATION: used by every module, never imports a module
@@ -123,15 +126,12 @@ my-app/
 │  │  ├─ services/auth.service.ts    # login()
 │  │  ├─ stores/useAuthStore.ts      # Pinia: token + user in a cookie, login(), logout()
 │  │  ├─ middleware/auth.global.ts   # not signed in → /login?redirect=…  (skip: definePageMeta({ public: true }))
-│  │  ├─ layouts/                    # dashboard.vue (<UiAppShell>), auth.vue (<UiAuthLayout>)
-│  │  ├─ pages/login.vue             # /login
 │  │  ├─ plugins/vue-query.ts        # TanStack Query + SSR hydrate
 │  │  ├─ schemas/ · types/ · utils/  # loginPayloadSchema, Paginated<T>, formatDate()
 │  │  ├─ mocks/                      # login handler + MSW setup for Vitest
 │  │  └─ server/api/[...].ts         # MOCK API: /api/** answered by the MSW handlers in layers/*/mocks
 │  │
 │  └─ students/                      # MODULE: everything about students, depends only on base
-│     ├─ pages/dashboard/students/   # index.vue (list + filter + CRUD), [id].vue (detail)
 │     ├─ components/StudentFormDialog.vue
 │     ├─ composables/                # useStudentList, useStudent, useStudentStats, useStudentMutation
 │     ├─ services/student.service.ts # list / stats / get / create / update / remove → satu fungsi per endpoint
@@ -151,8 +151,8 @@ my-app/
 
 Two rules keep this structure tidy:
 
-1. **One module = one folder.** The pages, components, data, mocks and tests of the Students module all live in `layers/students`. Removing a module means removing one folder.
-2. **Modules depend only on `base`.** `base` never imports from a module, and modules don't import from each other. Pages that combine several modules (such as the dashboard) live in `app/`.
+1. **Pages in `app/`, logic in `layers/`.** `app/pages` holds every route, so the URL map of the whole app is one folder. A page stays thin: it calls the module's composables and renders UNUY UI components. Everything else about Students (components, composables, services, schemas, types, mocks, tests) lives in `layers/students`. Removing a module means removing its layer and its pages folder.
+2. **Modules depend only on `base`.** `base` never imports from a module, and modules don't import from each other.
 
 ### Data flow
 
@@ -187,7 +187,7 @@ export function useStudentList(params: MaybeRefOrGetter<StudentListParams>) {
 On the page, parameters are passed as getters, so the query reruns every time a filter changes:
 
 ```ts
-// layers/students/pages/dashboard/students/index.vue
+// app/pages/dashboard/students/index.vue
 const page = ref(1)
 const q = ref('')
 const { data, isFetching, error, refetch } = useStudentList(() => ({ page: page.value, pageSize: 10, q: q.value }))
@@ -210,7 +210,7 @@ Admin pages are fine as above. Public pages that must be in the server HTML (SEO
 ### Login flow
 
 1. `layers/base/middleware/auth.global.ts` runs before every page. Without a token, the user is sent to `/login?redirect=/target-page`.
-2. `layers/base/pages/login.vue` calls `useAuthStore().login()`, which sends `POST /api/auth/login`. The token and user are stored in a cookie, so the session survives a reload and is readable during SSR.
+2. `app/pages/login.vue` calls `useAuthStore().login()`, which sends `POST /api/auth/login`. The token and user are stored in a cookie, so the session survives a reload and is readable during SSR.
 3. After login the user goes back to `redirect`, or to `app.home` in `app.config.ts` when there is none.
 4. The user menu in the navbar calls `logout()`. A `401` API response also logs out automatically (see `services/api.ts`).
 
@@ -255,7 +255,7 @@ expect(res.data.every(s => s.prodi === 'Farmasi' && s.name.includes('Nadia'))).t
 
 ### Example: adding a new module (Lecturers)
 
-Copy `layers/students` to `layers/lecturers`, then change its contents:
+Copy `layers/students` to `layers/lecturers` and `app/pages/dashboard/students` to `app/pages/dashboard/lecturers`, then change their contents:
 
 **1. Schema + types**:
 
@@ -300,7 +300,7 @@ export function useLecturerList(params: MaybeRefOrGetter<LecturerListParams>) {
 }
 ```
 
-**3. Page** `layers/lecturers/pages/dashboard/lecturers/index.vue`:
+**3. Page** `app/pages/dashboard/lecturers/index.vue`:
 
 ```vue
 <script setup lang="ts">
@@ -343,7 +343,7 @@ const columns: ColumnDef<Lecturer>[] = [
 **5. Mock**: change `layers/lecturers/mocks/handlers.ts` to the `/lecturers` endpoints. The mock route finds it on its own.
 
 ::: tip Nuxt conventions that often confuse
-- `composables/` and `utils/` in every layer are auto-imported. `services/`, `schemas/`, `types/` and `stores/` are imported by path (`#layers/base/services/api`, `../types/student.type`).
+- `composables/` and `utils/` in every layer are auto-imported. `services/`, `schemas/`, `types/` and `stores/` are imported by path (`#layers/base/services/api`, `#layers/students/types/student.type`).
 - A component in `layers/students/components/StudentFormDialog.vue` is used as `<StudentFormDialog>`. Prefix it with the module name to avoid clashes.
 - Tailwind only scans `app/`, so `main.css` adds `@source "../../../layers";`. Don't remove it.
 - UNUY UI components are written `<UiButton>` in templates, but in `h()` (table cells) they must be imported: `import { Badge } from '@unuy/vue/badge'`.
@@ -573,26 +573,27 @@ Two parts in one app:
 - The **public site** at `/` and `/berita/:slug`, open to everyone. Only published articles show.
 - The **admin** at `/admin/**`, behind login. Articles are written with a rich text editor, saved as drafts, then published.
 
-The structure is the same as [nuxt-starter](#folder-structure): `layers/base` is identical, and the articles module lives in `layers/posts`.
+The structure is the same as [nuxt-starter](#folder-structure): pages and layouts in `app/`, `layers/base` identical, and the articles module's logic in `layers/posts`.
 
 ```
 my-app/
 ├─ app/
 │  ├─ app.config.ts                  # site name, admin start page, admin menu
-│  └─ assets/css/main.css            # + article body styles (.article-body)
+│  ├─ assets/css/main.css            # + article body styles (.article-body)
+│  ├─ layouts/                       # public.vue (site header + footer), dashboard.vue, auth.vue
+│  └─ pages/
+│     ├─ index.vue                   # /                  → article list (filters ?kategori=, ?page=), public
+│     ├─ login.vue                   # /login
+│     ├─ berita/[slug].vue           # /berita/judul-x    → article + SEO (og:image from the cover), public
+│     └─ admin/
+│        ├─ index.vue                # /admin             → redirects to /admin/posts
+│        └─ posts/
+│           ├─ index.vue             # table: All/Published/Draft tabs, category filter, search, delete
+│           ├─ new.vue               # write a new article
+│           └─ [id].vue              # edit an article
 ├─ layers/
-│  ├─ base/                          # same as nuxt-starter: api(), auth, dashboard/auth layouts, login, mock route
+│  ├─ base/                          # same as nuxt-starter: api(), auth store + middleware, mock route
 │  └─ posts/
-│     ├─ layouts/public.vue          # public site header + footer
-│     ├─ pages/
-│     │  ├─ index.vue                # /                  → article list (filters ?kategori=, ?page=), public
-│     │  ├─ berita/[slug].vue        # /berita/judul-x    → article + SEO (og:image from the cover), public
-│     │  └─ admin/
-│     │     ├─ index.vue             # /admin             → redirects to /admin/posts
-│     │     └─ posts/
-│     │        ├─ index.vue          # table: All/Published/Draft tabs, category filter, search, delete
-│     │        ├─ new.vue            # write a new article
-│     │        └─ [id].vue           # edit an article
 │     ├─ components/PostEditor.vue   # <PostEditor>: EditorLayout + RichTextEditor + kategori/ringkasan/tag/sampul
 │     ├─ composables/                # admin: usePostList, usePost · publik: usePublishedPostList, usePublishedPost · usePostMutation
 │     ├─ services/post.service.ts    # admin: /posts (semua status) · publik: /public/posts (hanya terbit)

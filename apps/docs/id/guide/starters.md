@@ -76,7 +76,7 @@ Pasang [skill `unuy-ui`](./ai-agents#_3-pasang-skill-unuy-ui) supaya agent memil
 | Detail | `HeaderDetail` + tabs (Biodata / Riwayat dengan `Timeline`) |
 | Pengaturan | `SettingsLayout` + `SettingsRow` + `Switch` |
 | API | satu pintu (base URL, token, error toast, 401 → logout) + **mock API** supaya jalan tanpa backend |
-| Struktur (Nuxt) | satu modul = satu folder di `layers/`, data lewat TanStack Query, skema zod, tes Vitest |
+| Struktur (Nuxt) | semua halaman di `app/pages`, logika tiap modul di foldernya sendiri di `layers/`, data lewat TanStack Query, skema zod, tes Vitest |
 
 ## Nuxt 4
 
@@ -102,20 +102,23 @@ bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
 
 ### Struktur folder
 
-Starter Nuxt memakai [Nuxt Layers](https://nuxt.com/docs/guide/going-further/layers): satu modul = satu folder di `layers/`. Semua folder di `layers/` otomatis dimuat (tanpa `extends`).
+Starter Nuxt memakai [Nuxt Layers](https://nuxt.com/docs/guide/going-further/layers) dengan pola yang sama seperti SIAKAD: **semua halaman dan layout ada di `app/`**, jadi seluruh route terlihat di satu tempat, sedangkan logika tiap modul (komponen, data, service, mock, tes) ada di foldernya sendiri di `layers/`. Semua folder di `layers/` otomatis dimuat (tanpa `extends`).
 
 ```
 my-app/
-├─ app/                              # lapisan paling atas: tema, menu, halaman lintas modul
+├─ app/                              # lapisan paling atas: tema, menu, layout, dan SEMUA halaman (semua route)
 │  ├─ app.vue                        # root: <NuxtLayout> + Toaster + ConfirmDialogProvider
 │  ├─ app.config.ts                  # nama aplikasi, halaman awal (home), menu sidebar
 │  ├─ error.vue                      # halaman 404 / 500 (<UiErrorPage>)
 │  ├─ assets/css/main.css            # Tailwind v4 + @unuy/vue/style.css + @source layers
+│  ├─ layouts/                       # dashboard.vue (<UiAppShell>), auth.vue (<UiAuthLayout>)
 │  └─ pages/
 │     ├─ index.vue                   # /                    → redirect ke /dashboard
+│     ├─ login.vue                   # /login
 │     └─ dashboard/
 │        ├─ index.vue                # /dashboard           → StatCard + tabel terbaru
-│        └─ settings.vue             # /dashboard/settings
+│        ├─ settings.vue             # /dashboard/settings
+│        └─ students/                # index.vue (daftar + filter + CRUD), [id].vue (detail)
 │
 ├─ layers/
 │  ├─ base/                          # FONDASI: dipakai semua modul, tidak pernah import modul
@@ -123,15 +126,12 @@ my-app/
 │  │  ├─ services/auth.service.ts    # login()
 │  │  ├─ stores/useAuthStore.ts      # Pinia: token + user di cookie, login(), logout()
 │  │  ├─ middleware/auth.global.ts   # belum login → /login?redirect=…  (lewati: definePageMeta({ public: true }))
-│  │  ├─ layouts/                    # dashboard.vue (<UiAppShell>), auth.vue (<UiAuthLayout>)
-│  │  ├─ pages/login.vue             # /login
 │  │  ├─ plugins/vue-query.ts        # TanStack Query + SSR hydrate
 │  │  ├─ schemas/ · types/ · utils/  # loginPayloadSchema, Paginated<T>, formatDate()
 │  │  ├─ mocks/                      # handler login + setup MSW untuk Vitest
 │  │  └─ server/api/[...].ts         # MOCK API: /api/** dijawab handler MSW di layers/*/mocks
 │  │
 │  └─ students/                      # MODUL: semua tentang mahasiswa, hanya bergantung ke base
-│     ├─ pages/dashboard/students/   # index.vue (list + filter + CRUD), [id].vue (detail)
 │     ├─ components/StudentFormDialog.vue
 │     ├─ composables/                # useStudentList, useStudent, useStudentStats, useStudentMutation
 │     ├─ services/student.service.ts # list / stats / get / create / update / remove → satu fungsi per endpoint
@@ -151,8 +151,8 @@ my-app/
 
 Dua aturan menjaga struktur ini tetap rapi:
 
-1. **Satu modul = satu folder.** Halaman, komponen, data, mock, dan tes modul Mahasiswa semuanya ada di `layers/students`. Menghapus modul berarti menghapus satu folder.
-2. **Modul hanya bergantung ke `base`.** `base` tidak pernah import dari modul, dan modul tidak import dari modul lain. Halaman yang menggabungkan beberapa modul (misalnya dashboard) tinggal di `app/`.
+1. **Halaman di `app/`, logika di `layers/`.** `app/pages` berisi semua route, jadi peta URL seluruh aplikasi ada di satu folder. Halaman dibuat tipis: memanggil composable modul dan merender komponen UNUY UI. Sisanya tentang Mahasiswa (komponen, composable, service, skema, type, mock, tes) ada di `layers/students`. Menghapus modul berarti menghapus layer-nya dan folder halamannya.
+2. **Modul hanya bergantung ke `base`.** `base` tidak pernah import dari modul, dan modul tidak import dari modul lain.
 
 ### Alur data
 
@@ -187,7 +187,7 @@ export function useStudentList(params: MaybeRefOrGetter<StudentListParams>) {
 Di halaman, parameter diberikan sebagai getter, jadi query jalan ulang setiap kali filter berubah:
 
 ```ts
-// layers/students/pages/dashboard/students/index.vue
+// app/pages/dashboard/students/index.vue
 const page = ref(1)
 const q = ref('')
 const { data, isFetching, error, refetch } = useStudentList(() => ({ page: page.value, pageSize: 10, q: q.value }))
@@ -210,7 +210,7 @@ Halaman admin cukup seperti di atas. Halaman publik yang harus ada di HTML serve
 ### Alur login
 
 1. `layers/base/middleware/auth.global.ts` jalan sebelum setiap halaman. Kalau belum ada token, user diarahkan ke `/login?redirect=/halaman-tujuan`.
-2. `layers/base/pages/login.vue` memanggil `useAuthStore().login()`, yang mengirim `POST /api/auth/login`. Token dan user disimpan di cookie, jadi sesi tetap ada setelah reload dan tetap terbaca saat SSR.
+2. `app/pages/login.vue` memanggil `useAuthStore().login()`, yang mengirim `POST /api/auth/login`. Token dan user disimpan di cookie, jadi sesi tetap ada setelah reload dan tetap terbaca saat SSR.
 3. Setelah login, user dikembalikan ke `redirect`, atau ke `app.home` di `app.config.ts` kalau tidak ada.
 4. Menu user di navbar memanggil `logout()`. Response `401` dari API juga otomatis logout (lihat `services/api.ts`).
 
@@ -255,7 +255,7 @@ expect(res.data.every(s => s.prodi === 'Farmasi' && s.name.includes('Nadia'))).t
 
 ### Contoh: menambah modul baru (Dosen)
 
-Salin `layers/students` ke `layers/lecturers`, lalu ganti isinya:
+Salin `layers/students` ke `layers/lecturers` dan `app/pages/dashboard/students` ke `app/pages/dashboard/lecturers`, lalu ganti isinya:
 
 **1. Skema + tipe**:
 
@@ -300,7 +300,7 @@ export function useLecturerList(params: MaybeRefOrGetter<LecturerListParams>) {
 }
 ```
 
-**3. Halaman** `layers/lecturers/pages/dashboard/lecturers/index.vue`:
+**3. Halaman** `app/pages/dashboard/lecturers/index.vue`:
 
 ```vue
 <script setup lang="ts">
@@ -343,7 +343,7 @@ const columns: ColumnDef<Lecturer>[] = [
 **5. Mock**: ganti `layers/lecturers/mocks/handlers.ts` dengan endpoint `/lecturers`. Route mock menemukannya sendiri.
 
 ::: tip Konvensi Nuxt yang sering bikin bingung
-- `composables/` dan `utils/` di setiap layer di-auto-import. `services/`, `schemas/`, `types/`, dan `stores/` di-import lewat path (`#layers/base/services/api`, `../types/student.type`).
+- `composables/` dan `utils/` di setiap layer di-auto-import. `services/`, `schemas/`, `types/`, dan `stores/` di-import lewat path (`#layers/base/services/api`, `#layers/students/types/student.type`).
 - Komponen di `layers/students/components/StudentFormDialog.vue` dipakai sebagai `<StudentFormDialog>`. Beri prefix nama modul supaya tidak bentrok.
 - Tailwind hanya memindai `app/`, jadi `main.css` menambahkan `@source "../../../layers";`. Jangan dihapus.
 - Komponen UNUY UI di template ditulis `<UiButton>`, tapi di `h()` (sel tabel) harus di-import: `import { Badge } from '@unuy/vue/badge'`.
@@ -573,26 +573,27 @@ Dua bagian dalam satu aplikasi:
 - **Situs publik** di `/` dan `/berita/:slug`, terbuka untuk semua orang. Hanya berita berstatus terbit yang tampil.
 - **Admin** di `/admin/**`, harus login. Di sini berita ditulis dengan editor rich text, disimpan sebagai draf, lalu diterbitkan.
 
-Strukturnya sama dengan [nuxt-starter](#struktur-folder): `layers/base` identik, dan modul berita ada di `layers/posts`.
+Strukturnya sama dengan [nuxt-starter](#struktur-folder): halaman dan layout di `app/`, `layers/base` identik, dan logika modul berita ada di `layers/posts`.
 
 ```
 my-app/
 ├─ app/
 │  ├─ app.config.ts                  # nama situs, halaman awal admin, menu admin
-│  └─ assets/css/main.css            # + gaya isi artikel (.article-body)
+│  ├─ assets/css/main.css            # + gaya isi artikel (.article-body)
+│  ├─ layouts/                       # public.vue (header + footer situs), dashboard.vue, auth.vue
+│  └─ pages/
+│     ├─ index.vue                   # /                  → daftar berita (filter ?kategori=, ?page=), public
+│     ├─ login.vue                   # /login
+│     ├─ berita/[slug].vue           # /berita/judul-x    → artikel + SEO (og:image dari sampul), public
+│     └─ admin/
+│        ├─ index.vue                # /admin             → redirect ke /admin/posts
+│        └─ posts/
+│           ├─ index.vue             # tabel: tab Semua/Terbit/Draf, filter kategori, cari, hapus
+│           ├─ new.vue               # tulis berita baru
+│           └─ [id].vue              # ubah berita
 ├─ layers/
-│  ├─ base/                          # sama dengan nuxt-starter: api(), auth, layout dashboard/auth, login, mock route
+│  ├─ base/                          # sama dengan nuxt-starter: api(), auth store + middleware, mock route
 │  └─ posts/
-│     ├─ layouts/public.vue          # header + footer situs publik
-│     ├─ pages/
-│     │  ├─ index.vue                # /                  → daftar berita (filter ?kategori=, ?page=), public
-│     │  ├─ berita/[slug].vue        # /berita/judul-x    → artikel + SEO (og:image dari sampul), public
-│     │  └─ admin/
-│     │     ├─ index.vue             # /admin             → redirect ke /admin/posts
-│     │     └─ posts/
-│     │        ├─ index.vue          # tabel: tab Semua/Terbit/Draf, filter kategori, cari, hapus
-│     │        ├─ new.vue            # tulis berita baru
-│     │        └─ [id].vue           # ubah berita
 │     ├─ components/PostEditor.vue   # <PostEditor>: EditorLayout + RichTextEditor + kategori/ringkasan/tag/sampul
 │     ├─ composables/                # admin: usePostList, usePost · publik: usePublishedPostList, usePublishedPost · usePostMutation
 │     ├─ services/post.service.ts    # admin: /posts (semua status) · publik: /public/posts (hanya terbit)
