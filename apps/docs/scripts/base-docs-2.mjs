@@ -337,19 +337,22 @@ const ipk = ref([2.75, 4])`,
   },
   'table': {
     d: 'Tabel HTML bergaya. Untuk data dengan sorting, pagination, freeze kolom, dan pilih baris pakai [`DataTable`](./data-table).',
-    demo: `<UiTable class="max-w-lg">
-  <UiTableCaption>Nilai semester ganjil</UiTableCaption>
-  <UiTableHeader>
-    <UiTableRow><UiTableHead>Kode</UiTableHead><UiTableHead>Mata kuliah</UiTableHead><UiTableHead class="text-right">Nilai</UiTableHead></UiTableRow>
-  </UiTableHeader>
-  <UiTableBody>
-    <UiTableRow><UiTableCell>IF101</UiTableCell><UiTableCell>Algoritma</UiTableCell><UiTableCell class="text-right">A</UiTableCell></UiTableRow>
-    <UiTableRow><UiTableCell>IF102</UiTableCell><UiTableCell>Basis Data</UiTableCell><UiTableCell class="text-right">B+</UiTableCell></UiTableRow>
-  </UiTableBody>
-  <UiTableFooter>
-    <UiTableRow><UiTableCell colspan="2">IPS</UiTableCell><UiTableCell class="text-right">3,65</UiTableCell></UiTableRow>
-  </UiTableFooter>
-</UiTable>`,
+    demo: `<div class="bg-card w-full max-w-2xl overflow-hidden rounded-xl border shadow-2xs">
+  <UiTable>
+    <UiTableHeader>
+      <UiTableRow><UiTableHead>Kode</UiTableHead><UiTableHead>Mata kuliah</UiTableHead><UiTableHead>SKS</UiTableHead><UiTableHead class="text-right">Nilai</UiTableHead></UiTableRow>
+    </UiTableHeader>
+    <UiTableBody>
+      <UiTableRow><UiTableCell class="text-primary font-mono font-semibold">IF101</UiTableCell><UiTableCell>Algoritma dan Pemrograman</UiTableCell><UiTableCell>3</UiTableCell><UiTableCell class="text-right"><UiBadge variant="success" size="sm">A</UiBadge></UiTableCell></UiTableRow>
+      <UiTableRow><UiTableCell class="text-primary font-mono font-semibold">IF102</UiTableCell><UiTableCell>Basis Data</UiTableCell><UiTableCell>3</UiTableCell><UiTableCell class="text-right"><UiBadge variant="info" size="sm">B+</UiBadge></UiTableCell></UiTableRow>
+      <UiTableRow><UiTableCell class="text-primary font-mono font-semibold">IF103</UiTableCell><UiTableCell>Struktur Data</UiTableCell><UiTableCell>2</UiTableCell><UiTableCell class="text-right"><UiBadge variant="warning" size="sm">B</UiBadge></UiTableCell></UiTableRow>
+    </UiTableBody>
+    <UiTableFooter>
+      <UiTableRow><UiTableCell colspan="3">IPS</UiTableCell><UiTableCell class="text-right">3,65</UiTableCell></UiTableRow>
+    </UiTableFooter>
+  </UiTable>
+</div>`,
+    note: 'Tabel tidak punya bingkai sendiri supaya bisa diletakkan di dalam `Card`. Di halaman, bungkus dengan `bg-card overflow-hidden rounded-xl border` seperti contoh (gaya yang sama dengan `DataTable`). Header sudah berlatar `bg-muted` dengan nama kolom huruf besar. Halaman tabel lengkap dengan kotak status dan filter: block [Table](/blocks/table).',
   },
   'tags-input': {
     d: 'Input banyak nilai bebas (tag). Untuk pilihan dari daftar pakai [`MultiSelect`](./multi-select).',

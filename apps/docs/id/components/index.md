@@ -157,3 +157,4 @@ Setiap halaman punya contoh **Preview / Code**, mode layar Desktop / Tablet / Mo
 | [Profile](/id/blocks/profile) | `@unuy/vue/blocks/profile` | `UiProfileDetails`, `UiProfileHeader` |
 | [Schedule](/id/blocks/schedule) | `@unuy/vue/blocks/schedule` | `UiWeeklySchedule` |
 | [Settings](/id/blocks/settings) | `@unuy/vue/blocks/settings` | `UiSettingsLayout`, `UiSettingsRow`, `UiSettingsSection` |
+| [Table](/id/blocks/table) | `@unuy/vue/blocks/table` | `UiTableStats`, `UiTableToolbar` |

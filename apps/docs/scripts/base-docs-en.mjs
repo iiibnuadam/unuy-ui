@@ -59,7 +59,7 @@ export default {
   'spinner': { d: 'A loading indicator. Buttons have their own `loading` prop.' },
   'stepper': { d: 'The steps of a process (e.g. PMB admission).' },
   'switch': { d: 'An on/off switch for settings that apply at once. The default size is 44×24 (Preline); `size="sm"` is the small one; `icons` shows ✕/✓ inside the switch.', note: 'For a settings page full of switches use the [Settings](/blocks/settings) block.' },
-  'table': { d: 'A styled HTML table. For data with sorting, pagination, frozen columns and row selection use [`DataTable`](./data-table).' },
+  'table': { d: 'A styled HTML table. For data with sorting, pagination, frozen columns and row selection use [`DataTable`](./data-table).', note: 'The table has no frame of its own, so it fits inside a `Card`. On a page, wrap it in `bg-card overflow-hidden rounded-xl border` as in the demo (the same look as `DataTable`). The header already has a `bg-muted` background and uppercase column names. For a full table page with status tiles and filters see the [Table](/blocks/table) block.' },
   'tags-input': { d: 'An input for several free-text values (tags). To pick from a list use [`MultiSelect`](./multi-select).' },
   'textarea': { d: 'A multi-line text input. Its height follows the content (`field-sizing: content`).', note: 'Formatted text: [`RichTextEditor`](./rich-text-editor).' },
   'toggle': { d: 'A two-state (on/off) button.' },

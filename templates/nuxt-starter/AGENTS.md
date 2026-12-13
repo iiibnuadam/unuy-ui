@@ -21,6 +21,7 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 | Search box | `SearchInput` (v-model, `debounce` ms) |
 | Table with loading / empty / not-found / total / pagination | `DataTable` (`columns`, `data`, `loading`, `error`, `searchActive`, `manual`, `total`, v-model `page`, v-model `page-size` + `page-size-options`, `@row-click`) |
 | Wide table: frozen columns, row checkboxes, hidden columns, fixed height | `DataTable` `pin="{ left: ['nim'], right: ['actions'] }"` (give pinned columns a `size`), `selectable` + `row-key` + v-model `selection`, v-model `column-visibility`, `max-height`, `dense`, `striped` |
+| Status tiles that filter the table, filter bar with search on the right (SIAKAD) | `TableStats` (`items: { key, label, value, hint?, tone? }[]`, `selectable`, v-model) + `TableToolbar` (v-model `search`, filters in the slot), from `@unuy/vue/blocks/table` |
 | ⋯ menu per row | `RowActions` (`actions: [{ label, icon, onSelect, variant }]`) |
 | "Are you sure?" | `await useConfirm()({ title, variant: 'destructive' })` — `ConfirmDialogProvider` is mounted in app.vue |
 | Form from a config + zod schema | `DynamicForm` (`fields`, `schema`, `initialValues`, `@submit`) |
