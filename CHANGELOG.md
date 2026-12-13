@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.2
 
+- Starters require `@unuy/vue` ^0.2.2 (they mount `LoaderProvider`). Design rule 10 now points to `Illustration` / `EmptyState` / `Loader` instead of banning illustrations.
 - New `Illustration`: the UNU line illustrations used across SIAKAD, OBA, Portal and PMB, bundled in the package (12 names: `empty`, `search`, `documents`, `tasks`, `locked`, `success`, `error`, `warning`, `danger`, `document-warning`, `document-parse`, `connection-error`; ~66 KB in all, each loaded only when shown). Apps no longer need their own copies in `public/`.
 - `EmptyState` shows the `empty` / `search` illustration by default (so do `DataTable` and `ListEditor`); new prop `illustration` picks another, `icon` brings back the icon circle. `useConfirm` and `ErrorPage` take `illustration` too.
 - New `Loader`, `LoaderProvider` and `useLoader()`: a waiting screen with the UNU emblem in a spinning ring (or the `tasks` illustration), inline or fullscreen. `useLoader().wrap(fn, { title })` shows it while `fn` runs. The starters mount `LoaderProvider`.

@@ -254,7 +254,7 @@ importers:
         specifier: ^5.108.0
         version: 5.108.7(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.0
+        specifier: ^0.2.2
         version: link:../../packages/vue
       '@vee-validate/zod':
         specifier: ^4.15.0
@@ -315,7 +315,7 @@ importers:
         specifier: ^1.0.0
         version: 1.91.0(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.0
+        specifier: ^0.2.2
         version: link:../../packages/vue
       nuxt:
         specifier: ^4.2.0
@@ -352,7 +352,7 @@ importers:
         specifier: ^5.108.0
         version: 5.108.7(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.0
+        specifier: ^0.2.2
         version: link:../../packages/vue
       '@vee-validate/zod':
         specifier: ^4.15.0
@@ -407,7 +407,7 @@ importers:
         specifier: ^1.0.0
         version: 1.91.0(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.0
+        specifier: ^0.2.2
         version: link:../../packages/vue
       '@vee-validate/zod':
         specifier: ^4.15.0

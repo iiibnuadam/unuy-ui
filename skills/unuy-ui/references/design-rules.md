@@ -11,6 +11,6 @@
 7. **Every async view handles loading, error and empty.** `DataTable` does this when you pass `loading`, `error`, `searchActive`.
 8. Primary actions have an icon + text (`<UiButton><Plus /> Tambah Data</UiButton>`). Destructive actions confirm first.
 9. Accessible: real `<button>`/`<a>`, labels on inputs, `aria-label` on icon-only buttons.
-10. No gradients except `HeaderDetail`/CTA banners, no glassmorphism, no decorative illustrations.
+10. No gradients except `HeaderDetail`/CTA banners, no glassmorphism. Illustrations only from `Illustration` / `EmptyState` / `Loader` (empty, success, waiting states), never copied PNGs or stock art.
 11. UI copy in Indonesian.
 
