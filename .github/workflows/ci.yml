@@ -16,6 +16,9 @@ jobs:
       - run: pnpm --filter @unuy/vue build
       - run: pnpm --filter @unuy/vue typecheck
       - run: pnpm --filter @unuy/vue test
+      - run: pnpm --filter @unuy/mcp build
+      - run: pnpm --filter @unuy/mcp typecheck
+      - run: pnpm --filter @unuy/mcp exec vitest run
       - run: pnpm --filter unu-nuxt-starter --filter unu-nuxt-cms test
       - run: pnpm --filter unu-nuxt-starter --filter unu-nuxt-cms build
       - run: pnpm --filter unu-vue-starter build

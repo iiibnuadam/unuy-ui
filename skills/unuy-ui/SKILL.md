@@ -46,6 +46,7 @@ When a landing, campus/PMB or news page is about to ship, a URL is not indexing,
 
 ## 5. Finish
 
+- If the `unuy-ui` MCP server (`@unuy/mcp`) is connected, call `get_component_api` before using a component and `validate_code` on every `.vue` file you write; fix all errors. Without MCP, you can still validate from the CLI: `npx -y @unuy/mcp@latest check <file.vue>`. Setup: https://iiibnuadam.github.io/unuy-ui/guide/ai-agents
 - Run the project's typecheck/build (`pnpm build`; Nuxt also `npx nuxi typecheck`).
 - Open the page in a browser and check it: light and dark, a narrow width, the empty and error states.
 - Destructive actions confirm first (`useConfirm`, `variant: 'destructive'`). Every input has a label.

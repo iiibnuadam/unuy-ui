@@ -1,6 +1,9 @@
 # Untuk AI agent
 
-UNUY UI dirancang supaya AI agent menghasilkan UI yang konsisten tanpa diawasi baris per baris. Caranya lewat **skill `unuy-ui`**: satu folder `SKILL.md` (format [Agent Skills](https://agentskills.io) yang terbuka), jadi bisa dipasang ke Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode, dan agent lain yang mendukung skill.
+UNUY UI dirancang supaya AI agent menghasilkan UI yang konsisten tanpa diawasi baris per baris. Ada dua bagian yang saling melengkapi:
+
+1. **Skill `unuy-ui`**: satu folder `SKILL.md` (format [Agent Skills](https://agentskills.io) yang terbuka), jadi bisa dipasang ke Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode, dan agent lain yang mendukung skill. Skill ini mengajarkan alur kerja: starter mana yang dipilih, komponen mana yang dipakai, dan aturan desainnya.
+2. **Server `@unuy/mcp`** ([Model Context Protocol](https://modelcontextprotocol.io)): memberi agent **API persis hasil ekstraksi dari source** setiap komponen (props, nilai varian literal, default, argumen `v-model`, emits, slot, tipe yang diekspor, composable) plus tool `validate_code` yang memeriksa file `.vue` hasil tulisan agent terhadap kontrak komponen dan aturan desain UNU. Pakai keduanya bersamaan untuk hasil yang paling presisi.
 
 ## 1. Pasang skill `unuy-ui`
 
@@ -121,11 +124,47 @@ Claude di web / desktop (claude.ai): zip folder `unuy-ui`, lalu unggah di **Sett
 
 Lalu cukup minta, misalnya: *"Buat portal berita kampus pakai UNUY UI"* atau *"Tambah modul Dosen seperti modul Mahasiswa"*. Isi skill: [`skills/unuy-ui`](https://github.com/iiibnuadam/unuy-ui/tree/main/skills/unuy-ui).
 
-## 2. Taruh `AGENTS.md` di root project
+## 2. Hubungkan server `@unuy/mcp`
+
+Jalankan di root project untuk menulis konfigurasi MCP bagi Kimi Code CLI (`.kimi-code/mcp.json`), Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), dan VS Code (`.vscode/mcp.json`):
+
+```bash
+npx -y @unuy/mcp@latest init                 # semua client yang didukung
+npx -y @unuy/mcp@latest init --client kimi   # satu saja: kimi | claude | cursor | vscode
+```
+
+Atau tambahkan manual ke `.kimi-code/mcp.json` (project) / `~/.kimi-code/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "unuy-ui": {
+      "command": "npx",
+      "args": ["-y", "@unuy/mcp"]
+    }
+  }
+}
+```
+
+Mulai ulang sesi agent (di Kimi Code CLI, cek dengan `/mcp`). Agent mendapat:
+
+- `search_components` — mencari komponen atau block yang tepat berdasarkan nama atau kebutuhan.
+- `get_component_api` — props persis, nilai varian, default, argumen `v-model`, emits, slot, tipe yang diekspor, dan composable, diekstrak langsung dari source `@unuy/vue`.
+- `get_component_examples` / `get_page_template` — contoh komponen yang bisa jalan dan template halaman `.vue` utuh (`crud`, `dashboard`, `table`, `landing`, `campus`, …).
+- `get_design_tokens` / `get_guide` / `get_starter_guide` — token, aturan desain, resep, dan konvensi starter.
+- `validate_code` — memeriksa kode Vue/Nuxt hasil tulisan agent: props salah, varian tidak valid, props wajib yang kurang, `aria-label` yang lupa di tombol ikon, warna hardcode, import lama, dan pelanggaran aturan UNU lainnya.
+
+Validasi juga bisa dijalankan tanpa client MCP (misalnya di CI atau sebelum menyelesaikan tugas):
+
+```bash
+npx -y @unuy/mcp@latest check app/pages/dashboard/students.vue
+```
+
+## 3. Taruh `AGENTS.md` di root project
 
 Starter sudah membawanya (plus `CLAUDE.md` yang menunjuk ke file itu untuk Claude Code). Untuk project lain, copy dari bawah. File ini berisi: cara memakai komponen, tabel "pakai ini sebelum menulis sendiri", dan aturan desain.
 
-## 3. Prompt yang bekerja baik
+## 4. Prompt yang bekerja baik
 
 ```text
 Buat halaman CRUD "Program Studi" di app/pages/dashboard/study-programs.vue.

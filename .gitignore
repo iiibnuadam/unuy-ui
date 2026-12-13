@@ -11,3 +11,4 @@ apps/docs/components/index.md
 apps/docs/components/sidebar.json
 .tgz
 apps/docs/public/storybook
+packages/mcp/src/generated
