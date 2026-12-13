@@ -1,10 +1,10 @@
-name: Component / block request
-description: Propose a new component, block or prop, or a change to an existing one
+name: Proposal
+description: Propose a new component, block, page template, starter or prop (before or instead of building it)
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
-      value: Agree on the API here before writing code. Check the [docs](https://unuy-ui.ibnuadam.my.id/components/) first; it may already exist.
+      value: Agree on the name and API here before writing code. Want to build it yourself? Say so below, then follow [CONTRIBUTING.md](https://github.com/iiibnuadam/unuy-ui/blob/main/CONTRIBUTING.md). Check the [docs](https://unuy-ui.ibnuadam.my.id/components/) first; it may already exist.
   - type: textarea
     id: need
     attributes:
@@ -24,4 +24,4 @@ body:
     attributes:
       label: Contribution
       options:
-        - label: I can open the pull request for this
+        - label: I will build it and open the pull request

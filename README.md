@@ -65,7 +65,7 @@ pnpm --filter unu-nuxt-starter dev # coba di Nuxt
 pnpm --filter @unuy/vue test
 ```
 
-Mau kontribusi (komponen, block, starter, docs)? Baca [CONTRIBUTING.md](./CONTRIBUTING.md). Langkah teknis menambah komponen ada di [AGENTS.md](./AGENTS.md#menambah-komponen).
+Mau kontribusi: perbaiki bug, tambah komponen, block, template halaman, starter, atau docs? Baca [CONTRIBUTING.md](./CONTRIBUTING.md). Langkah teknis menambah komponen ada di [AGENTS.md](./AGENTS.md#menambah-komponen).
 
 ## Rilis
 
