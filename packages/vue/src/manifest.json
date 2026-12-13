@@ -1232,7 +1232,8 @@
       "ModuleSelector",
       "OtpForm",
       "ResetPasswordForm",
-      "RoleSelector"
+      "RoleSelector",
+      "ModuleRolePicker"
     ],
     "composables": []
   },

@@ -34,7 +34,7 @@ const initials = (name: string) => name.split(" ").map(w => w[0]).slice(0, 2).jo
     <button
       v-if="search"
       type="button"
-      class="bg-muted/70 text-muted-foreground hover:bg-muted hidden h-11.5 w-full max-w-md items-center gap-3 rounded-lg px-3 text-sm transition-colors md:flex"
+      class="bg-muted/70 text-muted-foreground hover:bg-muted hidden h-10 w-full max-w-md items-center gap-3 rounded-lg px-3 text-sm transition-colors md:flex"
       @click="$emit('search')"
     >
       <Kbd class="bg-background">⌘ K</Kbd>

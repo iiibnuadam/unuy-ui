@@ -66,7 +66,7 @@
   --sidebar-primary: var(--unu-700);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: #f3f4f6;
-  --sidebar-accent-foreground: var(--unu-700);
+  --sidebar-accent-foreground: #1f2937;
   --sidebar-border: #e2e8f0;
   --sidebar-ring: var(--unu-700);
   --radius: 0.5rem;

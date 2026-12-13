@@ -11,7 +11,7 @@ async function login(p: LoginPayload) {
   error.value = null
   await new Promise(r => setTimeout(r, 700))
   loading.value = false
-  if (p.password !== 'unu') error.value = 'Email atau password salah. (Demo: password "unu")'
+  if (p.password !== 'unu') error.value = 'Email atau password salah. (Demo: kata sandi "unu")'
 }
 </script>
 

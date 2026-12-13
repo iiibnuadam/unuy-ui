@@ -192,7 +192,7 @@ function pinClass(column: Column<TData, unknown>, head = false) {
               <button
                 v-if="!header.isPlaceholder && header.column.getCanSort()"
                 type="button"
-                class="hover:text-foreground -ml-1 inline-flex items-center gap-1 rounded px-1"
+                class="hover:text-foreground -ml-1 inline-flex items-center gap-1 rounded px-1 tracking-wide uppercase"
                 @click="header.column.toggleSorting()"
               >
                 <FlexRender :render="header.column.columnDef.header" :props="header.getContext()" />
@@ -236,50 +236,49 @@ function pinClass(column: Column<TData, unknown>, head = false) {
           </template>
         </TableBody>
       </Table>
-    </div>
-
-    <div v-if="!hideFooter && !isEmpty" class="flex flex-col items-center justify-between gap-2 sm:flex-row">
-      <div class="flex items-center gap-3">
-      <Select
-        v-if="pageSizeOptions?.length"
-        :model-value="pageSize"
-        @update:model-value="(v) => { pageSize = Number(v); page = 1 }"
-      >
-        <SelectTrigger size="sm" class="h-8 gap-1 px-2 text-xs" aria-label="Baris per halaman">
-          {{ pageSize }}
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</SelectItem>
-        </SelectContent>
-      </Select>
-      <p class="text-muted-foreground text-xs">
-        <template v-if="selectedCount">{{ selectedCount }} dipilih · </template>
-        <template v-if="total > pageSize">Menampilkan {{ (page - 1) * pageSize + 1 }}–{{ Math.min(page * pageSize, total) }} dari {{ total }} data</template>
-        <template v-else>Total {{ total }} data</template>
-      </p>
+      <div v-if="!hideFooter" class="flex flex-col items-center justify-between gap-2 border-t px-4 py-3 sm:flex-row">
+        <div class="flex items-center gap-3">
+        <Select
+          v-if="pageSizeOptions?.length"
+          :model-value="pageSize"
+          @update:model-value="(v) => { pageSize = Number(v); page = 1 }"
+        >
+          <SelectTrigger size="sm" class="h-8 gap-1 px-2 text-xs" aria-label="Baris per halaman">
+            {{ pageSize }}
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</SelectItem>
+          </SelectContent>
+        </Select>
+        <p class="text-muted-foreground text-xs">
+          <template v-if="selectedCount">{{ selectedCount }} dipilih · </template>
+          <template v-if="total > pageSize">Menampilkan {{ (page - 1) * pageSize + 1 }}–{{ Math.min(page * pageSize, total) }} dari {{ total }} data</template>
+          <template v-else>Total {{ total }} data</template>
+        </p>
+        </div>
+        <Pagination
+          v-if="total > pageSize"
+          v-slot="{ page: current }"
+          :page="page"
+          :total="total"
+          :items-per-page="pageSize"
+          :sibling-count="1"
+          show-edges
+          class="mx-0 w-auto"
+          @update:page="(p) => (page = p)"
+        >
+          <PaginationContent v-slot="{ items }">
+            <PaginationPrevious />
+            <template v-for="(item, i) in items" :key="i">
+              <PaginationItem v-if="item.type === 'page'" :value="item.value" :is-active="item.value === current" size="icon-sm">
+                {{ item.value }}
+              </PaginationItem>
+              <PaginationEllipsis v-else :index="i" />
+            </template>
+            <PaginationNext />
+          </PaginationContent>
+        </Pagination>
       </div>
-      <Pagination
-        v-if="total > pageSize"
-        v-slot="{ page: current }"
-        :page="page"
-        :total="total"
-        :items-per-page="pageSize"
-        :sibling-count="1"
-        show-edges
-        class="mx-0 w-auto"
-        @update:page="(p) => (page = p)"
-      >
-        <PaginationContent v-slot="{ items }">
-          <PaginationPrevious />
-          <template v-for="(item, i) in items" :key="i">
-            <PaginationItem v-if="item.type === 'page'" :value="item.value" :is-active="item.value === current" size="icon-sm">
-              {{ item.value }}
-            </PaginationItem>
-            <PaginationEllipsis v-else :index="i" />
-          </template>
-          <PaginationNext />
-        </PaginationContent>
-      </Pagination>
     </div>
   </div>
 </template>

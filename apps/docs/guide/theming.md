@@ -54,7 +54,7 @@ Every background token has a `-foreground` partner for the text on top of it. Th
   { bg: 'background', fg: 'foreground', use: 'Page background and body text' },
   { bg: 'card', fg: 'card-foreground', use: 'Cards, panels, tables' },
   { bg: 'popover', fg: 'popover-foreground', use: 'Dropdowns, popovers, dialogs' },
-  { bg: 'muted', fg: 'muted-foreground', use: 'Secondary background, table headers, helper text', utility: 'bg-muted · text-muted-foreground' },
+  { bg: 'muted', fg: 'muted-foreground', use: 'Secondary background, the app content area (bg-muted/60), helper text', utility: 'bg-muted · text-muted-foreground' },
 ]" />
 
 ### Actions
@@ -114,7 +114,7 @@ For status pills and backgrounds, use the transparent version (`bg-success/15 te
 <SemanticTokens :rows="[
   { bg: 'sidebar', fg: 'sidebar-foreground', use: 'Sidebar background and text' },
   { bg: 'sidebar-primary', fg: 'sidebar-primary-foreground', use: 'Logo and main items' },
-  { bg: 'sidebar-accent', fg: 'sidebar-accent-foreground', use: 'Active and hovered menu items' },
+  { bg: 'sidebar-accent', fg: 'sidebar-accent-foreground', use: 'Hovered menu items (the active item uses accent + primary)' },
   { bg: 'sidebar-border', use: 'Sidebar lines', utility: 'border-sidebar-border' },
 ]" />
 

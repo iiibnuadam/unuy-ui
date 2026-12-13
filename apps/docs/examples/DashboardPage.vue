@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Template: dashboard — stats, active-period alert, recent activity, quick links.
+// Template: dashboard — welcome banner, stats, recent activity, progress.
 // Nuxt: app/pages/dashboard/index.vue
-import { BookOpen, CalendarClock, ClipboardList, GraduationCap, LayoutDashboard, Users } from '@lucide/vue'
+import { BookOpen, ClipboardList, GraduationCap, LayoutDashboard, Users } from '@lucide/vue'
 
 const activity = [
   { who: 'Siti Nurhaliza', what: 'mengunggah RPKPS Basis Data', when: '5 menit lalu' },
@@ -13,11 +13,10 @@ const activity = [
 <template>
   <UiPageHeader title="Dashboard" description="Semester Ganjil 2026/2027" :icon="LayoutDashboard" />
   <div class="space-y-6">
-    <UiAlert variant="info">
-      <CalendarClock />
-      <UiAlertTitle>Periode pengisian KRS</UiAlertTitle>
-      <UiAlertDescription>Dibuka 1–14 Agustus 2026. 312 mahasiswa belum mengisi.</UiAlertDescription>
-    </UiAlert>
+    <section class="from-unu-900 to-unu-700 text-primary-foreground rounded-2xl bg-gradient-to-r p-6 sm:p-8">
+      <h2 class="text-2xl font-bold">Sistem Akademik UNU Yogyakarta</h2>
+      <p class="text-primary-foreground/85 mt-2 max-w-2xl text-sm">Periode pengisian KRS dibuka 1–14 Agustus 2026. 312 mahasiswa belum mengisi.</p>
+    </section>
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <UiStatCard label="Mahasiswa aktif" value="4.218" :icon="GraduationCap" :change="5.2" hint="dari semester lalu" />
       <UiStatCard label="Dosen" value="186" :icon="Users" :change="1.1" hint="dari semester lalu" />

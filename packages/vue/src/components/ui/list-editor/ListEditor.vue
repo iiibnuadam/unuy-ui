@@ -66,7 +66,7 @@ function remove(index: number) {
 
     <div v-if="showSearch" class="relative">
       <Search class="text-muted-foreground absolute start-3 top-1/2 size-4 -translate-y-1/2" aria-hidden="true" />
-      <Input v-model="query" placeholder="Cari..." class="h-9.5 ps-9" aria-label="Cari di daftar" />
+      <Input v-model="query" placeholder="Cari..." class="h-9 ps-9" aria-label="Cari di daftar" />
     </div>
 
     <EmptyState v-if="!model.length" :title="emptyTitle" :description="emptyDescription" class="border-dashed p-8" />

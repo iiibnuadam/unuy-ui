@@ -9,6 +9,7 @@ import { DataTable } from '@unuy/vue/data-table'
 import { PageHeader } from '@unuy/vue/page-header'
 import { StatCard } from '@unuy/vue/stat-card'
 import { h } from 'vue'
+import { app } from '@/nav'
 import { RouterLink, useRouter } from 'vue-router'
 import { useAsync } from '@/composables/useAsync'
 import { studentApi } from '@/api/students'
@@ -29,6 +30,12 @@ const columns: ColumnDef<Student>[] = [
 
 <template>
   <PageHeader title="Dashboard" description="Ringkasan data mahasiswa" :icon="LayoutDashboard" />
+
+  <!-- Welcome banner (SIAKAD style): tokens only, edit the copy. -->
+  <section class="from-unu-900 to-unu-700 text-primary-foreground mb-6 rounded-2xl bg-gradient-to-r p-6 sm:p-8">
+    <h2 class="text-2xl font-bold">Selamat datang di {{ app.name }}</h2>
+    <p class="text-primary-foreground/85 mt-2 max-w-2xl text-sm">Kelola data mahasiswa, pantau statusnya, dan lihat data terbaru dari satu halaman.</p>
+  </section>
 
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <StatCard label="Total mahasiswa" :value="formatNumber(stats?.total ?? 0)" :icon="Users" :loading="loading" href="/students" />

@@ -50,7 +50,7 @@ const paletteGroups = computed<CommandPaletteGroup[]>(() => [
         <slot name="sidebar-footer" />
       </template>
     </AppSidebar>
-    <SidebarInset class="min-w-0">
+    <SidebarInset class="bg-muted/60 min-w-0">
       <AppNavbar :user="user" search @search="paletteOpen = true" @logout="$emit('logout')">
         <template v-if="$slots['navbar-actions']" #actions>
           <slot name="navbar-actions" />

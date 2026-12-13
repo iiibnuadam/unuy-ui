@@ -30,7 +30,7 @@ const opt = (r: RoleOption | string): RoleOption => typeof r === "string" ? { va
         role="radio"
         :aria-checked="selected === r.value"
         :data-state="selected === r.value ? 'checked' : 'unchecked'"
-        class="bg-card hover:bg-muted focus-visible:ring-ring/50 data-[state=checked]:border-primary data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground relative flex h-11.5 w-full items-center justify-center rounded-lg border px-10 text-sm font-medium transition-colors outline-none focus-visible:ring-3"
+        class="bg-card hover:bg-muted focus-visible:ring-ring/50 data-[state=checked]:border-primary data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground relative flex h-10 w-full items-center justify-center rounded-lg border px-10 text-sm font-medium transition-colors outline-none focus-visible:ring-3"
         @click="selected = r.value"
       >
         {{ r.label }}

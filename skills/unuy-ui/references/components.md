@@ -12,7 +12,7 @@
 | Need | Use |
 |---|---|
 | App layout (sidebar, navbar, breadcrumb, ⌘K) | `AppShell` (`nav`, `currentPath`, `breadcrumbs`, `link`) |
-| Login / forgot / reset / OTP / pick module / pick role | `AuthLayout` (`split`/`photo`/`centered`), `LoginForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `OtpForm`, `ModuleSelector`, `RoleSelector` |
+| Login / forgot / reset / OTP / pick module / pick role | `AuthLayout` (`split`/`photo`/`centered`), `LoginForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `OtpForm`, `ModuleRolePicker` (module + role in one card, SIAKAD SSO), `ModuleSelector`, `RoleSelector` |
 | Page title + "Tambah" button | `PageHeader` (slot `actions`) |
 | Search box | `SearchInput` (v-model, `debounce` ms) |
 | Table with loading / empty / not-found / total / pagination | `DataTable` (`columns`, `data`, `loading`, `error`, `searchActive`, `manual`, `total`, v-model `page`, v-model `page-size` + `page-size-options`, `@row-click`) |
