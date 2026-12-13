@@ -16,6 +16,7 @@ const { user, logout } = useAuth()
     :app-name="app.name"
     :app-subtitle="app.subtitle"
     :breadcrumbs="route.meta.breadcrumbs ?? []"
+    breadcrumb-separator="chevron"
     :user="user ?? undefined"
     :link="RouterLink"
     :navigate="(to) => router.push(to)"

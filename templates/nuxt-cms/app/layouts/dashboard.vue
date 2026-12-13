@@ -16,6 +16,7 @@ const breadcrumbs = computed(() => route.meta.breadcrumbs ?? [])
     :app-name="app.name"
     :app-subtitle="app.subtitle"
     :breadcrumbs="breadcrumbs"
+    breadcrumb-separator="chevron"
     :user="auth.user ? { name: auth.user.name, email: auth.user.email, role: auth.user.role } : undefined"
     :link="NuxtLink"
     :navigate="(to) => navigateTo(to)"

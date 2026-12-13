@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Starters (`nuxt-starter`, `vue-starter`, `nuxt-cms`): breadcrumb uses the chevron separator (Dashboard › Halaman). Docs demos too.
+
 ## 0.2.5
 
 - SIAKAD look for admin apps:
