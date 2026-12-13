@@ -69,6 +69,8 @@ Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `
 
 ## Project conventions (landing starter)
 - **Copy lives in `app/data/`** (`product.ts` for `/`, `campus.ts` for `/kampus`). Change text, links, stats and images there; pages only arrange blocks.
+- Pages read copy through `useContent()` (`content.value.product` / `.campus`), never by importing `app/data/*` directly. Block labels (form fields, "Populer", menu aria-labels…) are passed from the data too, so no UI text is hardcoded in a page.
+- **Two languages** when `app/data/en/` exists (set up with `create-unuy-ui-app --i18n`, @nuxtjs/i18n): Indonesian at `/`, English at `/en/…`. Every change to `app/data/*.ts` must be mirrored in `app/data/en/*.ts` (same keys; TypeScript fails on a missing one). Internal links in English data start with `/en`. A new page goes in both `routeRules` prerender lists (`/x` and `/en/x`).
 - **Pages are stacks of blocks.** Add, remove or reorder `<UiFeatureGrid>`, `<UiPricingSection>`, `<UiCampusSection>`… Anchor links (`#fitur`) match a block's `id`.
 - Product/app pages use the landing blocks (`LandingNavbar` … `LandingFooter`); campus/admissions pages use the campus blocks (`CampusNavbar` … `CampusFooter`). Don't mix the two navbars on one page.
 - **SEO:** every page calls `useSeoMeta({ title, description })`. `titleTemplate` is in `nuxt.config.ts`.

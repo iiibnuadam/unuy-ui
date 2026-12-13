@@ -29,7 +29,7 @@ app: { head: { link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/c
 
 | Komponen | Props utama |
 |---|---|
-| `CampusNavbar` | `logoSrc`, `subLogoSrc` (logo kedua setelah garis emas), `links`, `login`, `cta`, `transparent` (default `true`) |
+| `CampusNavbar` | `logoSrc`, `subLogoSrc` (logo kedua setelah garis emas), `links`, `login`, `cta`, `transparent` (default `true`), `menuLabels: { open, close }`, slot `actions` (menerima `{ solid }`) |
 | `CampusHero` | `title` (slot `title` untuk highlight), `description`, `badge`, `image`, `mobileImage`, `primary`, `secondary`, `align: 'left' \| 'center'`, `size: 'full' \| 'banner'`, `scrollTo`, `display` |
 | `CampusSection` | `title`, `description`, `tone: 'light' \| 'muted' \| 'cream' \| 'dark' \| 'landing'`, `display`, slot `heading` |
 | `FeatureTiles` | `items: { title, description, icon? }[]`, `columns: 2 \| 3 \| 4`, `dark` |

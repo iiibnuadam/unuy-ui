@@ -1,6 +1,6 @@
 {
   "name": "@unuy/tokens",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "UNUY UI design tokens (Tailwind CSS v4 theme). Framework-agnostic.",
   "type": "module",
   "license": "MIT",

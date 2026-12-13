@@ -13,6 +13,8 @@ export const product = {
     { label: 'FAQ', href: '#faq' },
     { label: 'Kontak', href: '#kontak' },
   ],
+  login: { label: 'Masuk', href: '#' },
+  menu: { open: 'Buka menu', close: 'Tutup menu' },
   hero: {
     badge: 'Semester Ganjil 2026/2027',
     title: 'Sistem akademik yang memudahkan seluruh sivitas',
@@ -34,22 +36,33 @@ export const product = {
     { title: 'Kolaborasi dosen', description: 'Susun RPKPS dan soal bersama tim pengampu.', icon: Users },
     { title: 'Cepat', description: 'Dibangun dengan Nuxt dan cache yang cermat.', icon: Zap },
   ],
+  featuresHeading: { eyebrow: 'Fitur', title: 'Semua kebutuhan akademik di satu tempat' },
+  testimonialsTitle: 'Kata mereka',
   testimonials: [
     { quote: 'Persetujuan KRS yang dulu seminggu sekarang selesai dua hari.', name: 'Dr. Siti Aminah', role: 'Kaprodi Akuntansi' },
     { quote: 'Input nilai langsung terhubung ke CPL, laporan akreditasi jadi ringan.', name: 'Rizky Pratama, M.Kom.', role: 'Dosen Informatika' },
     { quote: 'Bisa cek jadwal dan nilai dari HP kapan saja.', name: 'Aisyah Putri', role: 'Mahasiswa Manajemen' },
   ],
+  plansTitle: 'Paket implementasi',
+  popularLabel: 'Populer',
   plans: [
     { name: 'Dasar', price: 'Gratis', description: 'Untuk unit kecil', features: ['KRS & jadwal', '1 program studi'], cta: { label: 'Pilih', href: '#kontak' } },
     { name: 'Fakultas', price: 'Rp5 jt', period: 'bulan', description: 'Paling banyak dipakai', features: ['Semua fitur Dasar', 'Penilaian OBE', 'Hingga 8 prodi'], cta: { label: 'Pilih', href: '#kontak' }, highlighted: true },
     { name: 'Universitas', price: 'Hubungi', description: 'Skala penuh', features: ['Semua fitur', 'SSO & integrasi PDDikti', 'Dukungan prioritas'], cta: { label: 'Hubungi kami', href: '#kontak' } },
   ],
+  faqTitle: 'Pertanyaan yang sering diajukan',
   faqs: [
     { question: 'Apakah bisa login dengan akun kampus?', answer: 'Bisa, melalui SSO UNU.' },
     { question: 'Apakah data bisa diekspor?', answer: 'Semua tabel bisa diekspor ke Excel dan PDF.' },
     { question: 'Bagaimana jika lupa password?', answer: 'Gunakan tautan Lupa password di halaman masuk.' },
   ],
-  contact: { email: 'tik@unu-jogja.ac.id', phone: '(0274) 123456', address: 'Jl. Ringroad Barat, Gamping, Sleman, Yogyakarta' },
+  cta: { title: 'Siap memindahkan proses akademik ke satu aplikasi?', description: 'Tim kami membantu migrasi data dari sistem lama.', primary: { label: 'Jadwalkan demo', href: '#kontak' } },
+  contactToast: { sent: 'Pesan terkirim. Kami akan membalas lewat email.', failed: 'Pesan gagal dikirim, coba lagi.' },
+  contact: {
+    title: 'Hubungi kami',
+    labels: { name: 'Nama', email: 'Email', message: 'Pesan', submit: 'Kirim pesan' },
+    email: 'tik@unu-jogja.ac.id', phone: '(0274) 123456', address: 'Jl. Ringroad Barat, Gamping, Sleman, Yogyakarta',
+  },
   footer: {
     description: 'Sistem Informasi Akademik Universitas Nahdlatul Ulama Yogyakarta.',
     columns: [

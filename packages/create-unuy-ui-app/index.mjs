@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// npx create-unuy-ui-app@latest [dir] [--template <name>] [--pm pnpm|npm|yarn|bun] [--install | --no-install]
+// npx create-unuy-ui-app@latest [dir] [--template <name>] [--pm pnpm|npm|yarn|bun] [--install | --no-install] [--i18n | --no-i18n]
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import * as p from '@clack/prompts'
@@ -22,12 +22,14 @@ const { values: opts, positionals } = parseArgs({
     pm: { type: 'string' },
     install: { type: 'boolean' },
     'no-install': { type: 'boolean' },
+    i18n: { type: 'boolean' },
+    'no-i18n': { type: 'boolean' },
     help: { type: 'boolean', short: 'h' },
   },
 })
 
 if (opts.help) {
-  console.log(`Usage: create-unuy-ui-app [dir] [--template <name>] [--pm pnpm|npm|yarn|bun] [--install | --no-install]\n\nTemplates:\n${TEMPLATES.map(t => `  ${t.value.padEnd(14)} ${t.label}`).join('\n')}`)
+  console.log(`Usage: create-unuy-ui-app [dir] [--template <name>] [--pm pnpm|npm|yarn|bun] [--install | --no-install] [--i18n | --no-i18n]\n\n  --i18n   nuxt-landing: Indonesia + English (@nuxtjs/i18n)\n\nTemplates:\n${TEMPLATES.map(t => `  ${t.value.padEnd(14)} ${t.label}`).join('\n')}`)
   process.exit(0)
 }
 
@@ -59,6 +61,11 @@ if (template && !TEMPLATES.some(t => t.value === template)) {
   process.exit(1)
 }
 template ??= cancel(await p.select({ message: 'Mau bikin apa?', options: TEMPLATES }))
+
+let i18n = false
+if (template === 'nuxt-landing') {
+  i18n = opts['no-i18n'] ? false : opts.i18n ?? cancel(await p.confirm({ message: 'Dua bahasa (Indonesia + English)?', initialValue: false }))
+}
 
 const PMS = ['pnpm', 'npm', 'yarn', 'bun']
 // pnpm by default; keep yarn/bun when the user ran us with them (npm_config_user_agent = "bun/1.2 …").
@@ -98,6 +105,14 @@ if (!existsSync(pkgPath)) { // giget leaves an empty folder when the template pa
   process.exit(1)
 }
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
+const overlay = join(target, '_bilingual') // nuxt-landing: files that replace the base ones for i18n
+if (existsSync(overlay)) {
+  if (i18n) {
+    cpSync(overlay, target, { recursive: true, force: true })
+    pkg.dependencies['@nuxtjs/i18n'] = '^10.8.0'
+  }
+  rmSync(overlay, { recursive: true, force: true })
+}
 pkg.name = basename(target).toLowerCase().replace(/[^a-z0-9-]+/g, '-')
 writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
 s.stop(`Project dibuat di ${dir}`)

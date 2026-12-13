@@ -40,6 +40,7 @@ Public pages that must be in the server HTML (SEO): `const { data, suspense } = 
 - Product / app page blocks: `LandingNavbar`, `HeroSection`, `LogoCloud`, `StatsSection`, `FeatureGrid`, `TestimonialSection`, `PricingSection`, `FaqSection`, `CtaSection`, `ContactSection`, `LandingFooter`.
 - Campus / PMB blocks: `CampusNavbar`, `CampusHero`, `CampusSection` (`tone`: light, muted, cream, dark, landing) wrapping `FeatureTiles`, `ChecklistMedia`, `ProgramCards`, `GalleryCarousel`, `QuoteCarousel`; then `CampusFooter`, `StickyCta`, `WhatsAppFab`.
 - Every page: `useSeoMeta({ title, description })`. Images go in `public/`.
+- Two languages: scaffold with `create-unuy-ui-app --template nuxt-landing --i18n` (@nuxtjs/i18n, Indonesian at `/`, English at `/en`). If `app/data/en/` exists, mirror every copy change there with the same keys.
 
 ## CMS content type (`nuxt-cms`)
 

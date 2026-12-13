@@ -17,7 +17,9 @@ const props = withDefaults(defineProps<{
   /** Start transparent over a dark hero; turns white after scrolling. */
   transparent?: boolean
   homeHref?: string
-}>(), { logoAlt: "Logo", transparent: true, homeHref: "/" })
+  /** aria-labels of the mobile menu button. */
+  menuLabels?: { open: string, close: string }
+}>(), { logoAlt: "Logo", transparent: true, homeHref: "/", menuLabels: () => ({ open: "Buka menu", close: "Tutup menu" }) })
 
 const { y } = useWindowScroll()
 const open = ref(false)
@@ -45,6 +47,8 @@ const solid = computed(() => !props.transparent || y.value > 24 || open.value)
         </li>
       </ul>
       <div class="flex items-center gap-2">
+        <!-- Always visible, also on mobile: e.g. a language switcher. `solid` = the bar is white. -->
+        <slot name="actions" :solid="solid" />
         <Button
           v-if="login"
           as="a"
@@ -59,7 +63,7 @@ const solid = computed(() => !props.transparent || y.value > 24 || open.value)
           variant="ghost"
           size="icon"
           :class="cn('lg:hidden', !solid && 'text-white hover:bg-white/10 hover:text-white')"
-          :aria-label="open ? 'Tutup menu' : 'Buka menu'"
+          :aria-label="open ? menuLabels.close : menuLabels.open"
           :aria-expanded="open"
           @click="open = !open"
         >

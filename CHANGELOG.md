@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
+- `create-unuy-ui-app` asks whether the landing page should be bilingual (`--i18n` / `--no-i18n`). Yes sets up @nuxtjs/i18n: Indonesian at `/`, English at `/en`, English copy in `app/data/en/`, an EN / ID switch in both navbars, `hreflang` and `<html lang>` from `useLocaleHead()`.
+- `nuxt-landing` keeps every piece of UI text in `app/data/` (headings, form labels, menu aria-labels, footer) and reads it through `useContent()`. The campus logo is bundled in `public/img/` instead of a hashed SIAKAD URL. Requires `@unuy/vue` ^0.2.3.
+- `LandingNavbar` and `CampusNavbar`: new `actions` slot (always visible, before the CTA; the campus one passes `{ solid }`) and `menuLabels: { open, close }` for the mobile button.
+- `ContactSection`: new `labels: { name, email, message, submit }`. `PricingSection`: new `popularLabel`.
 - Docs are bilingual: English at the root (default) and Bahasa Indonesia under `/id/`, with a language switcher, translated navigation and search, and `hreflang` links between the two. Component examples keep their Indonesian UI copy. The AI skill's API reference is now generated from the English pages.
 
 ## 0.2.2

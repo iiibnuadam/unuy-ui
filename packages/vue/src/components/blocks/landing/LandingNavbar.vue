@@ -5,13 +5,15 @@ import { ref } from "vue"
 import { AppLogo } from "@/components/ui/app-logo"
 import { Button } from "@/components/ui/button"
 
-defineProps<{
+withDefaults(defineProps<{
   appName: string
   appSubtitle?: string
   logoSrc?: string
   links: LandingLink[]
   cta?: LandingLink
-}>()
+  /** aria-labels of the mobile menu button. */
+  menuLabels?: { open: string, close: string }
+}>(), { menuLabels: () => ({ open: "Buka menu", close: "Tutup menu" }) })
 
 const open = ref(false)
 </script>
@@ -26,8 +28,10 @@ const open = ref(false)
         </li>
       </ul>
       <div class="flex items-center gap-2">
+        <!-- Always visible, also on mobile: e.g. a language switcher. -->
+        <slot name="actions" />
         <Button v-if="cta" as="a" :href="cta.href" class="hidden sm:inline-flex">{{ cta.label }}</Button>
-        <Button variant="ghost" size="icon" class="md:hidden" :aria-label="open ? 'Tutup menu' : 'Buka menu'" :aria-expanded="open" @click="open = !open">
+        <Button variant="ghost" size="icon" class="md:hidden" :aria-label="open ? menuLabels.close : menuLabels.open" :aria-expanded="open" @click="open = !open">
           <X v-if="open" /><Menu v-else />
         </Button>
       </div>

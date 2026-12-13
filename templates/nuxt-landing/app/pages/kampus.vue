@@ -1,49 +1,40 @@
 <script setup lang="ts">
 // Campus / admissions page (web-pmb, web-unu style). Copy lives in app/data/campus.ts.
-import { contacts, fees, footerColumns, gallery, img, links, logo, quotes, scholarships, why } from '~/data/campus'
+import { img, logo } from '~/data/campus'
+
+const content = useContent()
+const c = computed(() => content.value.campus)
 
 useSeoMeta({
-  title: 'Penerimaan Mahasiswa Baru',
-  description: 'Kuliah yang menyiapkan kariermu sejak semester pertama. Daftar PMB UNU Yogyakarta.',
+  title: () => c.value.seo.title,
+  description: () => c.value.seo.description,
   ogImage: img('photo-1541339907198-e08756dedf3f', 1200),
 })
 </script>
 
 <template>
   <div class="font-sans">
-    <UiCampusNavbar :logo-src="logo" :links="links" :login="{ label: 'Masuk', href: '#' }" :cta="{ label: 'Daftar', href: '#' }" />
-    <UiCampusHero
-      badge="Pendaftaran Gelombang 1 dibuka"
-      title="Kuliah yang menyiapkan kariermu sejak semester pertama"
-      description="Professional Hub & Future Oriented University. Belajar langsung dari praktisi, terhubung dengan industri, siap kerja saat lulus."
-      :image="img('photo-1541339907198-e08756dedf3f')"
-      :primary="{ label: 'Daftar Sekarang', href: '#' }"
-      :secondary="{ label: 'Lihat Program Studi', href: '#prodi' }"
-      scroll-to="#prodi"
-    />
-    <UiCampusSection id="prodi" title="Kenapa harus kuliah di UNU Yogyakarta?" description="Persiapan nyata, dari pembelajaran berbasis industri sampai jaringan global.">
-      <UiFeatureTiles :items="why" />
+    <UiCampusNavbar :logo-src="logo" :links="c.links" :login="c.login" :cta="c.register" :menu-labels="c.menu">
+      <template #actions="{ solid }"><LocaleSwitch :inverted="!solid" /></template>
+    </UiCampusNavbar>
+    <UiCampusHero v-bind="c.hero" :image="img('photo-1541339907198-e08756dedf3f')" scroll-to="#prodi" />
+    <UiCampusSection id="prodi" v-bind="c.sections.why">
+      <UiFeatureTiles :items="c.why" />
     </UiCampusSection>
-    <UiCampusSection tone="muted" title="Kampus terbaik untuk berkembang dan berinovasi">
-      <UiGalleryCarousel :images="gallery" />
+    <UiCampusSection tone="muted" v-bind="c.sections.gallery">
+      <UiGalleryCarousel :images="c.gallery" />
     </UiCampusSection>
-    <UiCampusSection id="biaya" tone="dark" title="Kuliah berkualitas, biaya terjangkau" description="Pendidikan berkualitas tinggi dengan biaya yang masuk akal.">
-      <UiChecklistMedia :items="fees" :image="img('photo-1522202176988-66273c2fd55f', 1200)" dark />
+    <UiCampusSection id="biaya" tone="dark" v-bind="c.sections.fees">
+      <UiChecklistMedia :items="c.fees" :image="img('photo-1522202176988-66273c2fd55f', 1200)" dark />
     </UiCampusSection>
-    <UiCampusSection id="beasiswa" tone="dark" class="pt-0 lg:pt-0" title="Dapatkan kesempatan kuliah dengan beasiswa">
-      <UiProgramCards :items="scholarships" />
+    <UiCampusSection id="beasiswa" tone="dark" class="pt-0 lg:pt-0" v-bind="c.sections.scholarships">
+      <UiProgramCards :items="c.scholarships" :requirements-label="c.requirementsLabel" />
     </UiCampusSection>
-    <UiCampusSection id="testimoni" tone="landing" title="Cerita alumni setelah lulus" display>
-      <UiQuoteCarousel :items="quotes" />
+    <UiCampusSection id="testimoni" tone="landing" v-bind="c.sections.quotes" display>
+      <UiQuoteCarousel :items="c.quotes" />
     </UiCampusSection>
-    <UiCampusFooter
-      :logo-src="logo"
-      :tagline="['Professional Hub & Future Oriented University.', 'Peringkat 375 Dunia versi WURI.']"
-      :columns="footerColumns"
-      :contacts="contacts"
-      note="Penerimaan Mahasiswa Baru 2026"
-    />
-    <UiStickyCta text="Pendaftaran Gelombang 1 ditutup 31 Maret" :cta="{ label: 'Daftar Sekarang', href: '#' }" />
-    <UiWhatsAppFab phone="6281200000000" message="Halo, saya ingin bertanya tentang pendaftaran." class="bottom-20" />
+    <UiCampusFooter :logo-src="logo" :tagline="c.footer.tagline" :columns="c.footerColumns" :contacts="c.contacts" :note="c.footer.note" :contact-title="c.footer.contactTitle" :copyright="c.footer.copyright" />
+    <UiStickyCta v-bind="c.stickyCta" />
+    <UiWhatsAppFab v-bind="c.whatsapp" class="bottom-20" />
   </div>
 </template>

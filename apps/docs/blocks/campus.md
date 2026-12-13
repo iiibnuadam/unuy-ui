@@ -29,7 +29,7 @@ app: { head: { link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/c
 
 | Component | Main props |
 |---|---|
-| `CampusNavbar` | `logoSrc`, `subLogoSrc` (second logo after the gold divider), `links`, `login`, `cta`, `transparent` (default `true`) |
+| `CampusNavbar` | `logoSrc`, `subLogoSrc` (second logo after the gold divider), `links`, `login`, `cta`, `transparent` (default `true`), `menuLabels: { open, close }`, slot `actions` (receives `{ solid }`) |
 | `CampusHero` | `title` (slot `title` for a highlight), `description`, `badge`, `image`, `mobileImage`, `primary`, `secondary`, `align: 'left' \| 'center'`, `size: 'full' \| 'banner'`, `scrollTo`, `display` |
 | `CampusSection` | `title`, `description`, `tone: 'light' \| 'muted' \| 'cream' \| 'dark' \| 'landing'`, `display`, slot `heading` |
 | `FeatureTiles` | `items: { title, description, icon? }[]`, `columns: 2 \| 3 \| 4`, `dark` |

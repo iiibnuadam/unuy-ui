@@ -532,6 +532,21 @@ hero: {
 - Static hosting: run `pnpm generate`. The contact form needs a server, so use `pnpm build` for it.
 - The full block list: [Landing](/blocks/landing) and [Campus](/blocks/campus).
 
+### Two languages (Indonesian + English)
+
+`create-unuy-ui-app` asks **"Dua bahasa (Indonesia + English)?"** when you pick the landing page (or pass `--i18n` / `--no-i18n`). Yes sets up [@nuxtjs/i18n](https://i18n.nuxtjs.org):
+
+- Indonesian stays the default at `/` and `/kampus`; English is at `/en` and `/en/kampus` (`prefix_except_default`). Both are prerendered.
+- English copy lives in `app/data/en/product.ts` and `app/data/en/campus.ts`, with the same shape as the Indonesian files (TypeScript flags a missing key). `useContent()` picks the file for the current locale.
+- An **EN / ID** switch sits in both navbars (`LocaleSwitch.vue`, through the navbar `actions` slot).
+- `<html lang>`, `hreflang` alternates and `og:locale` come from `useLocaleHead()` in `app.vue`. Set `NUXT_PUBLIC_I18N_BASE_URL=https://your-domain` so the alternates are absolute URLs.
+
+```bash
+pnpx create-unuy-ui-app@latest my-site --template nuxt-landing --i18n
+```
+
+With giget the template arrives with a `_bilingual/` folder: delete it for one language, or copy it over the project (`cp -R _bilingual/. . && rm -rf _bilingual`) and add `@nuxtjs/i18n` for two.
+
 ## CMS / news portal
 
 ::: code-group

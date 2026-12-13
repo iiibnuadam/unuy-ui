@@ -1,5 +1,5 @@
 export { default as ContactSection } from "./ContactSection.vue"
-export type { ContactPayload } from "./ContactSection.vue"
+export type { ContactLabels, ContactPayload } from "./ContactSection.vue"
 export { default as CtaSection } from "./CtaSection.vue"
 export { default as FaqSection } from "./FaqSection.vue"
 export { default as FeatureGrid } from "./FeatureGrid.vue"

@@ -315,7 +315,7 @@ importers:
         specifier: ^1.0.0
         version: 1.91.0(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.2
+        specifier: ^0.2.3
         version: link:../../packages/vue
       nuxt:
         specifier: ^4.2.0
