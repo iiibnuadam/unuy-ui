@@ -12,69 +12,69 @@
 </UiAlert>
 ```
 
-## Solid, outline, pill, tutup, aksi
+## Solid, outline, pill, dismiss, actions
 
 ```vue
 <UiAlert variant="info" appearance="outline" dismissible @dismiss="seen = true">…</UiAlert>
 <UiAlert variant="success" appearance="solid" shape="pill"><UiAlertTitle>Tersimpan</UiAlertTitle></UiAlert>
 ```
 
-| Prop | Nilai | Default |
+| Prop | Values | Default |
 |---|---|---|
 | `variant` | `'default' \| 'success' \| 'warning' \| 'info' \| 'destructive'` | `'default'` |
-| `appearance` | `'soft'` (latar tipis) \| `'solid'` (penuh) \| `'outline'` (putih, ikon berwarna) | `'soft'` |
+| `appearance` | `'soft'` (light background) \| `'solid'` (filled) \| `'outline'` (white, colored icon) | `'soft'` |
 | `shape` | `'rounded' \| 'pill'` | `'rounded'` |
-| `dismissible` | `boolean` — tombol tutup, emit `dismiss` | `false` |
+| `dismissible` | `boolean` — close button, emits `dismiss` | `false` |
 | `v-model:open` | `boolean` | `true` |
 | `dismissLabel` | `string` | `'Tutup'` |
 
-Slot `actions`: tautan/tombol di bawah deskripsi.
+Slot `actions`: links/buttons under the description.
 
 ---
 
 ## Loader
 
-Layar tunggu untuk proses yang harus ditunggu user: login SSO, pindah modul/peran, impor besar. Untuk tombol pakai `loading` di `Button`, untuk isi halaman pakai `Skeleton`.
+A waiting screen for work the user has to wait for: SSO login, switching module/role, a big import. For buttons use the `loading` prop of `Button`; for page content use `Skeleton`.
 
 ```vue
-<!-- Di dalam halaman / kartu -->
+<!-- Inside a page / card -->
 <UiLoader title="Memproses Login Google" description="Menghubungkan akun Google Anda dengan sistem..." />
 <UiLoader variant="illustration" description="Mohon tunggu terlebih dahulu..." />
 
-<!-- Halaman callback SSO: layar penuh -->
+<!-- SSO callback page: full screen -->
 <UiLoader fullscreen title="Menyiapkan Sesi" />
 ```
 
-## Loader global
+## Global loader
 
-Pasang `LoaderProvider` sekali di `app.vue` (starter sudah memasangnya), lalu panggil dari mana saja:
+Mount `LoaderProvider` once in `app.vue` (the starters already do), then call it from anywhere:
 
 ```ts
 const loader = useLoader()
 
-// otomatis tampil lalu hilang, juga kalau gagal
+// shows, then hides, also when it fails
 await loader.wrap(() => authService.switchRole(role), { title: 'Menyiapkan Sesi' })
 
-// atau manual
+// or by hand
 loader.show('Mengimpor data')
 try { await importFile(file) }
 finally { loader.hide() }
 ```
 
-Panggilan bertumpuk aman: loader baru hilang setelah `hide()` terakhir.
+Nested calls are safe: the loader hides only after the last `hide()`.
 
 ## Props
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `variant` | `'logo'` (emblem UNU dalam cincin berputar + bar) · `'illustration'` (gambar `tasks`) | `'logo'` |
+| `variant` | `'logo'` (UNU emblem in a spinning ring + bar) · `'illustration'` (the `tasks` picture) | `'logo'` |
 | `title` | `string` | `'Mohon Tunggu'` |
 | `description` | `string` | — |
-| `fullscreen` | `boolean` — menutup seluruh layar | `false` |
-| `logoSrc` | `string` — logo lain di tengah cincin | emblem UNU |
-| slot default | tombol, mis. "Batal" | — |
+| `fullscreen` | `boolean` — covers the whole screen | `false` |
+| `logoSrc` | `string` — another logo inside the ring | UNU emblem |
+| default slot | buttons, e.g. "Batal" (cancel) | — |
 
-`LoaderProvider` menerima `variant`. `useLoader()` mengembalikan `show(title | { title, description })`, `hide()`, `wrap(fn, options)`.
+`LoaderProvider` takes `variant`. `useLoader()` returns `show(title | { title, description })`, `hide()`, `wrap(fn, options)`.
 
 ## Import
 
@@ -88,7 +88,7 @@ import { Loader, LoaderProvider, useLoader } from '@unuy/vue/loader'
 
 # Progress
 
-Bilah progres.
+A progress bar.
 
 ```vue
 <div class="w-full max-w-sm space-y-2">
@@ -99,15 +99,15 @@ Bilah progres.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Progress } from '@unuy/vue/progress'
 ```
 
-Komponen: `UiProgress`
+Components: `UiProgress`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Progress](https://www.shadcn-vue.com/docs/components/progress); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Progress](https://www.shadcn-vue.com/docs/components/progress); styles already use the UNU tokens.
 
 ---
 
@@ -115,7 +115,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Progress](https://www
 
 # Skeleton
 
-Placeholder saat data dimuat.
+A placeholder while data loads.
 
 ```vue
 <div class="flex items-center gap-4">
@@ -126,15 +126,15 @@ Placeholder saat data dimuat.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Skeleton } from '@unuy/vue/skeleton'
 ```
 
-Komponen: `UiSkeleton`
+Components: `UiSkeleton`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Skeleton](https://www.shadcn-vue.com/docs/components/skeleton); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Skeleton](https://www.shadcn-vue.com/docs/components/skeleton); styles already use the UNU tokens.
 
 ---
 
@@ -142,7 +142,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Skeleton](https://www
 
 # Sonner
 
-Notifikasi toast (vue-sonner). Pasang `<UiToaster />` sekali di `app.vue`, lalu panggil `toast()` di mana saja.
+Toast notifications (vue-sonner). Mount `<UiToaster />` once in `app.vue`, then call `toast()` anywhere.
 
 ```vue
 
@@ -154,19 +154,19 @@ Notifikasi toast (vue-sonner). Pasang `<UiToaster />` sekali di `app.vue`, lalu 
 </template>
 ```
 
-Nuxt: `import { toast } from '@unuy/vue/sonner'` atau auto-import `toast`. Bungkus `<UiToaster />` dengan `<ClientOnly>`.
+Nuxt: `import { toast } from '@unuy/vue/sonner'` or the auto-imported `toast`. Wrap `<UiToaster />` in `<ClientOnly>`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Toaster } from '@unuy/vue/sonner'
 ```
 
-Komponen: `UiToaster` · composable: `toast`
+Components: `UiToaster` · composable: `toast`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Sonner](https://www.shadcn-vue.com/docs/components/sonner); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Sonner](https://www.shadcn-vue.com/docs/components/sonner); styles already use the UNU tokens.
 
 ---
 
@@ -174,7 +174,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Sonner](https://www.s
 
 # Spinner
 
-Indikator loading. Tombol sudah punya prop `loading` sendiri.
+A loading indicator. Buttons have their own `loading` prop.
 
 ```vue
 <UiSpinner />
@@ -184,12 +184,12 @@ Indikator loading. Tombol sudah punya prop `loading` sendiri.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Spinner } from '@unuy/vue/spinner'
 ```
 
-Komponen: `UiSpinner`
+Components: `UiSpinner`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Spinner](https://www.shadcn-vue.com/docs/components/spinner); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Spinner](https://www.shadcn-vue.com/docs/components/spinner); styles already use the UNU tokens.

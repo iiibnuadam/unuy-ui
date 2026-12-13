@@ -1,24 +1,24 @@
 # Templates
 
-Halaman lengkap siap copy. Semua memakai tag `Ui*` (Nuxt auto-import). Untuk Vue biasa, ganti `<UiButton>` → `import { Button } from '@unuy/vue/button'`.
+Complete pages, ready to copy. They all use the `Ui*` tags (Nuxt auto-import). For plain Vue, replace `<UiButton>` with `import { Button } from '@unuy/vue/button'`.
 
-Di Nuxt, taruh di `app/pages/…` dan tambahkan `definePageMeta({ layout: 'dashboard', breadcrumbs: [...] })` — layout `dashboard` dari [starter](/guide/starters) sudah berisi `AppShell`.
+In Nuxt, put them in `app/pages/…` and add `definePageMeta({ layout: 'dashboard', breadcrumbs: [...] })`; the `dashboard` layout of the [starter](/guide/starters) already holds the `AppShell`.
 
-## Halaman data (CRUD)
+## Data page (CRUD)
 
-Filter prodi, pencarian, tabel dengan sorting & pagination, empty/not-found state, menu aksi per baris, dialog tambah/ubah dengan `DynamicForm` + zod, konfirmasi hapus, toast.
+Study program filter, search, a table with sorting and pagination, empty/not-found states, a per-row action menu, an add/edit dialog with `DynamicForm` + zod, delete confirmation, toasts.
 
 <Demo src="/preview/crud" :height="720" />
 
-::: details Kode — CrudPage.vue
+::: details Code — CrudPage.vue
 <<< ../examples/CrudPage.vue
 :::
 
-## Halaman detail
+## Detail page
 
 <Demo src="/preview/detail" :height="760" />
 
-::: details Kode — DetailPage.vue
+::: details Code — DetailPage.vue
 <<< ../examples/DetailPage.vue
 :::
 
@@ -26,7 +26,7 @@ Filter prodi, pencarian, tabel dengan sorting & pagination, empty/not-found stat
 
 <Demo src="/preview/dashboard" :height="760" />
 
-::: details Kode — DashboardPage.vue
+::: details Code — DashboardPage.vue
 <<< ../examples/DashboardPage.vue
 :::
 
@@ -34,7 +34,7 @@ Filter prodi, pencarian, tabel dengan sorting & pagination, empty/not-found stat
 
 <Demo src="/preview/login" :height="640" />
 
-::: details Kode — LoginPage.vue
+::: details Code — LoginPage.vue
 <<< ../examples/LoginPage.vue
 :::
 
@@ -42,12 +42,12 @@ Filter prodi, pencarian, tabel dengan sorting & pagination, empty/not-found stat
 
 <Demo src="/preview/landing" :height="800" />
 
-::: details Kode — LandingPage.vue
+::: details Code — LandingPage.vue
 <<< ../examples/LandingPage.vue
 :::
 
-## Layout dashboard (dipakai semua halaman di atas)
+## Dashboard layout (used by every page above)
 
-::: details Kode — layouts/dashboard.vue (versi demo)
+::: details Code — layouts/dashboard.vue (demo version)
 <<< ../examples/_Shell.vue
 :::

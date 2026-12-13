@@ -2,7 +2,7 @@
 
 # Table
 
-Tabel HTML bergaya. Untuk data dengan sorting, pagination, freeze kolom, dan pilih baris pakai [`DataTable`](./data-table).
+A styled HTML table. For data with sorting, pagination, frozen columns and row selection use [`DataTable`](./data-table).
 
 <Demo>
 <UiTable class="max-w-lg">
@@ -38,12 +38,12 @@ Tabel HTML bergaya. Untuk data dengan sorting, pagination, freeze kolom, dan pil
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@unuy/vue/table'
 ```
 
-Komponen: `UiTable`, `UiTableBody`, `UiTableCaption`, `UiTableCell`, `UiTableEmpty`, `UiTableFooter`, `UiTableHead`, `UiTableHeader`, `UiTableRow`
+Components: `UiTable`, `UiTableBody`, `UiTableCaption`, `UiTableCell`, `UiTableEmpty`, `UiTableFooter`, `UiTableHead`, `UiTableHeader`, `UiTableRow`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Table](https://www.shadcn-vue.com/docs/components/table); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Table](https://www.shadcn-vue.com/docs/components/table); styles already use the UNU tokens.

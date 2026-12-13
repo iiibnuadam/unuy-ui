@@ -2,7 +2,7 @@
 
 # Popover
 
-Panel kecil yang muncul di dekat tombol. Bisa berisi form singkat.
+A small panel that opens next to a button. It can hold a short form.
 
 <Demo center>
 <UiPopover>
@@ -30,12 +30,12 @@ Panel kecil yang muncul di dekat tombol. Bisa berisi form singkat.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Popover, PopoverContent, PopoverTrigger } from '@unuy/vue/popover'
 ```
 
-Komponen: `UiPopover`, `UiPopoverAnchor`, `UiPopoverContent`, `UiPopoverTrigger`
+Components: `UiPopover`, `UiPopoverAnchor`, `UiPopoverContent`, `UiPopoverTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Popover](https://www.shadcn-vue.com/docs/components/popover); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Popover](https://www.shadcn-vue.com/docs/components/popover); styles already use the UNU tokens.

@@ -1,15 +1,15 @@
-# Starter / Boilerplate
+# Starters / Boilerplate
 
-Ada empat starter. Semuanya langsung jalan karena berisi aplikasi contoh, bukan template kosong, jadi pola yang biasa dipakai sudah ada contohnya dan tinggal ditiru.
+There are four starters. Each runs right away because it holds a sample app, not an empty template, so the usual patterns already have an example to copy.
 
-## Pilih starter
+## Pick a starter
 
-| Mau bikin | Starter | Isi contoh |
+| To build | Starter | Sample contents |
 |---|---|---|
-| Aplikasi admin / sistem internal | [`nuxt-starter`](#nuxt-4) | Data Mahasiswa: login, dashboard, CRUD, detail, pengaturan |
-| Sama, tanpa Nuxt (SPA Vite) | [`vue-starter`](#vue-3-vite) | Aplikasi yang sama, router + import manual |
-| Landing page produk atau situs kampus / PMB | [`nuxt-landing`](#landing-page) | Halaman produk + halaman PMB, form kontak, SEO |
-| CMS / portal berita | [`nuxt-cms`](#cms-portal-berita) | Admin tulis berita (draf/terbit) + situs publik |
+| An admin app / internal system | [`nuxt-starter`](#nuxt-4) | Student records: login, dashboard, CRUD, detail, settings |
+| The same, without Nuxt (Vite SPA) | [`vue-starter`](#vue-3-vite) | The same app, router + manual imports |
+| A product landing page or campus / PMB site | [`nuxt-landing`](#landing-page) | Product page + PMB page, contact form, SEO |
+| A CMS / news portal | [`nuxt-cms`](#cms-news-portal) | Admin writes articles (draft/published) + public site |
 
 ::: code-group
 
@@ -31,7 +31,7 @@ bunx create-unuy-ui-app@latest
 
 :::
 
-Perintah ini menanyakan nama folder, starter yang mau dipakai, dan package manager (default **pnpm**), lalu memasang dependencies. Bisa juga langsung tanpa pertanyaan (tambah `--pm npm|yarn|bun` kalau tidak pakai pnpm):
+The command asks for a folder name, the starter and the package manager (default **pnpm**), then installs the dependencies. You can also skip the questions (add `--pm npm|yarn|bun` if you don't use pnpm):
 
 ::: code-group
 
@@ -53,30 +53,30 @@ bunx create-unuy-ui-app@latest my-app --template nuxt-cms --install
 
 :::
 
-Tanpa CLI, ambil langsung dari GitHub: `npx giget@latest gh:iiibnuadam/unuy-ui/templates/<starter> my-app`.
+Without the CLI, take it straight from GitHub: `npx giget@latest gh:iiibnuadam/unuy-ui/templates/<starter> my-app`.
 
-::: tip Login demo (starter admin & CMS)
-Email apa saja, password **`unu`**.
+::: tip Demo login (admin & CMS starters)
+Any email, password **`unu`**.
 :::
 
-::: tip Pakai AI agent?
-Pasang [skill `unuy-ui`](./ai-agents#_3-pasang-skill-unuy-ui) supaya agent memilih starter yang tepat dan mengikuti polanya.
+::: tip Using an AI agent?
+Install the [`unuy-ui` skill](./ai-agents#_1-install-the-unuy-ui-skill) so the agent picks the right starter and follows its patterns.
 :::
 
-## Fitur starter admin (nuxt-starter / vue-starter)
+## Admin starter features (nuxt-starter / vue-starter)
 
-| Fitur | Contoh di starter |
+| Feature | Example in the starter |
 |---|---|
-| Login + proteksi halaman | halaman login, sesi (token + user), redirect ke `/login?redirect=…`, logout |
-| Layout | dashboard (sidebar + navbar + breadcrumb + ⌘K), auth, halaman error |
-| Dashboard | 4 `StatCard` + tabel "Baru ditambahkan" |
-| CRUD list | filter prodi, pencarian (debounce), pagination dari server, loading / error / kosong / tidak ditemukan |
-| Tambah & ubah | dialog `DynamicForm` + validasi zod |
-| Hapus | `useConfirm` → toast → refresh tabel |
-| Detail | `HeaderDetail` + tabs (Biodata / Riwayat dengan `Timeline`) |
-| Pengaturan | `SettingsLayout` + `SettingsRow` + `Switch` |
-| API | satu pintu (base URL, token, error toast, 401 → logout) + **mock API** supaya jalan tanpa backend |
-| Struktur (Nuxt) | satu modul = satu folder di `layers/`, data lewat TanStack Query, skema zod, tes Vitest |
+| Login + protected pages | login page, session (token + user), redirect to `/login?redirect=…`, logout |
+| Layouts | dashboard (sidebar + navbar + breadcrumb + ⌘K), auth, error page |
+| Dashboard | 4 `StatCard`s + a "Recently added" table |
+| CRUD list | study program filter, debounced search, server pagination, loading / error / empty / not found |
+| Add & edit | `DynamicForm` dialog + zod validation |
+| Delete | `useConfirm` → toast → table refresh |
+| Detail | `HeaderDetail` + tabs (Profile / History with `Timeline`) |
+| Settings | `SettingsLayout` + `SettingsRow` + `Switch` |
+| API | one entry point (base URL, token, error toast, 401 → logout) + a **mock API** so it runs without a backend |
+| Structure (Nuxt) | one module = one folder in `layers/`, data through TanStack Query, zod schemas, Vitest tests |
 
 ## Nuxt 4
 
@@ -100,69 +100,69 @@ bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
 
 :::
 
-### Struktur folder
+### Folder structure
 
-Starter Nuxt memakai [Nuxt Layers](https://nuxt.com/docs/guide/going-further/layers): satu modul = satu folder di `layers/`. Semua folder di `layers/` otomatis dimuat (tanpa `extends`).
+The Nuxt starter uses [Nuxt Layers](https://nuxt.com/docs/guide/going-further/layers): one module = one folder in `layers/`. Every folder in `layers/` loads automatically (no `extends`).
 
 ```
 my-app/
-├─ app/                              # lapisan paling atas: tema, menu, halaman lintas modul
+├─ app/                              # top layer: theme, menu, cross-module pages
 │  ├─ app.vue                        # root: <NuxtLayout> + Toaster + ConfirmDialogProvider
-│  ├─ app.config.ts                  # nama aplikasi, halaman awal (home), menu sidebar
-│  ├─ error.vue                      # halaman 404 / 500 (<UiErrorPage>)
+│  ├─ app.config.ts                  # app name, start page (home), sidebar menu
+│  ├─ error.vue                      # 404 / 500 page (<UiErrorPage>)
 │  ├─ assets/css/main.css            # Tailwind v4 + @unuy/vue/style.css + @source layers
 │  └─ pages/
-│     ├─ index.vue                   # /                    → redirect ke /dashboard
+│     ├─ index.vue                   # /                    → redirects to /dashboard
 │     └─ dashboard/
-│        ├─ index.vue                # /dashboard           → StatCard + tabel terbaru
+│        ├─ index.vue                # /dashboard           → StatCards + latest table
 │        └─ settings.vue             # /dashboard/settings
 │
 ├─ layers/
-│  ├─ base/                          # FONDASI: dipakai semua modul, tidak pernah import modul
+│  ├─ base/                          # FOUNDATION: used by every module, never imports a module
 │  │  ├─ services/api.ts             # api(): base URL + Bearer token + toast error + 401 → logout
 │  │  ├─ services/auth.service.ts    # login()
-│  │  ├─ stores/useAuthStore.ts      # Pinia: token + user di cookie, login(), logout()
-│  │  ├─ middleware/auth.global.ts   # belum login → /login?redirect=…  (lewati: definePageMeta({ public: true }))
+│  │  ├─ stores/useAuthStore.ts      # Pinia: token + user in a cookie, login(), logout()
+│  │  ├─ middleware/auth.global.ts   # not signed in → /login?redirect=…  (skip: definePageMeta({ public: true }))
 │  │  ├─ layouts/                    # dashboard.vue (<UiAppShell>), auth.vue (<UiAuthLayout>)
 │  │  ├─ pages/login.vue             # /login
 │  │  ├─ plugins/vue-query.ts        # TanStack Query + SSR hydrate
 │  │  ├─ schemas/ · types/ · utils/  # loginPayloadSchema, Paginated<T>, formatDate()
-│  │  ├─ mocks/                      # handler login + setup MSW untuk Vitest
-│  │  └─ server/api/[...].ts         # MOCK API: /api/** dijawab handler MSW di layers/*/mocks
+│  │  ├─ mocks/                      # login handler + MSW setup for Vitest
+│  │  └─ server/api/[...].ts         # MOCK API: /api/** answered by the MSW handlers in layers/*/mocks
 │  │
-│  └─ students/                      # MODUL: semua tentang mahasiswa, hanya bergantung ke base
+│  └─ students/                      # MODULE: everything about students, depends only on base
 │     ├─ pages/dashboard/students/   # index.vue (list + filter + CRUD), [id].vue (detail)
 │     ├─ components/StudentFormDialog.vue
 │     ├─ composables/                # useStudentList, useStudent, useStudentStats, useStudentMutation
 │     ├─ services/student.service.ts # list / stats / get / create / update / remove → satu fungsi per endpoint
-│     ├─ schemas/student.schema.ts   # zod: kontrak payload API (PRODI, studentPayloadSchema)
+│     ├─ schemas/student.schema.ts   # zod: API payload contract (PRODI, studentPayloadSchema)
 │     ├─ types/student.type.ts       # Student, StudentListParams, StudentStats
-│     ├─ utils/student.ts            # STUDENT_STATUS (label + warna badge), auto-import
-│     ├─ mocks/                      # data.ts (36 mahasiswa di memori) + handlers.ts (MSW)
-│     └─ __tests__/                  # tes skema + service (jalan terhadap handler mock yang sama)
+│     ├─ utils/student.ts            # STUDENT_STATUS (label + badge color), auto-imported
+│     ├─ mocks/                      # data.ts (36 students in memory) + handlers.ts (MSW)
+│     └─ __tests__/                  # schema + service tests (run against the same mock handlers)
 │
-├─ nuxt.config.ts                    # modul @unuy/vue/nuxt, titleTemplate, runtimeConfig.public.apiBase
+├─ nuxt.config.ts                    # @unuy/vue/nuxt module, titleTemplate, runtimeConfig.public.apiBase
 ├─ vitest.config.ts                  # pnpm test
-├─ index.d.ts                        # tipe definePageMeta: breadcrumbs, public
+├─ index.d.ts                        # definePageMeta types: breadcrumbs, public
 ├─ .env.example                      # NUXT_PUBLIC_API_BASE, NUXT_MOCK
-├─ AGENTS.md                         # aturan untuk AI agent (CLAUDE.md menunjuk ke sini)
+├─ AGENTS.md                         # rules for AI agents (CLAUDE.md points here)
 └─ package.json
 ```
 
-Dua aturan menjaga struktur ini tetap rapi:
+Two rules keep this structure tidy:
 
-1. **Satu modul = satu folder.** Halaman, komponen, data, mock, dan tes modul Mahasiswa semuanya ada di `layers/students`. Menghapus modul berarti menghapus satu folder.
-2. **Modul hanya bergantung ke `base`.** `base` tidak pernah import dari modul, dan modul tidak import dari modul lain. Halaman yang menggabungkan beberapa modul (misalnya dashboard) tinggal di `app/`.
+1. **One module = one folder.** The pages, components, data, mocks and tests of the Students module all live in `layers/students`. Removing a module means removing one folder.
+2. **Modules depend only on `base`.** `base` never imports from a module, and modules don't import from each other. Pages that combine several modules (such as the dashboard) live in `app/`.
 
-### Alur data
+### Data flow
 
 ```
 halaman → composable (TanStack Query) → service → api() dari base
 ```
 
-- **Service** adalah objek biasa, satu fungsi per endpoint. Hanya composable yang memanggilnya; halaman tidak pernah menulis URL.
-- **Composable** membungkus service dengan TanStack Query: cache, loading, fetch ulang saat filter berubah, dan halaman sebelumnya tetap tampil selama halaman berikutnya dimuat.
-- **Mutation** (`create`, `update`, `remove`) meng-invalidate key `['students']`, jadi list, detail, dan statistik ikut ter-update.
+- A **service** is a plain object, one function per endpoint. Only composables call it; pages never write URLs.
+- A **composable** wraps the service with TanStack Query: cache, loading, refetching when filters change, and the previous page stays visible while the next one loads.
+- **Mutations** (`create`, `update`, `remove`) invalidate the `['students']` key, so the list, detail and stats update too.
 
 ```ts
 // layers/students/services/student.service.ts
@@ -184,7 +184,7 @@ export function useStudentList(params: MaybeRefOrGetter<StudentListParams>) {
 }
 ```
 
-Di halaman, parameter diberikan sebagai getter, jadi query jalan ulang setiap kali filter berubah:
+On the page, parameters are passed as getters, so the query reruns every time a filter changes:
 
 ```ts
 // layers/students/pages/dashboard/students/index.vue
@@ -203,25 +203,25 @@ const { remove } = useStudentMutation()
 />
 ```
 
-::: tip Query jalan di browser
-Halaman admin cukup seperti di atas. Halaman publik yang harus ada di HTML server (SEO) menunggu datanya dulu: `const { data, suspense } = usePublishedPostList(...); await suspense()`. Contohnya ada di starter CMS.
+::: tip Queries run in the browser
+Admin pages are fine as above. Public pages that must be in the server HTML (SEO) wait for their data first: `const { data, suspense } = usePublishedPostList(...); await suspense()`. The CMS starter has an example.
 :::
 
-### Alur login
+### Login flow
 
-1. `layers/base/middleware/auth.global.ts` jalan sebelum setiap halaman. Kalau belum ada token, user diarahkan ke `/login?redirect=/halaman-tujuan`.
-2. `layers/base/pages/login.vue` memanggil `useAuthStore().login()`, yang mengirim `POST /api/auth/login`. Token dan user disimpan di cookie, jadi sesi tetap ada setelah reload dan tetap terbaca saat SSR.
-3. Setelah login, user dikembalikan ke `redirect`, atau ke `app.home` di `app.config.ts` kalau tidak ada.
-4. Menu user di navbar memanggil `logout()`. Response `401` dari API juga otomatis logout (lihat `services/api.ts`).
+1. `layers/base/middleware/auth.global.ts` runs before every page. Without a token, the user is sent to `/login?redirect=/target-page`.
+2. `layers/base/pages/login.vue` calls `useAuthStore().login()`, which sends `POST /api/auth/login`. The token and user are stored in a cookie, so the session survives a reload and is readable during SSR.
+3. After login the user goes back to `redirect`, or to `app.home` in `app.config.ts` when there is none.
+4. The user menu in the navbar calls `logout()`. A `401` API response also logs out automatically (see `services/api.ts`).
 
 ```ts
-// halaman yang tidak perlu login
+// a page that needs no login
 definePageMeta({ layout: 'auth', public: true })
 ```
 
-### Mock API dan tes
+### Mock API and tests
 
-Selama backend belum siap, `/api/**` dijawab oleh handler [MSW](https://mswjs.io) di `layers/<modul>/mocks/handlers.ts`. Handler yang sama dipakai di tiga tempat: di browser (lewat route Nuxt `layers/base/server/api/[...].ts`), saat SSR, dan di Vitest. Tidak ada service worker.
+Until the backend is ready, `/api/**` is answered by the [MSW](https://mswjs.io) handlers in `layers/<module>/mocks/handlers.ts`. The same handlers serve three places: the browser (through the Nuxt route `layers/base/server/api/[...].ts`), SSR and Vitest. There is no service worker.
 
 ```ts
 // layers/students/mocks/handlers.ts
@@ -235,7 +235,7 @@ export const handlers = [
 pnpm test        # Vitest: layers/**/__tests__/*.test.ts
 ```
 
-Tes service memanggil service asli terhadap handler mock, jadi tes ikut mengecek kontrak API:
+Service tests call the real service against the mock handlers, so the tests check the API contract too:
 
 ```ts
 // layers/students/__tests__/student.service.test.ts
@@ -243,21 +243,21 @@ const res = await studentService.list({ prodi: 'Farmasi', q: 'nadia' })
 expect(res.data.every(s => s.prodi === 'Farmasi' && s.name.includes('Nadia'))).toBe(true)
 ```
 
-### Pindah ke backend asli
+### Switch to the real backend
 
-1. Isi `.env`:
+1. Fill in `.env`:
    ```bash
    NUXT_PUBLIC_API_BASE=https://api.unu-jogja.ac.id/v1
    NUXT_MOCK=false
    ```
-2. Pastikan endpoint backend mengikuti bentuk yang sama: list mengembalikan `{ data, total }`, dan error mengembalikan `{ message }`. Kalau berbeda, cukup ubah service modulnya; composable dan halaman tidak perlu disentuh.
-3. Simpan folder `mocks/`: tes tetap memakainya.
+2. Make sure the backend endpoints have the same shape: lists return `{ data, total }` and errors return `{ message }`. If they differ, change only the module's service; composables and pages stay untouched.
+3. Keep the `mocks/` folder: the tests still use it.
 
-### Contoh: menambah modul baru (Dosen)
+### Example: adding a new module (Lecturers)
 
-Salin `layers/students` ke `layers/lecturers`, lalu ganti isinya:
+Copy `layers/students` to `layers/lecturers`, then change its contents:
 
-**1. Skema + tipe**:
+**1. Schema + types**:
 
 ```ts
 // layers/lecturers/schemas/lecturer.schema.ts
@@ -300,7 +300,7 @@ export function useLecturerList(params: MaybeRefOrGetter<LecturerListParams>) {
 }
 ```
 
-**3. Halaman** `layers/lecturers/pages/dashboard/lecturers/index.vue`:
+**3. Page** `layers/lecturers/pages/dashboard/lecturers/index.vue`:
 
 ```vue
 <script setup lang="ts">
@@ -331,7 +331,7 @@ const columns: ColumnDef<Lecturer>[] = [
 </template>
 ```
 
-**4. Menu**: tambahkan item di `app/app.config.ts`. Item aktif mengikuti URL, termasuk halaman turunan seperti `/dashboard/lecturers/5`.
+**4. Menu**: add an item in `app/app.config.ts`. The active item follows the URL, including child pages such as `/dashboard/lecturers/5`.
 
 ```ts
 { label: 'Akademik', items: [
@@ -340,14 +340,14 @@ const columns: ColumnDef<Lecturer>[] = [
 ] },
 ```
 
-**5. Mock**: ganti `layers/lecturers/mocks/handlers.ts` dengan endpoint `/lecturers`. Route mock menemukannya sendiri.
+**5. Mock**: change `layers/lecturers/mocks/handlers.ts` to the `/lecturers` endpoints. The mock route finds it on its own.
 
-::: tip Konvensi Nuxt yang sering bikin bingung
-- `composables/` dan `utils/` di setiap layer di-auto-import. `services/`, `schemas/`, `types/`, dan `stores/` di-import lewat path (`#layers/base/services/api`, `../types/student.type`).
-- Komponen di `layers/students/components/StudentFormDialog.vue` dipakai sebagai `<StudentFormDialog>`. Beri prefix nama modul supaya tidak bentrok.
-- Tailwind hanya memindai `app/`, jadi `main.css` menambahkan `@source "../../../layers";`. Jangan dihapus.
-- Komponen UNUY UI di template ditulis `<UiButton>`, tapi di `h()` (sel tabel) harus di-import: `import { Badge } from '@unuy/vue/badge'`.
-- `breadcrumbs` diisi di `definePageMeta` masing-masing halaman, dan layout membacanya dari `route.meta`.
+::: tip Nuxt conventions that often confuse
+- `composables/` and `utils/` in every layer are auto-imported. `services/`, `schemas/`, `types/` and `stores/` are imported by path (`#layers/base/services/api`, `../types/student.type`).
+- A component in `layers/students/components/StudentFormDialog.vue` is used as `<StudentFormDialog>`. Prefix it with the module name to avoid clashes.
+- Tailwind only scans `app/`, so `main.css` adds `@source "../../../layers";`. Don't remove it.
+- UNUY UI components are written `<UiButton>` in templates, but in `h()` (table cells) they must be imported: `import { Badge } from '@unuy/vue/badge'`.
+- `breadcrumbs` are set in each page's `definePageMeta`, and the layout reads them from `route.meta`.
 :::
 
 ## Vue 3 + Vite
@@ -372,35 +372,35 @@ bunx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
 
 :::
 
-Isinya aplikasi yang sama, tanpa SSR dan tanpa auto-import: semua komponen di-import manual dari `@unuy/vue/<nama>`.
+The same app, without SSR or auto-imports: every component is imported by hand from `@unuy/vue/<name>`.
 
-### Struktur folder
+### Folder structure
 
 ```
 my-app/
 ├─ src/
 │  ├─ main.ts                        # createApp + router
-│  ├─ App.vue                        # pilih layout dari route.meta.layout + Toaster + ConfirmDialogProvider
-│  ├─ router.ts                      # semua route + meta (layout, breadcrumbs, public, title) + auth guard
-│  ├─ nav.ts                         # nama aplikasi + menu sidebar
+│  ├─ App.vue                        # picks the layout from route.meta.layout + Toaster + ConfirmDialogProvider
+│  ├─ router.ts                      # every route + meta (layout, breadcrumbs, public, title) + auth guard
+│  ├─ nav.ts                         # app name + sidebar menu
 │  ├─ assets/main.css                # Tailwind v4 + @unuy/vue/style.css
 │  │
 │  ├─ layouts/
-│  │  ├─ DashboardLayout.vue         # <AppShell>: sidebar, navbar, breadcrumb, menu user + logout
+│  │  ├─ DashboardLayout.vue         # <AppShell>: sidebar, navbar, breadcrumb, user menu + logout
 │  │  └─ AuthLayout.vue              # <AuthLayout>
 │  │
 │  ├─ api/
 │  │  ├─ client.ts                   # api(): base URL, token, JSON, toast error, 401 → logout
 │  │  ├─ students.ts                 # studentApi.list / get / create / update / remove / stats
-│  │  └─ mock.ts                     # backend palsu di memori; dipakai kalau VITE_API_BASE kosong
+│  │  └─ mock.ts                     # fake in-memory backend; used when VITE_API_BASE is empty
 │  │
 │  ├─ composables/
-│  │  ├─ useAuth.ts                  # token + user di localStorage, login(), logout(), loggedIn
-│  │  └─ useAsync.ts                 # { data, loading, error, refresh } + fetch ulang saat filter berubah
+│  │  ├─ useAuth.ts                  # token + user in localStorage, login(), logout(), loggedIn
+│  │  └─ useAsync.ts                 # { data, loading, error, refresh } + refetch when filters change
 │  │
 │  ├─ components/
 │  │  └─ students/
-│  │     └─ StudentFormDialog.vue    # dialog tambah/ubah (DynamicForm + zod)
+│  │     └─ StudentFormDialog.vue    # add/edit dialog (DynamicForm + zod)
 │  │
 │  ├─ types/index.ts                 # Student, StudentInput, Paginated<T>, AuthUser, Breadcrumb
 │  ├─ utils/
@@ -422,7 +422,7 @@ my-app/
 └─ package.json
 ```
 
-### Route + auth guard
+### Routes + auth guard
 
 ```ts
 // src/router.ts
@@ -436,36 +436,36 @@ router.beforeEach((to) => {
 })
 ```
 
-### Fetch data di halaman
+### Fetching data on a page
 
-Vue tidak punya `useAsyncData`, jadi starter menyertakan `useAsync` (sekitar 30 baris). Composable ini menangani loading, error, fetch ulang saat filter berubah, dan mengabaikan response lama:
+Vue has no `useAsyncData`, so the starter includes `useAsync` (about 30 lines). It handles loading, errors, refetching when filters change, and ignores stale responses:
 
 ```ts
 const page = ref(1)
 const q = ref('')
 const { data, loading, error, refresh } = useAsync(
   () => studentApi.list({ page: page.value, q: q.value }),
-  [page, q], // fetch ulang saat ini berubah
+  [page, q], // refetch when these change
 )
 ```
 
-### Pindah ke backend asli
+### Switch to the real backend
 
 ```bash
 # .env
 VITE_API_BASE=https://api.unu-jogja.ac.id/v1
 ```
 
-Setelah itu hapus `src/api/mock.ts` beserta baris `mockApi` di `client.ts`. Kalau bentuk response backend berbeda, sesuaikan di `src/api/students.ts`.
+Then delete `src/api/mock.ts` and the `mockApi` lines in `client.ts`. If the backend's response shape differs, adjust `src/api/students.ts`.
 
-### Menambah modul baru
+### Adding a new module
 
-Langkahnya sama dengan Nuxt, dengan lokasi file berikut:
-- tipe di `src/types/`
-- fungsi API di `src/api/lecturers.ts`
-- halaman di `src/pages/lecturers/`
-- route di `src/router.ts`
-- menu di `src/nav.ts`
+The steps are the same as in Nuxt, with these file locations:
+- types in `src/types/`
+- API functions in `src/api/lecturers.ts`
+- pages in `src/pages/lecturers/`
+- routes in `src/router.ts`
+- menu in `src/nav.ts`
 
 ## Landing page
 
@@ -489,7 +489,7 @@ bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing my-app
 
 :::
 
-Dua contoh halaman: `/` (landing produk/aplikasi) dan `/kampus` (gaya situs PMB). **Semua teks ada di `app/data/`**, sedangkan halaman hanya menyusun block. Jadi mengganti isi tidak perlu menyentuh template.
+Two sample pages: `/` (product/app landing) and `/kampus` (PMB site style). **All text lives in `app/data/`** while pages only arrange blocks, so changing the content never touches a template.
 
 ```
 my-app/
@@ -498,21 +498,21 @@ my-app/
 │  ├─ error.vue                      # 404 / 500
 │  ├─ assets/css/main.css
 │  ├─ data/
-│  │  ├─ product.ts                  # teks halaman produk: hero, fitur, harga, FAQ, kontak, footer
-│  │  └─ campus.ts                   # teks halaman kampus: keunggulan, biaya, beasiswa, testimoni, galeri
+│  │  ├─ product.ts                  # product page text: hero, features, pricing, FAQ, contact, footer
+│  │  └─ campus.ts                   # campus page text: strengths, fees, scholarships, testimonials, gallery
 │  └─ pages/
 │     ├─ index.vue                   # /        → LandingNavbar, Hero, Stats, FeatureGrid, Testimoni, Pricing, FAQ, CTA, Kontak, Footer
 │     └─ kampus.vue                  # /kampus  → CampusNavbar, CampusHero, CampusSection…, StickyCta, WhatsAppFab
-├─ server/api/contact.post.ts        # POST /api/contact (validasi zod) → sambungkan ke email / DB
+├─ server/api/contact.post.ts        # POST /api/contact (zod validation) → connect to email / DB
 ├─ public/robots.txt
-├─ nuxt.config.ts                    # titleTemplate, font Philosopher, prerender / dan /kampus
+├─ nuxt.config.ts                    # titleTemplate, Philosopher font, prerenders / and /kampus
 └─ AGENTS.md
 ```
 
-Mengubah halaman:
+Changing a page:
 
 ```ts
-// app/data/product.ts — ganti teks di sini
+// app/data/product.ts — change the text here
 hero: {
   badge: 'Semester Ganjil 2026/2027',
   title: 'Sistem akademik yang memudahkan seluruh sivitas',
@@ -521,18 +521,18 @@ hero: {
 ```
 
 ```vue
-<!-- app/pages/index.vue — tambah, hapus, atau urutkan block -->
+<!-- app/pages/index.vue — add, remove or reorder blocks -->
 <UiHeroSection v-bind="p.hero" />
 <UiFeatureGrid id="fitur" title="Semua kebutuhan akademik di satu tempat" :features="p.features" />
 <UiContactSection id="kontak" v-bind="p.contact" :loading="sending" @submit="sendContact" />
 ```
 
-- Link navbar `#fitur` menuju block dengan `id="fitur"`.
-- Setiap halaman memanggil `useSeoMeta({ title, description })`.
-- Hosting statis: jalankan `pnpm generate`. Form kontak butuh server, jadi pakai `pnpm build`.
-- Daftar block lengkap: [Landing](/blocks/landing) dan [Campus](/blocks/campus).
+- The navbar link `#fitur` goes to the block with `id="fitur"`.
+- Every page calls `useSeoMeta({ title, description })`.
+- Static hosting: run `pnpm generate`. The contact form needs a server, so use `pnpm build` for it.
+- The full block list: [Landing](/blocks/landing) and [Campus](/blocks/campus).
 
-## CMS / portal berita
+## CMS / news portal
 
 ::: code-group
 
@@ -554,30 +554,30 @@ bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms my-app
 
 :::
 
-Dua bagian dalam satu aplikasi:
-- **Situs publik** di `/` dan `/berita/:slug`, terbuka untuk semua orang. Hanya berita berstatus terbit yang tampil.
-- **Admin** di `/admin/**`, harus login. Di sini berita ditulis dengan editor rich text, disimpan sebagai draf, lalu diterbitkan.
+Two parts in one app:
+- The **public site** at `/` and `/berita/:slug`, open to everyone. Only published articles show.
+- The **admin** at `/admin/**`, behind login. Articles are written with a rich text editor, saved as drafts, then published.
 
-Strukturnya sama dengan [nuxt-starter](#struktur-folder): `layers/base` identik, dan modul berita ada di `layers/posts`.
+The structure is the same as [nuxt-starter](#folder-structure): `layers/base` is identical, and the articles module lives in `layers/posts`.
 
 ```
 my-app/
 ├─ app/
-│  ├─ app.config.ts                  # nama situs, halaman awal admin, menu admin
-│  └─ assets/css/main.css            # + gaya isi artikel (.article-body)
+│  ├─ app.config.ts                  # site name, admin start page, admin menu
+│  └─ assets/css/main.css            # + article body styles (.article-body)
 ├─ layers/
-│  ├─ base/                          # sama dengan nuxt-starter: api(), auth, layout dashboard/auth, login, mock route
+│  ├─ base/                          # same as nuxt-starter: api(), auth, dashboard/auth layouts, login, mock route
 │  └─ posts/
-│     ├─ layouts/public.vue          # header + footer situs publik
+│     ├─ layouts/public.vue          # public site header + footer
 │     ├─ pages/
-│     │  ├─ index.vue                # /                  → daftar berita (filter ?kategori=, ?page=), public
-│     │  ├─ berita/[slug].vue        # /berita/judul-x    → artikel + SEO (og:image dari sampul), public
+│     │  ├─ index.vue                # /                  → article list (filters ?kategori=, ?page=), public
+│     │  ├─ berita/[slug].vue        # /berita/judul-x    → article + SEO (og:image from the cover), public
 │     │  └─ admin/
-│     │     ├─ index.vue             # /admin             → redirect ke /admin/posts
+│     │     ├─ index.vue             # /admin             → redirects to /admin/posts
 │     │     └─ posts/
-│     │        ├─ index.vue          # tabel: tab Semua/Terbit/Draf, filter kategori, cari, hapus
-│     │        ├─ new.vue            # tulis berita baru
-│     │        └─ [id].vue           # ubah berita
+│     │        ├─ index.vue          # table: All/Published/Draft tabs, category filter, search, delete
+│     │        ├─ new.vue            # write a new article
+│     │        └─ [id].vue           # edit an article
 │     ├─ components/PostEditor.vue   # <PostEditor>: EditorLayout + RichTextEditor + kategori/ringkasan/tag/sampul
 │     ├─ composables/                # admin: usePostList, usePost · publik: usePublishedPostList, usePublishedPost · usePostMutation
 │     ├─ services/post.service.ts    # admin: /posts (semua status) · publik: /public/posts (hanya terbit)
@@ -589,25 +589,25 @@ my-app/
 └─ …                                 # nuxt.config.ts, vitest.config.ts, index.d.ts, .env.example, AGENTS.md
 ```
 
-Halaman publik menunggu data sebelum render (`await suspense()`), jadi isi berita ada di HTML server untuk mesin pencari dan preview link. Halaman admin cukup memakai composable biasa.
+Public pages wait for data before rendering (`await suspense()`), so article content is in the server HTML for search engines and link previews. Admin pages use the plain composables.
 
-Alur menulis berita:
-1. Buka **Tulis Berita**, isi judul (slug dibuat otomatis), isi berita, lalu pilih kategori.
-2. **Simpan Draf** menyimpan berita tanpa menampilkannya di situs publik.
-3. **Terbitkan** meminta konfirmasi dulu. Setelah terbit, tanggal terbit terisi dan berita langsung muncul di `/`.
-4. **Jadikan Draf** menurunkan berita dari situs publik.
+Writing an article:
+1. Open **Tulis Berita** (write), fill in the title (the slug is generated), the body, then pick a category.
+2. **Simpan Draf** saves it without showing it on the public site.
+3. **Terbitkan** (publish) asks for confirmation first. Once published, the publish date is set and the article appears on `/` right away.
+4. **Jadikan Draf** takes it back off the public site.
 
-::: warning Keamanan isi berita
-Isi berita berupa HTML dari editor. Mock API membersihkannya saat disimpan (`cleanHtml` di `layers/posts/mocks/data.ts`), lalu halaman publik menampilkannya dengan `v-html`. Kalau pindah ke backend sendiri, pastikan backend juga **membersihkan HTML** dan **tidak pernah mengirim draf** lewat endpoint publik.
+::: warning Article content security
+Article bodies are HTML from the editor. The mock API cleans it on save (`cleanHtml` in `layers/posts/mocks/data.ts`), and the public page renders it with `v-html`. When you move to your own backend, make sure it also **sanitizes the HTML** and **never sends drafts** through public endpoints.
 :::
 
-Menambah tipe konten lain (misalnya Agenda): salin `layers/posts` ke `layers/agenda`, ganti nama dan query key-nya, lalu tambahkan menu di `app.config.ts`.
+To add another content type (say, Events): copy `layers/posts` to `layers/agenda`, rename it and its query keys, then add a menu item in `app.config.ts`.
 
-## Halaman siap copy
+## Pages ready to copy
 
-Halaman lengkap lain (landing page, kampus, editor) ada di [Templates](/templates/).
+More complete pages (landing page, campus, editor) are in [Templates](/templates/).
 
-## Mengubah project lama
+## Converting an existing project
 
-- Dari `unu-design-system` (Nuxt layer): [panduan migrasi](./migrate-from-layer).
-- Dari React / hasil vibe coding: [panduan konversi](./convert-from-react).
+- From `unu-design-system` (Nuxt layer): [migration guide](./migrate-from-layer).
+- From React / vibe-coded output: [conversion guide](./convert-from-react).

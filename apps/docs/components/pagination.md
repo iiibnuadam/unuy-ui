@@ -2,7 +2,7 @@
 
 # Pagination
 
-Navigasi halaman. `DataTable` sudah memakainya; pakai langsung hanya untuk daftar non-tabel.
+Page navigation. `DataTable` already uses it; use it directly only for lists that are not tables.
 
 <script setup>
 import { ref } from 'vue'
@@ -44,12 +44,12 @@ const page = ref(2)
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationNext, PaginationPrevious } from '@unuy/vue/pagination'
 ```
 
-Komponen: `UiPagination`, `UiPaginationContent`, `UiPaginationEllipsis`, `UiPaginationFirst`, `UiPaginationItem`, `UiPaginationLast`, `UiPaginationNext`, `UiPaginationPrevious`
+Components: `UiPagination`, `UiPaginationContent`, `UiPaginationEllipsis`, `UiPaginationFirst`, `UiPaginationItem`, `UiPaginationLast`, `UiPaginationNext`, `UiPaginationPrevious`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Pagination](https://www.shadcn-vue.com/docs/components/pagination); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Pagination](https://www.shadcn-vue.com/docs/components/pagination); styles already use the UNU tokens.

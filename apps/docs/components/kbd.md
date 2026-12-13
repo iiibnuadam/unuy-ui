@@ -2,7 +2,7 @@
 
 # Kbd
 
-Tampilan tombol keyboard.
+Shows a keyboard key.
 
 <Demo center>
 <UiKbdGroup><UiKbd>⌘</UiKbd><UiKbd>K</UiKbd></UiKbdGroup>
@@ -16,12 +16,12 @@ Tampilan tombol keyboard.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Kbd, KbdGroup } from '@unuy/vue/kbd'
 ```
 
-Komponen: `UiKbd`, `UiKbdGroup`
+Components: `UiKbd`, `UiKbdGroup`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Kbd](https://www.shadcn-vue.com/docs/components/kbd); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Kbd](https://www.shadcn-vue.com/docs/components/kbd); styles already use the UNU tokens.

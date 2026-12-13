@@ -1,106 +1,106 @@
-# Untuk AI agent
+# For AI agents
 
-UNUY UI dirancang supaya AI agent menghasilkan UI yang konsisten tanpa diawasi baris per baris. Caranya lewat **skill `unuy-ui`**: satu folder `SKILL.md` (format [Agent Skills](https://agentskills.io) yang terbuka), jadi bisa dipasang ke Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode, dan agent lain yang mendukung skill.
+UNUY UI is designed so AI agents produce consistent UI without line-by-line supervision. The way in is the **`unuy-ui` skill**: one `SKILL.md` folder (the open [Agent Skills](https://agentskills.io) format), so it installs into Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode and any other agent that supports skills.
 
-## 1. Pasang skill `unuy-ui`
+## 1. Install the `unuy-ui` skill
 
-Agent memuat skill ini sendiri saat tugasnya cocok (membuat app UNU, menambah halaman, mengubah tampilan). Isinya:
+The agent loads the skill on its own when the task fits (building a UNU app, adding a page, changing the look). Contents:
 
-| File | Isi |
+| File | Contents |
 |---|---|
-| `SKILL.md` | Starter mana yang dipakai (dashboard, landing, CMS), langkah untuk project baru dan lama, checklist sebelum selesai |
-| `references/components.md` | Tabel "kebutuhan → komponen": pakai ini sebelum menulis sendiri |
-| `references/design-rules.md` | Aturan desain UNU |
-| `references/recipes.md` | Resep modul CRUD, landing page, tipe konten CMS |
-| `references/seo/` | Audit & perbaikan SEO halaman publik (landing, PMB, berita): skor, temuan Critical → Low, perbaikan di file starter. Diadaptasi dari [kedata-seo](https://github.com/Kedata-Indonesia/vibeskills) / [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) |
-| `references/api/` | **API lengkap** semua komponen dan block (props, slot, contoh), token tema, template halaman. Dibuat otomatis dari docs ini setiap build, jadi selalu sesuai versi terbaru |
+| `SKILL.md` | Which starter to use (dashboard, landing, CMS), steps for new and existing projects, a checklist before finishing |
+| `references/components.md` | A "need → component" table: reach for these before writing your own |
+| `references/design-rules.md` | The UNU design rules |
+| `references/recipes.md` | Recipes for a CRUD module, landing page, CMS content type |
+| `references/seo/` | SEO audit & fixes for public pages (landing, PMB, news): a score, Critical → Low findings, fixes in the starter files. Adapted from [kedata-seo](https://github.com/Kedata-Indonesia/vibeskills) / [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) |
+| `references/api/` | The **full API** of every component and block (props, slots, examples), theme tokens, page templates. Generated from these docs on every build, so it always matches the latest version |
 
-### Cara cepat (semua agent)
+### Quick way (every agent)
 
-Lewat CLI [`skills`](https://github.com/vercel-labs/skills): mendeteksi agent yang terpasang dan menaruh skill di folder yang benar untuk masing-masing.
+With the [`skills`](https://github.com/vercel-labs/skills) CLI: it detects the installed agents and puts the skill in the right folder for each.
 
 ::: code-group
 
 ```bash [pnpm]
-# Mendeteksi agent yang terpasang lalu bertanya mau dipasang ke mana
+# Detects the installed agents, then asks where to install
 pnpx skills add iiibnuadam/unuy-ui
 
-# Langsung ke agent tertentu, global (semua project)
+# Straight to specific agents, globally (every project)
 pnpx skills add iiibnuadam/unuy-ui -g -a claude-code -a codex -a antigravity -a kimi-code-cli
 ```
 
 ```bash [npm]
-# Mendeteksi agent yang terpasang lalu bertanya mau dipasang ke mana
+# Detects the installed agents, then asks where to install
 npx skills add iiibnuadam/unuy-ui
 
-# Langsung ke agent tertentu, global (semua project)
+# Straight to specific agents, globally (every project)
 npx skills add iiibnuadam/unuy-ui -g -a claude-code -a codex -a antigravity -a kimi-code-cli
 ```
 
 ```bash [yarn]
-# Mendeteksi agent yang terpasang lalu bertanya mau dipasang ke mana
+# Detects the installed agents, then asks where to install
 yarn dlx skills add iiibnuadam/unuy-ui
 
-# Langsung ke agent tertentu, global (semua project)
+# Straight to specific agents, globally (every project)
 yarn dlx skills add iiibnuadam/unuy-ui -g -a claude-code -a codex -a antigravity -a kimi-code-cli
 ```
 
 ```bash [bun]
-# Mendeteksi agent yang terpasang lalu bertanya mau dipasang ke mana
+# Detects the installed agents, then asks where to install
 bunx skills add iiibnuadam/unuy-ui
 
-# Langsung ke agent tertentu, global (semua project)
+# Straight to specific agents, globally (every project)
 bunx skills add iiibnuadam/unuy-ui -g -a claude-code -a codex -a antigravity -a kimi-code-cli
 ```
 
 :::
 
-Nama agent untuk `-a`: `claude-code`, `codex`, `antigravity`, `kimi-code-cli`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, `qwen-code`, `windsurf`, `trae`, `cline`, `roo`. Tanpa `-g`, skill dipasang di project saat ini (ikut ter-commit, jadi seluruh tim dapat). Jalankan ulang perintah yang sama untuk memperbarui skill.
+Agent names for `-a`: `claude-code`, `codex`, `antigravity`, `kimi-code-cli`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, `qwen-code`, `windsurf`, `trae`, `cline`, `roo`. Without `-g`, the skill goes into the current project (it gets committed, so the whole team has it). Run the same command again to update the skill.
 
-### Manual per agent
+### By hand, per agent
 
-Kalau tidak mau memakai CLI `skills`, salin foldernya langsung:
+If you'd rather not use the `skills` CLI, copy the folder directly:
 
 ::: code-group
 
 ```bash [Claude Code]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .claude/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .claude/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.claude/skills/unuy-ui     # global
 ```
 
 ```bash [Codex]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.agents/skills/unuy-ui     # global
 ```
 
 ```bash [Antigravity]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.gemini/config/skills/unuy-ui     # global
 ```
 
 ```bash [Kimi Code CLI]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.agents/skills/unuy-ui     # global
 ```
 
 ```bash [Cursor]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.cursor/skills/unuy-ui     # global
 ```
 
 ```bash [Gemini CLI]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.gemini/skills/unuy-ui     # global
 ```
 
 ```bash [OpenCode]
-npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # project ini saja
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui .agents/skills/unuy-ui     # this project only
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.config/opencode/skills/unuy-ui     # global
 ```
 
 :::
 
-| Agent | Folder project | Folder global |
+| Agent | Project folder | Global folder |
 |---|---|---|
 | Claude Code | `.claude/skills/unuy-ui` | `~/.claude/skills/unuy-ui` |
 | Codex | `.agents/skills/unuy-ui` | `~/.agents/skills/unuy-ui` |
@@ -113,33 +113,33 @@ npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.config/opencode/skills/
 | Qwen Code | `.qwen/skills/unuy-ui` | `~/.qwen/skills/unuy-ui` |
 | Windsurf | `.windsurf/skills/unuy-ui` | `~/.codeium/windsurf/skills/unuy-ui` |
 
-::: tip Satu repo, banyak agent
-`.agents/skills/unuy-ui` di root project dibaca oleh Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, Copilot, dan OpenCode. Tambah `.claude/skills/unuy-ui` untuk Claude Code, dan hampir semua agent di tim sudah tercakup.
+::: tip One repo, many agents
+`.agents/skills/unuy-ui` at the project root is read by Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, Copilot and OpenCode. Add `.claude/skills/unuy-ui` for Claude Code and nearly every agent on the team is covered.
 :::
 
-Claude di web / desktop (claude.ai): zip folder `unuy-ui`, lalu unggah di **Settings → Capabilities → Skills**.
+Claude on the web / desktop (claude.ai): zip the `unuy-ui` folder and upload it under **Settings → Capabilities → Skills**.
 
-Lalu cukup minta, misalnya: *"Buat portal berita kampus pakai UNUY UI"* atau *"Tambah modul Dosen seperti modul Mahasiswa"*. Isi skill: [`skills/unuy-ui`](https://github.com/iiibnuadam/unuy-ui/tree/main/skills/unuy-ui).
+Then just ask, for example: *"Build a campus news portal with UNUY UI"* or *"Add a Lecturers module like the Students module"*. Skill contents: [`skills/unuy-ui`](https://github.com/iiibnuadam/unuy-ui/tree/main/skills/unuy-ui).
 
-## 2. Taruh `AGENTS.md` di root project
+## 2. Put `AGENTS.md` at the project root
 
-Starter sudah membawanya (plus `CLAUDE.md` yang menunjuk ke file itu untuk Claude Code). Untuk project lain, copy dari bawah. File ini berisi: cara memakai komponen, tabel "pakai ini sebelum menulis sendiri", dan aturan desain.
+The starters already ship it (plus a `CLAUDE.md` that points to it for Claude Code). For other projects, copy it from below. It covers how to use the components, a "reach for these before writing your own" table and the design rules.
 
-## 3. Prompt yang bekerja baik
-
-```text
-Buat halaman CRUD "Program Studi" di app/pages/dashboard/study-programs.vue.
-Ikuti AGENTS.md. Pakai template CRUD dari https://iiibnuadam.github.io/unuy-ui/templates/
-Kolom: kode, nama, fakultas, status (badge). Data dari GET /api/study-programs?page&search.
-```
-
-Agent cukup merangkai `PageHeader`, `SearchInput`, `DataTable`, `RowActions`, `DynamicForm`, dan `useConfirm`, sehingga kode yang ditulis sedikit dan seragam.
+## 3. Prompts that work well
 
 ```text
-Audit SEO halaman / dan /kampus di project ini, lalu perbaiki temuan Critical dan High.
+Build a CRUD page "Study Programs" in app/pages/dashboard/study-programs.vue.
+Follow AGENTS.md. Use the CRUD template from https://unuy-ui.ibnuadam.my.id/templates/
+Columns: code, name, faculty, status (badge). Data from GET /api/study-programs?page&search.
 ```
 
-Agent memakai `references/seo/audit.md`: membaca HTML hasil build, memberi skor dan daftar temuan, lalu memperbaiki `useSeoMeta`, `robots.txt`, sitemap, dan JSON-LD. Perubahan teks yang terlihat pengguna diusulkan dulu, tidak langsung diganti.
+The agent only has to assemble `PageHeader`, `SearchInput`, `DataTable`, `RowActions`, `DynamicForm` and `useConfirm`, so it writes little code and the result is uniform.
+
+```text
+Audit the SEO of / and /kampus in this project, then fix the Critical and High findings.
+```
+
+The agent uses `references/seo/audit.md`: it reads the built HTML, gives a score and a list of findings, then fixes `useSeoMeta`, `robots.txt`, the sitemap and JSON-LD. Changes to text users see are proposed first, not applied directly.
 
 ## AGENTS.md
 

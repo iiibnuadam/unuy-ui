@@ -2,7 +2,7 @@
 
 # Code Block
 
-Blok kode dengan header, tombol salin, dan nomor baris. Highlight sintaks lewat `useHighlightedCode` (peer `shiki`).
+A code block with a header, copy button and line numbers. Syntax highlighting comes from `useHighlightedCode` (peer `shiki`).
 
 <script setup>
 const code = 'pnpm add @unuy/vue\npnpm add -D tailwindcss'
@@ -36,12 +36,12 @@ const code = 'pnpm add @unuy/vue\npnpm add -D tailwindcss'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@unuy/vue/code-block'
 ```
 
-Komponen: `UiCodeBlock`, `UiCodeBlockActions`, `UiCodeBlockContent`, `UiCodeBlockCopyButton`, `UiCodeBlockFooter`, `UiCodeBlockHeader`, `UiCodeBlockLine`, `UiCodeBlockTitle`, `UiCodeBlockToken` · composable: `useHighlightedCode`
+Components: `UiCodeBlock`, `UiCodeBlockActions`, `UiCodeBlockContent`, `UiCodeBlockCopyButton`, `UiCodeBlockFooter`, `UiCodeBlockHeader`, `UiCodeBlockLine`, `UiCodeBlockTitle`, `UiCodeBlockToken` · composable: `useHighlightedCode`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Code Block](https://www.shadcn-vue.com/docs/components/code-block); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Code Block](https://www.shadcn-vue.com/docs/components/code-block); styles already use the UNU tokens.

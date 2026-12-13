@@ -2,7 +2,7 @@
 
 # Marker
 
-Penanda di tengah aliran konten, misalnya pemisah tanggal di chat atau label "Pesan baru".
+A marker inside a content flow, such as a date divider in a chat or a "New messages" label.
 
 <script setup>
 import { Sparkles } from '@lucide/vue'
@@ -32,12 +32,12 @@ import { Sparkles } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Marker, MarkerContent, MarkerIcon } from '@unuy/vue/marker'
 ```
 
-Komponen: `UiMarker`, `UiMarkerContent`, `UiMarkerIcon`
+Components: `UiMarker`, `UiMarkerContent`, `UiMarkerIcon`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Marker](https://www.shadcn-vue.com/docs/components/marker); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Marker](https://www.shadcn-vue.com/docs/components/marker); styles already use the UNU tokens.

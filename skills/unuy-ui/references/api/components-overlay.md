@@ -6,7 +6,7 @@
 
 # Alert Dialog
 
-Dialog konfirmasi yang wajib dijawab. Untuk konfirmasi hapus yang dipanggil dari kode, pakai [`useConfirm`](./confirm-dialog).
+A confirmation dialog that must be answered. For a delete confirmation called from code, use [`useConfirm`](./confirm-dialog).
 
 ```vue
 <UiAlertDialog>
@@ -26,21 +26,21 @@ Dialog konfirmasi yang wajib dijawab. Untuk konfirmasi hapus yang dipanggil dari
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@unuy/vue/alert-dialog'
 ```
 
-Komponen: `UiAlertDialog`, `UiAlertDialogAction`, `UiAlertDialogCancel`, `UiAlertDialogContent`, `UiAlertDialogDescription`, `UiAlertDialogFooter`, `UiAlertDialogHeader`, `UiAlertDialogTitle`, `UiAlertDialogTrigger`
+Components: `UiAlertDialog`, `UiAlertDialogAction`, `UiAlertDialogCancel`, `UiAlertDialogContent`, `UiAlertDialogDescription`, `UiAlertDialogFooter`, `UiAlertDialogHeader`, `UiAlertDialogTitle`, `UiAlertDialogTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Alert Dialog](https://www.shadcn-vue.com/docs/components/alert-dialog); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Alert Dialog](https://www.shadcn-vue.com/docs/components/alert-dialog); styles already use the UNU tokens.
 
 ---
 
 ## Confirm Dialog
 
-Konfirmasi berbasis Promise. Pasang provider sekali di `app.vue`, lalu panggil dari mana saja.
+Promise-based confirmation. Mount the provider once in `app.vue`, then call it from anywhere.
 
 ```vue
 <!-- app.vue -->
@@ -63,14 +63,14 @@ async function remove(row: Student) {
 }
 ```
 
-| Opsi | Default |
+| Option | Default |
 |---|---|
 | `title` | — |
 | `description` | — |
 | `confirmText` / `cancelText` | `'Ya, lanjutkan'` / `'Batal'` |
-| `variant` | `'default' \| 'warning' \| 'destructive'` — ikon di lingkaran (gaya Preline); `destructive` juga membuat tombol konfirmasi merah |
-| `icon` | `Component` — ganti ikon varian, mis. `FileText` untuk "Simpan draf?" |
-| `illustration` | nama [ilustrasi](/components/illustration) menggantikan ikon, mis. `'success'` setelah simpan, `'error'` saat gagal |
+| `variant` | `'default' \| 'warning' \| 'destructive'` — icon in a circle (Preline style); `destructive` also makes the confirm button red |
+| `icon` | `Component` — replaces the variant icon, e.g. `FileText` for "Save draft?" |
+| `illustration` | an [illustration](/components/illustration) name in place of the icon, e.g. `'success'` after saving, `'error'` on failure |
 
 ---
 
@@ -78,7 +78,7 @@ async function remove(row: Student) {
 
 # Context Menu
 
-Menu klik kanan.
+A right-click menu.
 
 ```vue
 <UiContextMenu>
@@ -94,15 +94,15 @@ Menu klik kanan.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from '@unuy/vue/context-menu'
 ```
 
-Komponen: `UiContextMenu`, `UiContextMenuCheckboxItem`, `UiContextMenuContent`, `UiContextMenuGroup`, `UiContextMenuItem`, `UiContextMenuLabel`, `UiContextMenuRadioGroup`, `UiContextMenuRadioItem`, `UiContextMenuSeparator`, `UiContextMenuShortcut`, `UiContextMenuSub`, `UiContextMenuSubContent`, `UiContextMenuSubTrigger`, `UiContextMenuTrigger`
+Components: `UiContextMenu`, `UiContextMenuCheckboxItem`, `UiContextMenuContent`, `UiContextMenuGroup`, `UiContextMenuItem`, `UiContextMenuLabel`, `UiContextMenuRadioGroup`, `UiContextMenuRadioItem`, `UiContextMenuSeparator`, `UiContextMenuShortcut`, `UiContextMenuSub`, `UiContextMenuSubContent`, `UiContextMenuSubTrigger`, `UiContextMenuTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Context Menu](https://www.shadcn-vue.com/docs/components/context-menu); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Context Menu](https://www.shadcn-vue.com/docs/components/context-menu); styles already use the UNU tokens.
 
 ---
 
@@ -110,7 +110,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Context Menu](https:/
 
 # Dialog
 
-Modal untuk form singkat atau detail. Isi panjang otomatis bisa di-scroll (`max-h-[90dvh]`).
+A modal for short forms or details. Long content scrolls on its own (`max-h-[90dvh]`).
 
 ```vue
 <UiDialog>
@@ -129,19 +129,19 @@ Modal untuk form singkat atau detail. Isi panjang otomatis bisa di-scroll (`max-
 </UiDialog>
 ```
 
-Form yang panjang lebih nyaman di [`Sheet`](./sheet). Di mobile, [`Drawer`](./drawer).
+Long forms fit better in a [`Sheet`](./sheet). On mobile, a [`Drawer`](./drawer).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@unuy/vue/dialog'
 ```
 
-Komponen: `UiDialog`, `UiDialogClose`, `UiDialogContent`, `UiDialogDescription`, `UiDialogFooter`, `UiDialogHeader`, `UiDialogOverlay`, `UiDialogScrollContent`, `UiDialogTitle`, `UiDialogTrigger`
+Components: `UiDialog`, `UiDialogClose`, `UiDialogContent`, `UiDialogDescription`, `UiDialogFooter`, `UiDialogHeader`, `UiDialogOverlay`, `UiDialogScrollContent`, `UiDialogTitle`, `UiDialogTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Dialog](https://www.shadcn-vue.com/docs/components/dialog); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Dialog](https://www.shadcn-vue.com/docs/components/dialog); styles already use the UNU tokens.
 
 ---
 
@@ -149,7 +149,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Dialog](https://www.s
 
 # Drawer
 
-Panel dari bawah layar (vaul-vue), nyaman untuk mobile.
+A panel that slides up from the bottom of the screen (vaul-vue), comfortable on mobile.
 
 ```vue
 <UiDrawer>
@@ -171,15 +171,15 @@ Panel dari bawah layar (vaul-vue), nyaman untuk mobile.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@unuy/vue/drawer'
 ```
 
-Komponen: `UiDrawer`, `UiDrawerClose`, `UiDrawerContent`, `UiDrawerDescription`, `UiDrawerFooter`, `UiDrawerHeader`, `UiDrawerOverlay`, `UiDrawerTitle`, `UiDrawerTrigger`
+Components: `UiDrawer`, `UiDrawerClose`, `UiDrawerContent`, `UiDrawerDescription`, `UiDrawerFooter`, `UiDrawerHeader`, `UiDrawerOverlay`, `UiDrawerTitle`, `UiDrawerTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Drawer](https://www.shadcn-vue.com/docs/components/drawer); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Drawer](https://www.shadcn-vue.com/docs/components/drawer); styles already use the UNU tokens.
 
 ---
 
@@ -187,7 +187,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Drawer](https://www.s
 
 # Dropdown Menu
 
-Menu tarik-turun gaya Preline: item `rounded-lg`, label seksi huruf kapital kecil, header "Masuk sebagai". Untuk aksi per baris tabel pakai [`RowActions`](./row-actions).
+A Preline-style dropdown menu: `rounded-lg` items, small uppercase section labels, a "Signed in as" header. For per-row table actions use [`RowActions`](./row-actions).
 
 ```vue
 
@@ -213,15 +213,15 @@ Menu tarik-turun gaya Preline: item `rounded-lg`, label seksi huruf kapital keci
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@unuy/vue/dropdown-menu'
 ```
 
-Komponen: `UiDropdownMenu`, `UiDropdownMenuCheckboxItem`, `UiDropdownMenuContent`, `UiDropdownMenuGroup`, `UiDropdownMenuItem`, `UiDropdownMenuLabel`, `UiDropdownMenuRadioGroup`, `UiDropdownMenuRadioItem`, `UiDropdownMenuSeparator`, `UiDropdownMenuShortcut`, `UiDropdownMenuSub`, `UiDropdownMenuSubContent`, `UiDropdownMenuSubTrigger`, `UiDropdownMenuTrigger`
+Components: `UiDropdownMenu`, `UiDropdownMenuCheckboxItem`, `UiDropdownMenuContent`, `UiDropdownMenuGroup`, `UiDropdownMenuItem`, `UiDropdownMenuLabel`, `UiDropdownMenuRadioGroup`, `UiDropdownMenuRadioItem`, `UiDropdownMenuSeparator`, `UiDropdownMenuShortcut`, `UiDropdownMenuSub`, `UiDropdownMenuSubContent`, `UiDropdownMenuSubTrigger`, `UiDropdownMenuTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Dropdown Menu](https://www.shadcn-vue.com/docs/components/dropdown-menu); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Dropdown Menu](https://www.shadcn-vue.com/docs/components/dropdown-menu); styles already use the UNU tokens.
 
 ---
 
@@ -229,7 +229,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Dropdown Menu](https:
 
 # Hover Card
 
-Pratinjau saat kursor diarahkan ke tautan.
+A preview shown when the pointer rests on a link.
 
 ```vue
 <UiHoverCard>
@@ -245,21 +245,21 @@ Pratinjau saat kursor diarahkan ke tautan.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@unuy/vue/hover-card'
 ```
 
-Komponen: `UiHoverCard`, `UiHoverCardContent`, `UiHoverCardTrigger`
+Components: `UiHoverCard`, `UiHoverCardContent`, `UiHoverCardTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Hover Card](https://www.shadcn-vue.com/docs/components/hover-card); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Hover Card](https://www.shadcn-vue.com/docs/components/hover-card); styles already use the UNU tokens.
 
 ---
 
 ## Import Dialog
 
-Dialog import data dari Excel/CSV: tautan template, catatan, unggah dengan progres dan error. Komponen tidak mem-parsing file; Anda menerima `upload(file)` lalu menampilkan hasil validasi, mis. `DataTable` dengan `rowClass` untuk menyorot baris bermasalah.
+A dialog to import data from Excel/CSV: a template link, notes, and an upload with progress and errors. It does not parse the file; you receive `upload(file)` and then show the validation result, e.g. a `DataTable` with `rowClass` to highlight rows with problems.
 
 ```vue
 <UiImportDialog v-model:open="open" template-href="/template/kelas.xlsx" :loading="uploading" :progress="pct" :error="err" @upload="importFile" />
@@ -268,19 +268,19 @@ Dialog import data dari Excel/CSV: tautan template, catatan, unggah dengan progr
 <UiDataTable :columns="cols" :data="rows" :row-class="r => r.errors.length && 'bg-warning/10'" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model:open` | `boolean` | `false` |
-| `title` / `description` | `string` | `'Import Data'` / teks bawaan |
+| `title` / `description` | `string` | `'Import Data'` / built-in text |
 | `templateHref` / `templateLabel` | `string` | — / `'Unduh template'` |
 | `accept` | `string` | `'.xlsx,.xls,.csv'` |
 | `maxSizeMb` | `number` | `10` |
-| `notes` | `string[]` — kotak peringatan | — |
+| `notes` | `string[]` — a warning box | — |
 | `loading` / `progress` | `boolean` / `number` | — |
 | `error` | `string \| null` | — |
 | `submitLabel` / `cancelLabel` | `string` | `'Import'` / `'Batalkan'` |
 
-Emit `upload(file: File)`.
+Emits `upload(file: File)`.
 
 ---
 
@@ -288,7 +288,7 @@ Emit `upload(file: File)`.
 
 # Popover
 
-Panel kecil yang muncul di dekat tombol. Bisa berisi form singkat.
+A small panel that opens next to a button. It can hold a short form.
 
 ```vue
 <UiPopover>
@@ -304,15 +304,15 @@ Panel kecil yang muncul di dekat tombol. Bisa berisi form singkat.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Popover, PopoverContent, PopoverTrigger } from '@unuy/vue/popover'
 ```
 
-Komponen: `UiPopover`, `UiPopoverAnchor`, `UiPopoverContent`, `UiPopoverTrigger`
+Components: `UiPopover`, `UiPopoverAnchor`, `UiPopoverContent`, `UiPopoverTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Popover](https://www.shadcn-vue.com/docs/components/popover); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Popover](https://www.shadcn-vue.com/docs/components/popover); styles already use the UNU tokens.
 
 ---
 
@@ -320,7 +320,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Popover](https://www.
 
 # Sheet
 
-Panel samping. Standar untuk form tambah/ubah data yang panjang.
+A side panel. The standard for long add/edit forms.
 
 ```vue
 <UiSheet>
@@ -340,15 +340,15 @@ Panel samping. Standar untuk form tambah/ubah data yang panjang.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@unuy/vue/sheet'
 ```
 
-Komponen: `UiSheet`, `UiSheetClose`, `UiSheetContent`, `UiSheetDescription`, `UiSheetFooter`, `UiSheetHeader`, `UiSheetTitle`, `UiSheetTrigger`
+Components: `UiSheet`, `UiSheetClose`, `UiSheetContent`, `UiSheetDescription`, `UiSheetFooter`, `UiSheetHeader`, `UiSheetTitle`, `UiSheetTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Sheet](https://www.shadcn-vue.com/docs/components/sheet); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Sheet](https://www.shadcn-vue.com/docs/components/sheet); styles already use the UNU tokens.
 
 ---
 
@@ -356,7 +356,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Sheet](https://www.sh
 
 # Tooltip
 
-Keterangan singkat saat hover/fokus. Wajib untuk tombol ikon.
+A short hint on hover/focus. Required for icon buttons.
 
 ```vue
 
@@ -370,16 +370,16 @@ Keterangan singkat saat hover/fokus. Wajib untuk tombol ikon.
 </template>
 ```
 
-Pasang `TooltipProvider` sekali di root aplikasi (AppShell sudah memasangnya).
+Mount `TooltipProvider` once at the app root (AppShell already does).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@unuy/vue/tooltip'
 ```
 
-Komponen: `UiTooltip`, `UiTooltipContent`, `UiTooltipProvider`, `UiTooltipTrigger`
+Components: `UiTooltip`, `UiTooltipContent`, `UiTooltipProvider`, `UiTooltipTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Tooltip](https://www.shadcn-vue.com/docs/components/tooltip); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Tooltip](https://www.shadcn-vue.com/docs/components/tooltip); styles already use the UNU tokens.

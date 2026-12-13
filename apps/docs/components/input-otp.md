@@ -2,7 +2,7 @@
 
 # Input Otp
 
-Input kode OTP (vue-input-otp). Untuk angka per kotak tanpa paste-handling khusus ada juga [`PinInput`](./pin-input).
+A one-time code input (vue-input-otp). For one digit per box without special paste handling there is also [`PinInput`](./pin-input).
 
 <script setup>
 import { ref } from 'vue'
@@ -42,12 +42,12 @@ const otp = ref('')
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@unuy/vue/input-otp'
 ```
 
-Komponen: `UiInputOTP`, `UiInputOTPGroup`, `UiInputOTPSeparator`, `UiInputOTPSlot`
+Components: `UiInputOTP`, `UiInputOTPGroup`, `UiInputOTPSeparator`, `UiInputOTPSlot`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Input Otp](https://www.shadcn-vue.com/docs/components/input-otp); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Input Otp](https://www.shadcn-vue.com/docs/components/input-otp); styles already use the UNU tokens.

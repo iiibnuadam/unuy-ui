@@ -1,47 +1,47 @@
-# Landing Kampus
+# Campus Landing
 
-Blok landing dengan gaya situs publik UNU (web-unu, web-pmb, ortu-asuh): hero foto penuh dengan overlay gelap, badge pill emas, navbar transparan yang berubah putih saat scroll, section gelap (`ink`) dan hijau tua (`landing`), sudut asimetris `rounded-tl-[48px]` / `rounded-br-[48px]`, dan aksen emas.
+Landing blocks in the style of the public UNU sites (web-unu, web-pmb, ortu-asuh): a full-photo hero with a dark overlay, a gold pill badge, a transparent navbar that turns white on scroll, dark (`ink`) and deep green (`landing`) sections, asymmetric `rounded-tl-[48px]` / `rounded-br-[48px]` corners and gold accents.
 
 <Demo src="/preview/campus" :height="760" />
 
-## Token yang dipakai
+## Tokens used
 
-| Token | Nilai | Kelas Tailwind |
+| Token | Value | Tailwind class |
 |---|---|---|
-| `--ink` | `#191718` | `bg-ink`, `text-ink` (section gelap, teks utama) |
+| `--ink` | `#191718` | `bg-ink`, `text-ink` (dark sections, body text) |
 | `--ink-light` | `#242122` | `bg-ink-light` |
-| `--landing` | `#011817` | `bg-landing` (hijau sangat tua) |
-| `--gold` | `#bf8c16` | `text-gold`, `border-gold` (ikon, aksen; jangan untuk teks kecil di atas putih) |
-| `--gold-dark` | `#825011` | `bg-gold-dark` (tombol emas, kontras AA) |
+| `--landing` | `#011817` | `bg-landing` (very dark green) |
+| `--gold` | `#bf8c16` | `text-gold`, `border-gold` (icons, accents; not for small text on white) |
+| `--gold-dark` | `#825011` | `bg-gold-dark` (gold buttons, AA contrast) |
 | `--gold-light` | `#dbc059` | `text-gold-light` |
 | `--straw` | `#d5cc89` | `border-straw` |
-| `--cream` | `#fffdf0` | `bg-cream` (kotak keterangan) |
-| `--font-display` | Philosopher | `font-display` (judul hero/section opsional) |
+| `--cream` | `#fffdf0` | `bg-cream` (info boxes) |
+| `--font-display` | Philosopher | `font-display` (optional hero/section headings) |
 
-Font Philosopher tidak dibundel. Muat sendiri bila memakai `display`:
+The Philosopher font is not bundled. Load it yourself when you use `display`:
 
 ```ts
 // nuxt.config.ts
 app: { head: { link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap' }] } }
 ```
 
-## Blok
+## Blocks
 
-| Komponen | Props utama |
+| Component | Main props |
 |---|---|
-| `CampusNavbar` | `logoSrc`, `subLogoSrc` (logo kedua setelah garis emas), `links`, `login`, `cta`, `transparent` (default `true`) |
-| `CampusHero` | `title` (slot `title` untuk highlight), `description`, `badge`, `image`, `mobileImage`, `primary`, `secondary`, `align: 'left' \| 'center'`, `size: 'full' \| 'banner'`, `scrollTo`, `display` |
+| `CampusNavbar` | `logoSrc`, `subLogoSrc` (second logo after the gold divider), `links`, `login`, `cta`, `transparent` (default `true`) |
+| `CampusHero` | `title` (slot `title` for a highlight), `description`, `badge`, `image`, `mobileImage`, `primary`, `secondary`, `align: 'left' \| 'center'`, `size: 'full' \| 'banner'`, `scrollTo`, `display` |
 | `CampusSection` | `title`, `description`, `tone: 'light' \| 'muted' \| 'cream' \| 'dark' \| 'landing'`, `display`, slot `heading` |
 | `FeatureTiles` | `items: { title, description, icon? }[]`, `columns: 2 \| 3 \| 4`, `dark` |
 | `ChecklistMedia` | `items: { title, description? }[]`, `image`, `imageSide`, `dark` |
-| `ProgramCards` | `items: { title, badge?, subtitle?, benefits[], requirements?, href? }[]`, `columns` (beasiswa, jalur masuk, paket donasi) |
+| `ProgramCards` | `items: { title, badge?, subtitle?, benefits[], requirements?, href? }[]`, `columns` (scholarships, admission tracks, donation packages) |
 | `QuoteCarousel` | `items: { quote, name, role?, tag?, avatar? }[]`, `dark` (default `true`) |
 | `GalleryCarousel` | `images: { src, alt?, caption? }[]` |
 | `CampusFooter` | `logoSrc`, `subLogoSrc`, `tagline[]`, `socials: { label, href, icon }[]`, `columns`, `contacts: { icon, text, href? }[]`, `copyright`, `note` |
-| `StickyCta` | `text`, `cta`, `offset` (muncul setelah scroll N px) |
-| `WhatsAppFab` | `phone` (format 62…), `message`, `label` |
+| `StickyCta` | `text`, `cta`, `offset` (shows after scrolling N px) |
+| `WhatsAppFab` | `phone` (62… format), `message`, `label` |
 
-## Contoh susunan (halaman PMB)
+## Example layout (PMB admissions page)
 
 ```vue
 <template>
@@ -56,6 +56,6 @@ app: { head: { link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/c
 </template>
 ```
 
-Kode lengkap demo di atas: `apps/docs/examples/CampusPage.vue`. Untuk landing produk/aplikasi yang netral, pakai [Landing](/blocks/landing).
+Full code of the demo above: `apps/docs/examples/CampusPage.vue`. For a neutral product/app landing page, use [Landing](/blocks/landing).
 
-Ikon sosial media (Instagram, YouTube, dll.) tidak ada di lucide; kirim komponen ikon sendiri, mis. dari `@hugeicons/vue` atau SVG.
+Social media icons (Instagram, YouTube, etc.) are not in lucide; pass your own icon component, e.g. from `@hugeicons/vue` or an SVG.

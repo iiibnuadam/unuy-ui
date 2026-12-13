@@ -2,7 +2,7 @@
 
 # Separator
 
-Garis pemisah horizontal atau vertikal.
+A horizontal or vertical divider line.
 
 <Demo>
 <div class="w-full max-w-sm">
@@ -24,12 +24,12 @@ Garis pemisah horizontal atau vertikal.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Separator } from '@unuy/vue/separator'
 ```
 
-Komponen: `UiSeparator`
+Components: `UiSeparator`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Separator](https://www.shadcn-vue.com/docs/components/separator); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Separator](https://www.shadcn-vue.com/docs/components/separator); styles already use the UNU tokens.

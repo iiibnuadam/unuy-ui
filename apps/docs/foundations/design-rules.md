@@ -1,74 +1,74 @@
-# Aturan desain
+# Design rules
 
-Ringkasan visual design system UNU. Komponen UNUY UI sudah mengikuti aturan ini — bagian ini untuk saat menulis layout & halaman sendiri.
+A summary of the UNU visual design system. UNUY UI components already follow these rules; this page is for when you write your own layouts and pages.
 
-Sumber desain: Figma UNU, yang memakai kit [Preline UI](https://preline.co/) dengan token UNU (hijau UNU, Inter, ikon lucide). UNUY UI dibangun di atas shadcn-vue, tetapi ukuran dan bentuknya mengikuti Preline: kontrol setinggi 38 / 46 / 62px (`sm` / default / `lg`), radius `rounded-lg` untuk kontrol dan menu, `rounded-xl` untuk kartu dan modal, bayangan tipis `shadow-2xs`, header tabel huruf kapital kecil abu-abu. Saat menyalin pola dari Preline, ganti kelas warnanya dengan token (`bg-primary`, `text-muted-foreground`, `border-border`).
+Design source: the UNU Figma, which uses the [Preline UI](https://preline.co/) kit with UNU tokens (UNU green, Inter, lucide icons). UNUY UI is built on shadcn-vue, but sizes and shapes follow Preline: controls 38 / 46 / 62px tall (`sm` / default / `lg`), `rounded-lg` for controls and menus, `rounded-xl` for cards and modals, a thin `shadow-2xs`, small gray uppercase table headers. When you copy a pattern from Preline, swap its color classes for tokens (`bg-primary`, `text-muted-foreground`, `border-border`).
 
-## Warna
+## Color
 
-- **Hanya token.** `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-accent`. Lihat [Theming](/guide/theming).
-- Aksi utama: `bg-primary text-primary-foreground`, hover `bg-primary/90`.
-- Status: success (hijau), warning (kuning), info (biru), destructive (merah). Pill: `<UiBadge variant="success">`.
-- Jangan menambah warna brand baru (ungu, oranye, pink).
+- **Tokens only.** `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-accent`. See [Theming](/guide/theming).
+- Primary action: `bg-primary text-primary-foreground`, hover `bg-primary/90`.
+- Status: success (green), warning (yellow), info (blue), destructive (red). Pill: `<UiBadge variant="success">`.
+- Don't add new brand colors (purple, orange, pink).
 
-## Bentuk
+## Shape
 
-| Elemen | Radius |
+| Element | Radius |
 |---|---|
-| Tombol, input, select, tabel, dialog, alert | `rounded-lg` |
+| Buttons, inputs, selects, tables, dialogs, alerts | `rounded-lg` |
 | Card, empty state | `rounded-xl` |
-| Banner header detail, CTA, hero image | `rounded-2xl` |
-| Search input, badge, menu sidebar aktif, avatar | `rounded-full` |
+| Detail header banner, CTA, hero image | `rounded-2xl` |
+| Search input, badge, active sidebar item, avatar | `rounded-full` |
 
-## Elevasi
+## Elevation
 
-`shadow-xs` untuk kontrol (tombol, input), `shadow-sm` untuk card & menu aktif & header tabel sticky, `shadow-lg` untuk dialog, sheet, popover. Tidak ada `shadow-md` / `shadow-xl`.
+`shadow-xs` for controls (buttons, inputs), `shadow-sm` for cards, the active menu item and sticky table headers, `shadow-lg` for dialogs, sheets, popovers. No `shadow-md` / `shadow-xl`.
 
-## Tipografi
+## Typography
 
-| Pakai | Class |
+| Use | Class |
 |---|---|
-| Teks UI default | `text-sm` |
-| Judul halaman | `text-base font-semibold` |
-| Judul dialog / card | `text-lg`–`text-xl font-semibold` |
+| Default UI text | `text-sm` |
+| Page title | `text-base font-semibold` |
+| Dialog / card title | `text-lg`–`text-xl font-semibold` |
 | Label, caption, badge | `text-xs` |
-| Tombol, header tabel | `font-medium` |
+| Buttons, table headers | `font-medium` |
 
 Font: Inter.
 
-## Spasi
+## Spacing
 
-| Konteks | Nilai |
+| Context | Value |
 |---|---|
-| Padding halaman | `p-4` (mobile) / `p-6` (desktop) — sudah diatur `AppShell` |
+| Page padding | `p-4` (mobile) / `p-6` (desktop), set by `AppShell` |
 | Card & dialog | `p-6`, gap `gap-4`–`gap-6` |
-| Form dua kolom | `grid grid-cols-1 md:grid-cols-2 gap-4` |
-| Tinggi kontrol | `h-9` default, `h-8` sm, `h-10` lg |
+| Two-column form | `grid grid-cols-1 md:grid-cols-2 gap-4` |
+| Control height | `h-9` default, `h-8` sm, `h-10` lg |
 
 ## Layout
 
-**App shell:** sidebar (bisa diciutkan, menu bersarang, pill aktif) + navbar sticky (breadcrumb `/`, pencarian ⌘K, menu user) + konten. Pakai `<UiAppShell>`.
+**App shell:** sidebar (collapsible, nested menus, active pill) + sticky navbar (`/` breadcrumb, ⌘K search, user menu) + content. Use `<UiAppShell>`.
 
-**Halaman data, urutan baku:**
+**Data pages, fixed order:**
 
-1. Breadcrumb (dari `AppShell`)
-2. `PageHeader` — ikon + judul + deskripsi, tombol "Tambah …" di kanan
-3. Filter (kiri) + `SearchInput` (kanan)
-   - Satu filter: langsung berlaku saat berubah.
-   - Beberapa filter: tombol **Terapkan** / **Reset**.
-4. `DataTable` — total data + pagination sudah termasuk
-5. `Dialog` / `Sheet` untuk tambah/ubah/detail
+1. Breadcrumb (from `AppShell`)
+2. `PageHeader` — icon + title + description, an "Add …" button on the right
+3. Filters (left) + `SearchInput` (right)
+   - One filter: applies as soon as it changes.
+   - Several filters: **Apply** / **Reset** buttons.
+4. `DataTable` — record count and pagination built in
+5. `Dialog` / `Sheet` for add/edit/detail
 
-**State wajib:** loading (skeleton), error (pesan + "Coba lagi"), kosong (`EmptyState variant="empty"`), pencarian kosong (`variant="search"`). `DataTable` menangani semuanya.
+**Required states:** loading (skeleton), error (message + "Try again"), empty (`EmptyState variant="empty"`), empty search (`variant="search"`). `DataTable` handles all of them.
 
-## Gerak
+## Motion
 
-Transisi hover `transition-colors`/`duration-200`. Dialog fade + zoom, sheet slide (bawaan). Tombol tidak di-scale saat hover.
+Hover transitions `transition-colors`/`duration-200`. Dialogs fade + zoom, sheets slide (built in). Buttons don't scale on hover.
 
-## Dekorasi
+## Decoration
 
-Tidak ada gradien kecuali `HeaderDetail` dan `CtaSection`, tidak ada glassmorphism, neon glow, atau ilustrasi dekoratif.
+No gradients except `HeaderDetail` and `CtaSection`, no glassmorphism or neon glow. Illustrations only from [`Illustration`](/components/illustration) / `EmptyState` / `Loader`, never copied PNGs or stock art.
 
-## Aksesibilitas
+## Accessibility
 
-Tombol asli (`<button>`), link asli (`<a>`/`NuxtLink`), label di setiap input, `aria-label` di tombol icon-only, kontras token sudah memenuhi WCAG AA, navigasi keyboard dari reka-ui.
+Real buttons (`<button>`), real links (`<a>`/`NuxtLink`), a label on every input, `aria-label` on icon-only buttons; token contrast meets WCAG AA; keyboard navigation comes from reka-ui.

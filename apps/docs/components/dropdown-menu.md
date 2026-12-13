@@ -2,7 +2,7 @@
 
 # Dropdown Menu
 
-Menu tarik-turun gaya Preline: item `rounded-lg`, label seksi huruf kapital kecil, header "Masuk sebagai". Untuk aksi per baris tabel pakai [`RowActions`](./row-actions).
+A Preline-style dropdown menu: `rounded-lg` items, small uppercase section labels, a "Signed in as" header. For per-row table actions use [`RowActions`](./row-actions).
 
 <script setup>
 import { LogOut, Settings, User } from '@lucide/vue'
@@ -54,12 +54,12 @@ import { LogOut, Settings, User } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@unuy/vue/dropdown-menu'
 ```
 
-Komponen: `UiDropdownMenu`, `UiDropdownMenuCheckboxItem`, `UiDropdownMenuContent`, `UiDropdownMenuGroup`, `UiDropdownMenuItem`, `UiDropdownMenuLabel`, `UiDropdownMenuRadioGroup`, `UiDropdownMenuRadioItem`, `UiDropdownMenuSeparator`, `UiDropdownMenuShortcut`, `UiDropdownMenuSub`, `UiDropdownMenuSubContent`, `UiDropdownMenuSubTrigger`, `UiDropdownMenuTrigger`
+Components: `UiDropdownMenu`, `UiDropdownMenuCheckboxItem`, `UiDropdownMenuContent`, `UiDropdownMenuGroup`, `UiDropdownMenuItem`, `UiDropdownMenuLabel`, `UiDropdownMenuRadioGroup`, `UiDropdownMenuRadioItem`, `UiDropdownMenuSeparator`, `UiDropdownMenuShortcut`, `UiDropdownMenuSub`, `UiDropdownMenuSubContent`, `UiDropdownMenuSubTrigger`, `UiDropdownMenuTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Dropdown Menu](https://www.shadcn-vue.com/docs/components/dropdown-menu); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Dropdown Menu](https://www.shadcn-vue.com/docs/components/dropdown-menu); styles already use the UNU tokens.

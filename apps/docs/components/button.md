@@ -1,6 +1,6 @@
 # Button
 
-shadcn-vue Button dengan bentuk UNU (`rounded-lg`, `shadow-xs`), varian `success`, dan prop `loading`.
+The shadcn-vue Button with the UNU shape (`rounded-lg`, `shadow-xs`), a `success` variant and a `loading` prop.
 
 <script setup>
 import { Plus, Trash2 } from '@lucide/vue'
@@ -24,11 +24,11 @@ import { Plus, Trash2 } from '@lucide/vue'
 <UiButton :loading="saving">Simpan</UiButton>
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `variant` | `'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gold'` | `'default'` |
 | `size` | `'default' \| 'xs' \| 'sm' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` |
 | `loading` | `boolean` — spinner + disabled | `false` |
-| `as` / `as-child` | dari reka-ui `Primitive` | `'button'` |
+| `as` / `as-child` | from the reka-ui `Primitive` | `'button'` |
 
-Aturan: aksi utama selalu ikon + teks; tombol icon-only wajib `aria-label`.
+Rule: primary actions always have an icon + text; icon-only buttons need an `aria-label`.

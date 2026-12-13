@@ -2,7 +2,7 @@
 
 # Calendar
 
-Kalender (nilai `DateValue` dari `@internationalized/date`). Untuk input tanggal di form pakai [`DatePicker`](./date-picker).
+A calendar (a `DateValue` from `@internationalized/date`). For a date input in a form use [`DatePicker`](./date-picker).
 
 <Demo center>
 <UiCalendar locale="id-ID" class="rounded-lg border" />
@@ -14,12 +14,12 @@ Kalender (nilai `DateValue` dari `@internationalized/date`). Untuk input tanggal
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Calendar } from '@unuy/vue/calendar'
 ```
 
-Komponen: `UiCalendar`, `UiCalendarCell`, `UiCalendarCellTrigger`, `UiCalendarGrid`, `UiCalendarGridBody`, `UiCalendarGridHead`, `UiCalendarGridRow`, `UiCalendarHeadCell`, `UiCalendarHeader`, `UiCalendarHeading`, `UiCalendarNextButton`, `UiCalendarPrevButton`
+Components: `UiCalendar`, `UiCalendarCell`, `UiCalendarCellTrigger`, `UiCalendarGrid`, `UiCalendarGridBody`, `UiCalendarGridHead`, `UiCalendarGridRow`, `UiCalendarHeadCell`, `UiCalendarHeader`, `UiCalendarHeading`, `UiCalendarNextButton`, `UiCalendarPrevButton`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Calendar](https://www.shadcn-vue.com/docs/components/calendar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Calendar](https://www.shadcn-vue.com/docs/components/calendar); styles already use the UNU tokens.

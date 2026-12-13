@@ -2,7 +2,7 @@
 
 # Native Select
 
-`<select>` bawaan browser dengan gaya UNU.
+The browser's own `<select>` with UNU styling.
 
 <Demo>
 <UiNativeSelect class="w-64">
@@ -24,18 +24,18 @@
 </UiNativeSelect>
 ```
 
-::: warning Tidak dipakai di UNUY
-Dropdown bawaan browser tidak bisa mengikuti token (daftar opsinya digambar browser). Pakai [`Select`](./select) untuk pilihan biasa, [`Combobox`](./combobox) kalau opsinya banyak dan perlu dicari. Komponen ini hanya disimpan supaya kode lama tetap jalan.
+::: warning Not used in UNUY
+The browser draws its own option list, so it cannot follow the tokens. Use [`Select`](./select) for a normal choice and [`Combobox`](./combobox) when there are many options to search. This component is kept only so old code keeps working.
 :::
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@unuy/vue/native-select'
 ```
 
-Komponen: `UiNativeSelect`, `UiNativeSelectOptGroup`, `UiNativeSelectOption`
+Components: `UiNativeSelect`, `UiNativeSelectOptGroup`, `UiNativeSelectOption`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Native Select](https://www.shadcn-vue.com/docs/components/native-select); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Native Select](https://www.shadcn-vue.com/docs/components/native-select); styles already use the UNU tokens.

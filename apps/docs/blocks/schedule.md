@@ -1,6 +1,6 @@
 # Schedule
 
-Jadwal kuliah mingguan: grid jam × hari di layar `md` ke atas, daftar agenda per hari di ponsel. Coba mode **Mobile** di demo.
+A weekly class timetable: an hour × day grid from `md` screens up, an agenda list per day on phones. Try **Mobile** in the demo.
 
 <Demo src="/preview/schedule" :height="820" />
 
@@ -19,12 +19,12 @@ const events: ScheduleEvent[] = [
 </template>
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `events` | `{ id, day, start, end, title, subtitle?, room?, tone? }[]`. `day` = indeks di `days`, jam `'HH:MM'` | wajib |
-| `days` | `string[]` | Senin–Sabtu |
+| `events` | `{ id, day, start, end, title, subtitle?, room?, tone? }[]`. `day` = index in `days`, times `'HH:MM'` | required |
+| `days` | `string[]` | Senin–Sabtu (Mon–Sat) |
 | `start-hour` / `end-hour` | `number` | `7` / `17` |
-| `hour-height` | px per jam di grid | `56` |
-| `empty-text` | teks saat kosong | `Tidak ada jadwal.` |
+| `hour-height` | px per hour in the grid | `56` |
+| `empty-text` | text when empty | `Tidak ada jadwal.` |
 
-Event `@select(event)` saat jadwal diklik.
+`@select(event)` fires when an entry is clicked.

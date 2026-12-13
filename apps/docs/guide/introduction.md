@@ -1,29 +1,29 @@
-# Pengenalan
+# Introduction
 
-**UNUY UI** adalah UI framework untuk aplikasi Universitas Nahdlatul Ulama Yogyakarta. Basisnya [shadcn-vue](https://www.shadcn-vue.com) + [reka-ui](https://reka-ui.com) (headless & accessible), dengan style yang sudah disesuaikan ke design system UNU, ditambah komponen komposit, blocks, dan page template yang berulang di aplikasi kampus (SIAKAD, OBA, dst).
+**UNUY UI** is the UI framework for the apps of Universitas Nahdlatul Ulama Yogyakarta. It is built on [shadcn-vue](https://www.shadcn-vue.com) + [reka-ui](https://reka-ui.com) (headless and accessible), styled to the UNU design system, plus the composite components, blocks and page templates that keep coming back in campus apps (SIAKAD, OBA and others).
 
-## Isi
+## What's inside
 
-| Paket | Isi |
+| Package | Contents |
 |---|---|
-| `@unuy/vue` | Semua komponen (`Button`, `DataTable`, `DynamicForm`, …), blocks (`AppShell`, `LoginForm`, `HeroSection`, …), dan Nuxt module (`@unuy/vue/nuxt`) |
-| `@unuy/tokens` | Tema Tailwind CSS v4: warna, radius, dark mode. Tidak bergantung framework — nanti dipakai juga oleh versi React |
+| `@unuy/vue` | Every component (`Button`, `DataTable`, `DynamicForm`, …), blocks (`AppShell`, `LoginForm`, `HeroSection`, …) and the Nuxt module (`@unuy/vue/nuxt`) |
+| `@unuy/tokens` | The Tailwind CSS v4 theme: colors, radius, dark mode. Framework-agnostic, so a future React version can use it too |
 
-| Starter | Untuk |
+| Starter | For |
 |---|---|
-| `templates/nuxt-starter` | Project Nuxt 4 baru: layout dashboard & auth, login, halaman error, AGENTS.md |
-| `templates/vue-starter` | Project Vue 3 + Vite + vue-router baru |
+| `templates/nuxt-starter` | A new Nuxt 4 project: dashboard and auth layouts, login, error page, AGENTS.md |
+| `templates/vue-starter` | A new Vue 3 + Vite + vue-router project |
 
-## Prinsip
+## Principles
 
-1. **Token dulu.** Warna, radius, dan shadow datang dari token. Jangan menulis warna hex/oklch langsung di komponen.
-2. **Pakai komponen komposit sebelum menulis sendiri.** Halaman CRUD = `PageHeader` + `SearchInput` + `DataTable` + `RowActions` + `Dialog`/`DynamicForm` + `useConfirm`.
-3. **API shadcn-vue tidak diubah.** Komponen dasar punya props yang sama dengan shadcn-vue, jadi dokumentasi dan contoh shadcn-vue tetap berlaku.
-4. **Bahasa UI default Indonesia.** Teks bawaan (placeholder, "Batal", "Simpan", empty state) berbahasa Indonesia dan bisa diganti lewat props.
+1. **Tokens first.** Colors, radius and shadows come from tokens. Never write hex/oklch colors in a component.
+2. **Reach for composite components before writing your own.** A CRUD page = `PageHeader` + `SearchInput` + `DataTable` + `RowActions` + `Dialog`/`DynamicForm` + `useConfirm`.
+3. **The shadcn-vue API is unchanged.** Base components have the same props as shadcn-vue, so its docs and examples still apply.
+4. **The UI speaks Indonesian by default.** Built-in text (placeholders, "Batal", "Simpan", empty states) is Indonesian and can be changed through props. Examples in these docs use Indonesian UI copy for the same reason.
 
-## Selanjutnya
+## Next
 
-- [Instalasi](./installation)
-- [Starter / Boilerplate](./starters)
-- [Aturan desain](/foundations/design-rules)
-- [Untuk AI agent](./ai-agents)
+- [Installation](./installation)
+- [Starters / Boilerplate](./starters)
+- [Design rules](/foundations/design-rules)
+- [For AI agents](./ai-agents)

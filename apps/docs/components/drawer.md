@@ -2,7 +2,7 @@
 
 # Drawer
 
-Panel dari bawah layar (vaul-vue), nyaman untuk mobile.
+A panel that slides up from the bottom of the screen (vaul-vue), comfortable on mobile.
 
 <Demo center>
 <UiDrawer>
@@ -42,12 +42,12 @@ Panel dari bawah layar (vaul-vue), nyaman untuk mobile.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@unuy/vue/drawer'
 ```
 
-Komponen: `UiDrawer`, `UiDrawerClose`, `UiDrawerContent`, `UiDrawerDescription`, `UiDrawerFooter`, `UiDrawerHeader`, `UiDrawerOverlay`, `UiDrawerTitle`, `UiDrawerTrigger`
+Components: `UiDrawer`, `UiDrawerClose`, `UiDrawerContent`, `UiDrawerDescription`, `UiDrawerFooter`, `UiDrawerHeader`, `UiDrawerOverlay`, `UiDrawerTitle`, `UiDrawerTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Drawer](https://www.shadcn-vue.com/docs/components/drawer); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Drawer](https://www.shadcn-vue.com/docs/components/drawer); styles already use the UNU tokens.

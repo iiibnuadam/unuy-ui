@@ -1,6 +1,6 @@
 # Date Picker
 
-Tombol + kalender dalam popover. `v-model` berupa string ISO `YYYY-MM-DD` — format yang dipakai API.
+A button plus a calendar in a popover. `v-model` is an ISO `YYYY-MM-DD` string, the format APIs use.
 
 <script setup>
 import { ref } from 'vue'
@@ -16,11 +16,11 @@ const d = ref('2026-08-17')
 <UiDatePicker v-model="startDate" min="2026-01-01" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string \| null` (ISO) | `null` |
 | `min` / `max` | `string` (ISO) | — |
 | `locale` | `string` | `'id-ID'` |
 | `placeholder` | `string` | `'Pilih tanggal'` |
 
-Rentang tanggal: `RangeCalendar`. Waktu: `<UiInput type="time" />` (native, tidak perlu komponen).
+Date range: [`DateRangePicker`](./date-range-picker). Time: `<UiInput type="time" />` (native, no component needed).

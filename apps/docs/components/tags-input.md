@@ -2,7 +2,7 @@
 
 # Tags Input
 
-Input banyak nilai bebas (tag). Untuk pilihan dari daftar pakai [`MultiSelect`](./multi-select).
+An input for several free-text values (tags). To pick from a list use [`MultiSelect`](./multi-select).
 
 <script setup>
 import { ref } from 'vue'
@@ -32,12 +32,12 @@ const tags = ref(['vue', 'nuxt'])
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { TagsInput, TagsInputInput, TagsInputItem, TagsInputItemDelete, TagsInputItemText } from '@unuy/vue/tags-input'
 ```
 
-Komponen: `UiTagsInput`, `UiTagsInputInput`, `UiTagsInputItem`, `UiTagsInputItemDelete`, `UiTagsInputItemText`
+Components: `UiTagsInput`, `UiTagsInputInput`, `UiTagsInputItem`, `UiTagsInputItemDelete`, `UiTagsInputItemText`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Tags Input](https://www.shadcn-vue.com/docs/components/tags-input); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Tags Input](https://www.shadcn-vue.com/docs/components/tags-input); styles already use the UNU tokens.

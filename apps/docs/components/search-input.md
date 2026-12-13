@@ -1,6 +1,6 @@
 # Search Input
 
-Input pencarian dengan ikon dan tombol hapus.
+A search input with an icon and a clear button.
 
 <script setup>
 import { ref } from 'vue'
@@ -9,16 +9,16 @@ const q = ref('')
 
 <Demo>
   <UiSearchInput v-model="q" placeholder="Cari mahasiswa..." />
-  <span class="text-muted-foreground self-center text-sm">nilai: "{{ q }}"</span>
+  <span class="text-muted-foreground self-center text-sm">value: "{{ q }}"</span>
 </Demo>
 
 ```vue
 <UiSearchInput v-model="search" placeholder="Cari mahasiswa..." />
 ```
 
-Pakai `:debounce="300"` agar model baru berubah setelah pengguna berhenti mengetik.
+Use `:debounce="300"` so the model only changes once the user stops typing.
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string` | `''` |
 | `placeholder` | `string` | `'Cari...'` |

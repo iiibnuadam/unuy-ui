@@ -2,7 +2,7 @@
 
 # Form
 
-Integrasi vee-validate + zod: `FormField` dari vee-validate, sisanya komponen ini. Untuk form berbasis konfigurasi pakai [`DynamicForm`](./dynamic-form).
+vee-validate + zod integration: `FormField` comes from vee-validate, the rest from this component. For config-driven forms use [`DynamicForm`](./dynamic-form).
 
 <script setup>
 import { toTypedSchema } from '@vee-validate/zod'
@@ -60,12 +60,12 @@ pnpm add vee-validate @vee-validate/zod zod@3
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { FormControl, FormDescription, FormItem, FormLabel, FormMessage } from '@unuy/vue/form'
 ```
 
-Komponen: `UiFormControl`, `UiFormDescription`, `UiFormItem`, `UiFormLabel`, `UiFormMessage`
+Components: `UiFormControl`, `UiFormDescription`, `UiFormItem`, `UiFormLabel`, `UiFormMessage`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Form](https://www.shadcn-vue.com/docs/components/form); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Form](https://www.shadcn-vue.com/docs/components/form); styles already use the UNU tokens.

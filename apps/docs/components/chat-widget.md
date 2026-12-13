@@ -1,6 +1,6 @@
 # Chat Widget
 
-Tombol chat mengambang + panel percakapan. Kirim pesan ke backend/AI Anda lewat event `send`.
+A floating chat button plus a conversation panel. Send messages to your backend/AI through the `send` event.
 
 <script setup>
 import { ref } from 'vue'
@@ -41,9 +41,9 @@ async function send(text: string) {
 | Prop | Default |
 |---|---|
 | `messages` | `{ id, role: 'user' \| 'assistant', content }[]` |
-| `loading` | `false` — indikator "Mengetik..." |
-| `title` / `subtitle` / `placeholder` | teks bawaan |
-| `inline` | `false` — render panel langsung tanpa tombol mengambang |
+| `loading` | `false` — "Mengetik..." (typing) indicator |
+| `title` / `subtitle` / `placeholder` | built-in text |
+| `inline` | `false` — render the panel directly, without the floating button |
 | `v-model:open` | `false` |
 
-Slot `message` untuk render markdown/kode; slot `empty` untuk saran pertanyaan. Untuk UI chat penuh, gunakan juga primitive `Message`, `Bubble`, `Attachment`, `MessageScroller`, `Trace` dari shadcn-vue.
+Slot `message` renders markdown/code; slot `empty` shows suggested questions. For a full chat UI, also use the `Message`, `Bubble`, `Attachment`, `MessageScroller` and `Trace` primitives.

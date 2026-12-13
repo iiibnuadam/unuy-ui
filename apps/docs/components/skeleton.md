@@ -2,7 +2,7 @@
 
 # Skeleton
 
-Placeholder saat data dimuat.
+A placeholder while data loads.
 
 <Demo>
 <div class="flex items-center gap-4">
@@ -20,12 +20,12 @@ Placeholder saat data dimuat.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Skeleton } from '@unuy/vue/skeleton'
 ```
 
-Komponen: `UiSkeleton`
+Components: `UiSkeleton`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Skeleton](https://www.shadcn-vue.com/docs/components/skeleton); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Skeleton](https://www.shadcn-vue.com/docs/components/skeleton); styles already use the UNU tokens.

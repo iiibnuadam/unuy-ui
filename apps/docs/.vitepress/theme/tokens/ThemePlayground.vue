@@ -2,6 +2,8 @@
 // Try a primary color and radius on real components, then copy the CSS override.
 import { computed, ref } from 'vue'
 import { dark, light } from './tokens'
+import { useT } from '../i18n'
+const t = useT()
 
 const PRESETS = ['unu-600', 'unu-700', 'unu-800', 'unu-900']
 const primary = ref('unu-700')
@@ -33,7 +35,7 @@ const css = computed(() => {
   const lines = Object.entries(overrides.value).map(([k, v]) => `  --${k}: ${v};`)
   return lines.length
     ? `/* app.css, after @import "@unuy/vue/style.css" */\n:root {\n${lines.join('\n')}\n}`
-    : '/* Masih default: belum ada yang perlu di-override. */'
+    : t('/* Still the defaults: nothing to override yet. */', '/* Masih default: belum ada yang perlu di-override. */')
 })
 async function copy() {
   await navigator.clipboard?.writeText(css.value)
@@ -107,14 +109,14 @@ const notif = ref(true)
           </UiTabs>
           <UiAlert variant="success"><UiAlertTitle>Tersimpan</UiAlertTitle><UiAlertDescription>Perubahan profil sudah disimpan.</UiAlertDescription></UiAlert>
           <UiAlert variant="destructive"><UiAlertTitle>Gagal</UiAlertTitle><UiAlertDescription>Nomor NIK sudah terdaftar.</UiAlertDescription></UiAlert>
-          <div class="bg-accent text-accent-foreground rounded-lg p-3 text-sm">bg-accent: hover dan highlight lembut</div>
+          <div class="bg-accent text-accent-foreground rounded-lg p-3 text-sm">bg-accent: {{ t('hover and soft highlight', 'hover dan highlight lembut') }}</div>
         </div>
       </div>
     </div>
 
     <div class="tk-css">
       <pre><code>{{ css }}</code></pre>
-      <button type="button" @click="copy">{{ copied ? 'Tersalin' : 'Salin CSS' }}</button>
+      <button type="button" @click="copy">{{ copied ? t('Copied', 'Tersalin') : t('Copy CSS', 'Salin CSS') }}</button>
     </div>
     <p v-if="defaultPrimary" class="tk-hint">Default primary: <code>{{ defaultPrimary }}</code>.</p>
   </div>

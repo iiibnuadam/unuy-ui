@@ -2,7 +2,7 @@
 
 # Number Field
 
-Input angka dengan tombol tambah/kurang dan format lokal.
+A number input with plus/minus buttons and locale formatting.
 
 <script setup>
 import { ref } from 'vue'
@@ -40,12 +40,12 @@ const sks = ref(20)
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { NumberField, NumberFieldContent, NumberFieldDecrement, NumberFieldIncrement, NumberFieldInput } from '@unuy/vue/number-field'
 ```
 
-Komponen: `UiNumberField`, `UiNumberFieldContent`, `UiNumberFieldDecrement`, `UiNumberFieldIncrement`, `UiNumberFieldInput`
+Components: `UiNumberField`, `UiNumberFieldContent`, `UiNumberFieldDecrement`, `UiNumberFieldIncrement`, `UiNumberFieldInput`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Number Field](https://www.shadcn-vue.com/docs/components/number-field); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Number Field](https://www.shadcn-vue.com/docs/components/number-field); styles already use the UNU tokens.

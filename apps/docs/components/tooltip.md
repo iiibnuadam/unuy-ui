@@ -2,7 +2,7 @@
 
 # Tooltip
 
-Keterangan singkat saat hover/fokus. Wajib untuk tombol ikon.
+A short hint on hover/focus. Required for icon buttons.
 
 <script setup>
 import { Pencil } from '@lucide/vue'
@@ -32,16 +32,16 @@ import { Pencil } from '@lucide/vue'
 </template>
 ```
 
-Pasang `TooltipProvider` sekali di root aplikasi (AppShell sudah memasangnya).
+Mount `TooltipProvider` once at the app root (AppShell already does).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@unuy/vue/tooltip'
 ```
 
-Komponen: `UiTooltip`, `UiTooltipContent`, `UiTooltipProvider`, `UiTooltipTrigger`
+Components: `UiTooltip`, `UiTooltipContent`, `UiTooltipProvider`, `UiTooltipTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Tooltip](https://www.shadcn-vue.com/docs/components/tooltip); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Tooltip](https://www.shadcn-vue.com/docs/components/tooltip); styles already use the UNU tokens.

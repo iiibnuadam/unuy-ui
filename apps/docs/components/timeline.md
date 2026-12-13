@@ -1,6 +1,6 @@
 # Timeline
 
-Daftar kejadian berurutan: log aktivitas, riwayat status, jejak perubahan.
+A list of events in order: activity logs, status history, change trails.
 
 <script setup>
 import { Rocket } from '@lucide/vue'
@@ -30,15 +30,15 @@ const timed = items.map((it, i) => ({ ...it, date: undefined, time: ['12.05', '1
 
 `TimelineItem`:
 
-| Field | Tipe | Keterangan |
+| Field | Type | Description |
 |---|---|---|
-| `title` | `string` | wajib |
+| `title` | `string` | required |
 | `description` | `string` | — |
-| `date` | `string` | judul grup; item berurutan dengan tanggal sama berbagi satu judul |
-| `time` | `string` | kolom waktu di kiri (layout "with time") |
-| `icon` | `Component` | ikon penanda |
-| `marker` | `string` | huruf di lingkaran, jika tanpa ikon |
-| `user` | `{ name, avatar? }` | pelaku |
-| `tone` | `'default' \| 'primary' \| 'success' \| 'warning' \| 'destructive'` | warna titik |
+| `date` | `string` | group heading; consecutive items with the same date share one heading |
+| `time` | `string` | time column on the left (the "with time" layout) |
+| `icon` | `Component` | marker icon |
+| `marker` | `string` | letter in the circle when there is no icon |
+| `user` | `{ name, avatar? }` | who did it |
+| `tone` | `'default' \| 'primary' \| 'success' \| 'warning' \| 'destructive'` | dot color |
 
-Slot: `item` (`{ item }`) untuk isi kustom, `marker` (`{ item }`), `footer`.
+Slots: `item` (`{ item }`) for custom content, `marker` (`{ item }`), `footer`.

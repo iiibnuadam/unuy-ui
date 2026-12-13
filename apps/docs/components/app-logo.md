@@ -1,6 +1,6 @@
 # App Logo
 
-Logo UNU + nama aplikasi yang bisa diganti.
+The UNU emblem plus the app name. The emblem is bundled in the package.
 
 <Demo>
   <UiAppLogo name="SIAKAD" />
@@ -14,7 +14,7 @@ Logo UNU + nama aplikasi yang bisa diganti.
 
 | Prop | Default |
 |---|---|
-| `name` | — (wajib) |
+| `name` | — (required) |
 | `subtitle` | `'Universitas Nahdlatul Ulama Yogyakarta'` |
-| `src` | logo UNU |
+| `src` | UNU emblem |
 | `icon-only` | `false` |

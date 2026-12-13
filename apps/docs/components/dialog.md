@@ -2,7 +2,7 @@
 
 # Dialog
 
-Modal untuk form singkat atau detail. Isi panjang otomatis bisa di-scroll (`max-h-[90dvh]`).
+A modal for short forms or details. Long content scrolls on its own (`max-h-[90dvh]`).
 
 <Demo center>
 <UiDialog>
@@ -38,16 +38,16 @@ Modal untuk form singkat atau detail. Isi panjang otomatis bisa di-scroll (`max-
 </UiDialog>
 ```
 
-Form yang panjang lebih nyaman di [`Sheet`](./sheet). Di mobile, [`Drawer`](./drawer).
+Long forms fit better in a [`Sheet`](./sheet). On mobile, a [`Drawer`](./drawer).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@unuy/vue/dialog'
 ```
 
-Komponen: `UiDialog`, `UiDialogClose`, `UiDialogContent`, `UiDialogDescription`, `UiDialogFooter`, `UiDialogHeader`, `UiDialogOverlay`, `UiDialogScrollContent`, `UiDialogTitle`, `UiDialogTrigger`
+Components: `UiDialog`, `UiDialogClose`, `UiDialogContent`, `UiDialogDescription`, `UiDialogFooter`, `UiDialogHeader`, `UiDialogOverlay`, `UiDialogScrollContent`, `UiDialogTitle`, `UiDialogTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Dialog](https://www.shadcn-vue.com/docs/components/dialog); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Dialog](https://www.shadcn-vue.com/docs/components/dialog); styles already use the UNU tokens.

@@ -1,6 +1,6 @@
 # Page Header
 
-Baris judul halaman + CTA. Urutan halaman data: breadcrumb → **PageHeader** → filter/search → tabel.
+The page title row plus CTA. Data page order: breadcrumb → **PageHeader** → filters/search → table.
 
 <script setup>
 import { GraduationCap, Plus, Download } from '@lucide/vue'
@@ -23,4 +23,4 @@ import { GraduationCap, Plus, Download } from '@lucide/vue'
 </UiPageHeader>
 ```
 
-Props: `title` (wajib), `description`, `icon`. Slot: `actions`.
+Props: `title` (required), `description`, `icon`. Slot: `actions`.

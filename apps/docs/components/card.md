@@ -2,7 +2,7 @@
 
 # Card
 
-Wadah konten dengan header, isi, dan footer.
+A content container with a header, body and footer.
 
 <Demo>
 <UiCard class="w-full max-w-sm">
@@ -26,16 +26,16 @@ Wadah konten dengan header, isi, dan footer.
 </UiCard>
 ```
 
-Angka ringkas di dashboard: [`StatCard`](./stat-card).
+Key numbers on a dashboard: [`StatCard`](./stat-card).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@unuy/vue/card'
 ```
 
-Komponen: `UiCard`, `UiCardAction`, `UiCardContent`, `UiCardDescription`, `UiCardFooter`, `UiCardHeader`, `UiCardTitle`
+Components: `UiCard`, `UiCardAction`, `UiCardContent`, `UiCardDescription`, `UiCardFooter`, `UiCardHeader`, `UiCardTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Card](https://www.shadcn-vue.com/docs/components/card); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Card](https://www.shadcn-vue.com/docs/components/card); styles already use the UNU tokens.

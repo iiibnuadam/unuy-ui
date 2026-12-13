@@ -1,0 +1,441 @@
+[
+  {
+    "text": "Komponen",
+    "items": [
+      {
+        "text": "Semua komponen",
+        "link": "/id/components/"
+      }
+    ]
+  },
+  {
+    "text": "Form & Input",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Button",
+        "link": "/id/components/button"
+      },
+      {
+        "text": "Button Group",
+        "link": "/id/components/button-group"
+      },
+      {
+        "text": "Calendar",
+        "link": "/id/components/calendar"
+      },
+      {
+        "text": "Checkbox",
+        "link": "/id/components/checkbox"
+      },
+      {
+        "text": "Combobox",
+        "link": "/id/components/combobox"
+      },
+      {
+        "text": "Date Picker",
+        "link": "/id/components/date-picker"
+      },
+      {
+        "text": "Date Range Picker",
+        "link": "/id/components/date-range-picker"
+      },
+      {
+        "text": "Dynamic Form",
+        "link": "/id/components/dynamic-form"
+      },
+      {
+        "text": "Field",
+        "link": "/id/components/field"
+      },
+      {
+        "text": "File Upload",
+        "link": "/id/components/file-upload"
+      },
+      {
+        "text": "Form",
+        "link": "/id/components/form"
+      },
+      {
+        "text": "Input",
+        "link": "/id/components/input"
+      },
+      {
+        "text": "Input Group",
+        "link": "/id/components/input-group"
+      },
+      {
+        "text": "Input Otp",
+        "link": "/id/components/input-otp"
+      },
+      {
+        "text": "Label",
+        "link": "/id/components/label"
+      },
+      {
+        "text": "List Editor",
+        "link": "/id/components/list-editor"
+      },
+      {
+        "text": "Multi Select",
+        "link": "/id/components/multi-select"
+      },
+      {
+        "text": "Native Select",
+        "link": "/id/components/native-select"
+      },
+      {
+        "text": "Number Field",
+        "link": "/id/components/number-field"
+      },
+      {
+        "text": "Password Input",
+        "link": "/id/components/password-input"
+      },
+      {
+        "text": "Pin Input",
+        "link": "/id/components/pin-input"
+      },
+      {
+        "text": "Questionnaire",
+        "link": "/id/components/questionnaire"
+      },
+      {
+        "text": "Radio Group",
+        "link": "/id/components/radio-group"
+      },
+      {
+        "text": "Range Calendar",
+        "link": "/id/components/range-calendar"
+      },
+      {
+        "text": "Rating",
+        "link": "/id/components/rating"
+      },
+      {
+        "text": "Rich Text Editor",
+        "link": "/id/components/rich-text-editor"
+      },
+      {
+        "text": "Search Input",
+        "link": "/id/components/search-input"
+      },
+      {
+        "text": "Select",
+        "link": "/id/components/select"
+      },
+      {
+        "text": "Slider",
+        "link": "/id/components/slider"
+      },
+      {
+        "text": "Switch",
+        "link": "/id/components/switch"
+      },
+      {
+        "text": "Tags Input",
+        "link": "/id/components/tags-input"
+      },
+      {
+        "text": "Textarea",
+        "link": "/id/components/textarea"
+      },
+      {
+        "text": "Toggle",
+        "link": "/id/components/toggle"
+      },
+      {
+        "text": "Toggle Group",
+        "link": "/id/components/toggle-group"
+      }
+    ]
+  },
+  {
+    "text": "Data Display",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "App Logo",
+        "link": "/id/components/app-logo"
+      },
+      {
+        "text": "Attachment",
+        "link": "/id/components/attachment"
+      },
+      {
+        "text": "Avatar",
+        "link": "/id/components/avatar"
+      },
+      {
+        "text": "Avatar Group",
+        "link": "/id/components/avatar-group"
+      },
+      {
+        "text": "Badge",
+        "link": "/id/components/badge"
+      },
+      {
+        "text": "Blockquote",
+        "link": "/id/components/blockquote"
+      },
+      {
+        "text": "Card",
+        "link": "/id/components/card"
+      },
+      {
+        "text": "Carousel",
+        "link": "/id/components/carousel"
+      },
+      {
+        "text": "Change Diff",
+        "link": "/id/components/change-diff"
+      },
+      {
+        "text": "Chart",
+        "link": "/id/components/chart"
+      },
+      {
+        "text": "Code Block",
+        "link": "/id/components/code-block"
+      },
+      {
+        "text": "Data Table",
+        "link": "/id/components/data-table"
+      },
+      {
+        "text": "Empty",
+        "link": "/id/components/empty"
+      },
+      {
+        "text": "Empty State",
+        "link": "/id/components/empty-state"
+      },
+      {
+        "text": "Illustration",
+        "link": "/id/components/illustration"
+      },
+      {
+        "text": "Item",
+        "link": "/id/components/item"
+      },
+      {
+        "text": "Kbd",
+        "link": "/id/components/kbd"
+      },
+      {
+        "text": "Marker",
+        "link": "/id/components/marker"
+      },
+      {
+        "text": "Row Actions",
+        "link": "/id/components/row-actions"
+      },
+      {
+        "text": "Stat Card",
+        "link": "/id/components/stat-card"
+      },
+      {
+        "text": "Table",
+        "link": "/id/components/table"
+      },
+      {
+        "text": "Timeline",
+        "link": "/id/components/timeline"
+      },
+      {
+        "text": "Trace",
+        "link": "/id/components/trace"
+      },
+      {
+        "text": "Tree View",
+        "link": "/id/components/tree-view"
+      }
+    ]
+  },
+  {
+    "text": "Feedback",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Alert",
+        "link": "/id/components/alert"
+      },
+      {
+        "text": "Loader",
+        "link": "/id/components/loader"
+      },
+      {
+        "text": "Progress",
+        "link": "/id/components/progress"
+      },
+      {
+        "text": "Skeleton",
+        "link": "/id/components/skeleton"
+      },
+      {
+        "text": "Sonner",
+        "link": "/id/components/sonner"
+      },
+      {
+        "text": "Spinner",
+        "link": "/id/components/spinner"
+      }
+    ]
+  },
+  {
+    "text": "Overlay",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Alert Dialog",
+        "link": "/id/components/alert-dialog"
+      },
+      {
+        "text": "Confirm Dialog",
+        "link": "/id/components/confirm-dialog"
+      },
+      {
+        "text": "Context Menu",
+        "link": "/id/components/context-menu"
+      },
+      {
+        "text": "Dialog",
+        "link": "/id/components/dialog"
+      },
+      {
+        "text": "Drawer",
+        "link": "/id/components/drawer"
+      },
+      {
+        "text": "Dropdown Menu",
+        "link": "/id/components/dropdown-menu"
+      },
+      {
+        "text": "Hover Card",
+        "link": "/id/components/hover-card"
+      },
+      {
+        "text": "Import Dialog",
+        "link": "/id/components/import-dialog"
+      },
+      {
+        "text": "Popover",
+        "link": "/id/components/popover"
+      },
+      {
+        "text": "Sheet",
+        "link": "/id/components/sheet"
+      },
+      {
+        "text": "Tooltip",
+        "link": "/id/components/tooltip"
+      }
+    ]
+  },
+  {
+    "text": "Navigation",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Breadcrumb",
+        "link": "/id/components/breadcrumb"
+      },
+      {
+        "text": "Command",
+        "link": "/id/components/command"
+      },
+      {
+        "text": "Command Palette",
+        "link": "/id/components/command-palette"
+      },
+      {
+        "text": "Menubar",
+        "link": "/id/components/menubar"
+      },
+      {
+        "text": "Navigation Menu",
+        "link": "/id/components/navigation-menu"
+      },
+      {
+        "text": "Pagination",
+        "link": "/id/components/pagination"
+      },
+      {
+        "text": "Sidebar",
+        "link": "/id/components/sidebar"
+      },
+      {
+        "text": "Stepper",
+        "link": "/id/components/stepper"
+      },
+      {
+        "text": "Tabs",
+        "link": "/id/components/tabs"
+      }
+    ]
+  },
+  {
+    "text": "Layout",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Accordion",
+        "link": "/id/components/accordion"
+      },
+      {
+        "text": "Aspect Ratio",
+        "link": "/id/components/aspect-ratio"
+      },
+      {
+        "text": "Collapsible",
+        "link": "/id/components/collapsible"
+      },
+      {
+        "text": "Device",
+        "link": "/id/components/device"
+      },
+      {
+        "text": "Header Detail",
+        "link": "/id/components/header-detail"
+      },
+      {
+        "text": "Page Header",
+        "link": "/id/components/page-header"
+      },
+      {
+        "text": "Resizable",
+        "link": "/id/components/resizable"
+      },
+      {
+        "text": "Scroll Area",
+        "link": "/id/components/scroll-area"
+      },
+      {
+        "text": "Separator",
+        "link": "/id/components/separator"
+      }
+    ]
+  },
+  {
+    "text": "Chat",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Bubble",
+        "link": "/id/components/bubble"
+      },
+      {
+        "text": "Chat Widget",
+        "link": "/id/components/chat-widget"
+      },
+      {
+        "text": "Message",
+        "link": "/id/components/message"
+      },
+      {
+        "text": "Message Scroller",
+        "link": "/id/components/message-scroller"
+      }
+    ]
+  }
+]

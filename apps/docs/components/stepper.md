@@ -2,7 +2,7 @@
 
 # Stepper
 
-Langkah-langkah proses (mis. pendaftaran PMB).
+The steps of a process (e.g. PMB admission).
 
 <script setup>
 const steps = [{ step: 1, title: 'Biodata' }, { step: 2, title: 'Berkas' }, { step: 3, title: 'Pembayaran' }]
@@ -40,12 +40,12 @@ const steps = [{ step: 1, title: 'Biodata' }, { step: 2, title: 'Berkas' }, { st
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Stepper, StepperIndicator, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from '@unuy/vue/stepper'
 ```
 
-Komponen: `UiStepper`, `UiStepperDescription`, `UiStepperIndicator`, `UiStepperItem`, `UiStepperSeparator`, `UiStepperTitle`, `UiStepperTrigger`
+Components: `UiStepper`, `UiStepperDescription`, `UiStepperIndicator`, `UiStepperItem`, `UiStepperSeparator`, `UiStepperTitle`, `UiStepperTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Stepper](https://www.shadcn-vue.com/docs/components/stepper); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Stepper](https://www.shadcn-vue.com/docs/components/stepper); styles already use the UNU tokens.

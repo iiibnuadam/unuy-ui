@@ -2,7 +2,7 @@
 
 # Field
 
-Susunan label, input, deskripsi, dan pesan error. Dipakai untuk form tanpa vee-validate; dengan vee-validate pakai [`Form`](./form) atau [`DynamicForm`](./dynamic-form).
+Lays out a label, input, description and error message. For forms without vee-validate; with vee-validate use [`Form`](./form) or [`DynamicForm`](./dynamic-form).
 
 <Demo>
 <UiFieldSet class="w-full max-w-md">
@@ -48,12 +48,12 @@ Susunan label, input, deskripsi, dan pesan error. Dipakai untuk form tanpa vee-v
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@unuy/vue/field'
 ```
 
-Komponen: `UiField`, `UiFieldContent`, `UiFieldDescription`, `UiFieldError`, `UiFieldGroup`, `UiFieldLabel`, `UiFieldLegend`, `UiFieldSeparator`, `UiFieldSet`, `UiFieldTitle`
+Components: `UiField`, `UiFieldContent`, `UiFieldDescription`, `UiFieldError`, `UiFieldGroup`, `UiFieldLabel`, `UiFieldLegend`, `UiFieldSeparator`, `UiFieldSet`, `UiFieldTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Field](https://www.shadcn-vue.com/docs/components/field); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Field](https://www.shadcn-vue.com/docs/components/field); styles already use the UNU tokens.

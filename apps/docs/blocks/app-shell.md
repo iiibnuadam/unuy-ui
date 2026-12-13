@@ -1,10 +1,10 @@
 # App Shell
 
-Kerangka aplikasi: sidebar (bisa diciutkan, menu bersarang, pill aktif, badge), navbar sticky (breadcrumb `/`, pencarian ⌘K, menu user), dan command palette yang otomatis berisi semua menu.
+The app frame: a sidebar (collapsible, nested menus, active pill, badges), a sticky navbar (`/` breadcrumb, ⌘K search, user menu) and a command palette filled with every menu item.
 
 <Demo src="/preview/dashboard" :height="560" />
 
-## Pemakaian (Nuxt — `layouts/dashboard.vue`)
+## Usage (Nuxt — `layouts/dashboard.vue`)
 
 ```vue
 <script setup lang="ts">
@@ -44,17 +44,17 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 
 ## Props
 
-| Prop | Tipe | Keterangan |
+| Prop | Type | Description |
 |---|---|---|
 | `nav` | `NavGroup[]` | `{ label?, items: { title, to?, icon?, badge?, children? }[] }[]` |
-| `currentPath` | `string` | path aktif (untuk highlight & membuka sub-menu) |
-| `appName`, `appSubtitle`, `logoSrc` | `string` | identitas di sidebar (`AppLogo`) |
-| `breadcrumbs` | `{ title, to? }[]` | item terakhir = halaman aktif |
-| `user` | `{ name, email?, avatar?, role? }` | menu user di kanan atas |
+| `currentPath` | `string` | active path (to highlight and open sub-menus) |
+| `appName`, `appSubtitle`, `logoSrc` | `string` | identity in the sidebar (`AppLogo`) |
+| `breadcrumbs` | `{ title, to? }[]` | last item = current page |
+| `user` | `{ name, email?, avatar?, role? }` | user menu at the top right |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
-| `navigate` | `(to) => void` | dipakai command palette |
-| `commands` | `CommandPaletteGroup[]` | grup tambahan di ⌘K, mis. "Aksi Cepat" |
+| `navigate` | `(to) => void` | used by the command palette |
+| `commands` | `CommandPaletteGroup[]` | extra ⌘K groups, e.g. quick actions |
 
-Slot: default (konten), `navbar-actions` (mis. notifikasi, pemilih peran), `user-menu` (item tambahan menu user), `sidebar-footer`. Emit: `logout`.
+Slots: default (content), `navbar-actions` (e.g. notifications, role picker), `user-menu` (extra user menu items), `sidebar-footer`. Emits: `logout`.
 
-Bagian-bagiannya juga diekspor terpisah: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.
+Its parts are also exported on their own: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.

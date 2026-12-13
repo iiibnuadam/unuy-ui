@@ -2,7 +2,7 @@
 
 # Toggle Group
 
-Sekumpulan toggle; `type="single"` untuk pilih satu (mis. tampilan tabel/kartu).
+A set of toggles; `type="single"` picks one (e.g. table/card view).
 
 <script setup>
 import { LayoutGrid, List } from '@lucide/vue'
@@ -30,12 +30,12 @@ import { LayoutGrid, List } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ToggleGroup, ToggleGroupItem } from '@unuy/vue/toggle-group'
 ```
 
-Komponen: `UiToggleGroup`, `UiToggleGroupItem`
+Components: `UiToggleGroup`, `UiToggleGroupItem`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Toggle Group](https://www.shadcn-vue.com/docs/components/toggle-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Toggle Group](https://www.shadcn-vue.com/docs/components/toggle-group); styles already use the UNU tokens.

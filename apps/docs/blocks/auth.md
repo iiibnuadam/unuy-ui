@@ -1,6 +1,6 @@
 # Auth
 
-`AuthLayout` (split, photo atau centered) + form siap pakai. Form tidak memanggil API — mereka meng-emit `submit`, Anda yang memanggil API.
+`AuthLayout` (split, photo or centered) plus ready-made forms. The forms never call an API: they emit `submit`, and you call the API.
 
 <Demo src="/preview/login" :height="600" />
 
@@ -10,9 +10,9 @@
 </UiAuthLayout>
 ```
 
-## Foto kampus + pilih hak akses
+## Campus photo + role picker
 
-Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `intro`), form, dan footer copyright (slot `footer`) di kanan. Starter Nuxt dan Vue sudah memakainya, dengan foto `public/img/unu-building.jpg`. `RoleSelector` untuk akun dengan beberapa hak akses; tombol Masuk aktif setelah satu dipilih.
+The `photo` variant (SIAKAD style): the campus building photo on the left; welcome text (slot `intro`), the form and a copyright footer (slot `footer`) on the right. The Nuxt and Vue starters already use it, with the photo `public/img/unu-building.jpg`. `RoleSelector` is for accounts with several roles; the sign-in button turns on once one is picked.
 
 <Demo src="/preview/login-photo" :height="600" />
 
@@ -27,9 +27,9 @@ Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `i
 </UiAuthLayout>
 ```
 
-## Komponen
+## Components
 
-| Komponen | Props utama | Emit |
+| Component | Main props | Emits |
 |---|---|---|
 | `AuthLayout` | `variant: 'split' \| 'photo' \| 'centered'`, `appName`, `appSubtitle`, `logoSrc`, `image`, `imageAlt`, `tagline` | — (slot default, `aside`, `intro`, `footer`) |
 | `LoginForm` | `loading`, `error`, `title`, `description`, `ssoLabel`, `forgotHref`, `identifierLabel` | `submit({ email, password, remember })`, `sso` |

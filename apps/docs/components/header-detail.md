@@ -1,6 +1,6 @@
 # Header Detail
 
-Banner di halaman detail (satu-satunya tempat gradien dipakai di aplikasi).
+The banner on a detail page (the only place an app uses a gradient).
 
 <script setup>
 import { Pencil } from '@lucide/vue'
@@ -20,4 +20,4 @@ import { Pencil } from '@lucide/vue'
 </UiHeaderDetail>
 ```
 
-Props: `title`, `subtitle`, `back` (emit `back`). Slot: `badges`, `actions`, default.
+Props: `title`, `subtitle`, `back` (emits `back`). Slots: `badges`, `actions`, default.

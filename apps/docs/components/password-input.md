@@ -1,6 +1,6 @@
 # Password Input
 
-Field password dengan tombol tampilkan, bar kekuatan, dan checklist syarat (pola "Strong Password" di Figma).
+A password field with a show button, a strength bar and a requirements checklist (the "Strong Password" pattern in Figma).
 
 <script setup>
 import { ref } from 'vue'
@@ -19,16 +19,16 @@ const b = ref('rahasia1')
 <UiPasswordInput v-model="password" show-strength show-hints />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string` | `''` |
-| `showStrength` | `boolean` — bar bersegmen | `false` |
+| `showStrength` | `boolean` — segmented bar | `false` |
 | `showHints` | `boolean` — level + checklist | `false` |
-| `minLength` | `number` — untuk aturan bawaan | `8` |
-| `rules` | `{ label, test(value) }[]` — ganti aturan bawaan | panjang, huruf kecil, huruf besar, angka, simbol |
-| `toggleable` | `boolean` — tombol mata | `true` |
+| `minLength` | `number` — for the built-in rules | `8` |
+| `rules` | `{ label, test(value) }[]` — replaces the built-in rules | length, lowercase, uppercase, number, symbol |
+| `toggleable` | `boolean` — eye button | `true` |
 | `id` / `name` / `placeholder` / `autocomplete` | `string` | `autocomplete: 'new-password'` |
 | `disabled` / `required` / `invalid` | `boolean` | `false` |
 | `inputClass` | `string` | — |
 
-Ref terekspos: `score`, `level` (`'Kosong' \| 'Lemah' \| 'Sedang' \| 'Kuat'`), `valid` — mis. untuk menonaktifkan tombol simpan.
+Exposed refs: `score`, `level` (`'Kosong' \| 'Lemah' \| 'Sedang' \| 'Kuat'`, i.e. empty/weak/medium/strong), `valid` — e.g. to disable the save button.

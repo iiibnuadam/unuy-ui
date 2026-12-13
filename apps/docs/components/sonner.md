@@ -2,7 +2,7 @@
 
 # Sonner
 
-Notifikasi toast (vue-sonner). Pasang `<UiToaster />` sekali di `app.vue`, lalu panggil `toast()` di mana saja.
+Toast notifications (vue-sonner). Mount `<UiToaster />` once in `app.vue`, then call `toast()` anywhere.
 
 <script setup>
 import { toast } from '@unuy/vue'
@@ -28,16 +28,16 @@ import { toast } from '@unuy/vue'
 </template>
 ```
 
-Nuxt: `import { toast } from '@unuy/vue/sonner'` atau auto-import `toast`. Bungkus `<UiToaster />` dengan `<ClientOnly>`.
+Nuxt: `import { toast } from '@unuy/vue/sonner'` or the auto-imported `toast`. Wrap `<UiToaster />` in `<ClientOnly>`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Toaster } from '@unuy/vue/sonner'
 ```
 
-Komponen: `UiToaster` · composable: `toast`
+Components: `UiToaster` · composable: `toast`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Sonner](https://www.shadcn-vue.com/docs/components/sonner); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Sonner](https://www.shadcn-vue.com/docs/components/sonner); styles already use the UNU tokens.

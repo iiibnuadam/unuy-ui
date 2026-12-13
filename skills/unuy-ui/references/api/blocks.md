@@ -4,9 +4,9 @@
 
 ## App Shell
 
-Kerangka aplikasi: sidebar (bisa diciutkan, menu bersarang, pill aktif, badge), navbar sticky (breadcrumb `/`, pencarian ⌘K, menu user), dan command palette yang otomatis berisi semua menu.
+The app frame: a sidebar (collapsible, nested menus, active pill, badges), a sticky navbar (`/` breadcrumb, ⌘K search, user menu) and a command palette filled with every menu item.
 
-## Pemakaian (Nuxt — `layouts/dashboard.vue`)
+## Usage (Nuxt — `layouts/dashboard.vue`)
 
 ```vue
 
@@ -30,26 +30,26 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 
 ## Props
 
-| Prop | Tipe | Keterangan |
+| Prop | Type | Description |
 |---|---|---|
 | `nav` | `NavGroup[]` | `{ label?, items: { title, to?, icon?, badge?, children? }[] }[]` |
-| `currentPath` | `string` | path aktif (untuk highlight & membuka sub-menu) |
-| `appName`, `appSubtitle`, `logoSrc` | `string` | identitas di sidebar (`AppLogo`) |
-| `breadcrumbs` | `{ title, to? }[]` | item terakhir = halaman aktif |
-| `user` | `{ name, email?, avatar?, role? }` | menu user di kanan atas |
+| `currentPath` | `string` | active path (to highlight and open sub-menus) |
+| `appName`, `appSubtitle`, `logoSrc` | `string` | identity in the sidebar (`AppLogo`) |
+| `breadcrumbs` | `{ title, to? }[]` | last item = current page |
+| `user` | `{ name, email?, avatar?, role? }` | user menu at the top right |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
-| `navigate` | `(to) => void` | dipakai command palette |
-| `commands` | `CommandPaletteGroup[]` | grup tambahan di ⌘K, mis. "Aksi Cepat" |
+| `navigate` | `(to) => void` | used by the command palette |
+| `commands` | `CommandPaletteGroup[]` | extra ⌘K groups, e.g. quick actions |
 
-Slot: default (konten), `navbar-actions` (mis. notifikasi, pemilih peran), `user-menu` (item tambahan menu user), `sidebar-footer`. Emit: `logout`.
+Slots: default (content), `navbar-actions` (e.g. notifications, role picker), `user-menu` (extra user menu items), `sidebar-footer`. Emits: `logout`.
 
-Bagian-bagiannya juga diekspor terpisah: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.
+Its parts are also exported on their own: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.
 
 ---
 
 ## Auth
 
-`AuthLayout` (split, photo atau centered) + form siap pakai. Form tidak memanggil API — mereka meng-emit `submit`, Anda yang memanggil API.
+`AuthLayout` (split, photo or centered) plus ready-made forms. The forms never call an API: they emit `submit`, and you call the API.
 
 ```vue
 <UiAuthLayout app-name="SIAKAD" tagline="Satu akun untuk seluruh layanan akademik.">
@@ -57,9 +57,9 @@ Bagian-bagiannya juga diekspor terpisah: `AppSidebar`, `AppNavbar`, `AppBreadcru
 </UiAuthLayout>
 ```
 
-## Foto kampus + pilih hak akses
+## Campus photo + role picker
 
-Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `intro`), form, dan footer copyright (slot `footer`) di kanan. Starter Nuxt dan Vue sudah memakainya, dengan foto `public/img/unu-building.jpg`. `RoleSelector` untuk akun dengan beberapa hak akses; tombol Masuk aktif setelah satu dipilih.
+The `photo` variant (SIAKAD style): the campus building photo on the left; welcome text (slot `intro`), the form and a copyright footer (slot `footer`) on the right. The Nuxt and Vue starters already use it, with the photo `public/img/unu-building.jpg`. `RoleSelector` is for accounts with several roles; the sign-in button turns on once one is picked.
 
 ```vue
 <UiAuthLayout variant="photo" app-name="SIAKAD" image="/img/unu-building.jpg" image-alt="Gedung Universitas Nahdlatul Ulama Yogyakarta">
@@ -72,9 +72,9 @@ Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `i
 </UiAuthLayout>
 ```
 
-## Komponen
+## Components
 
-| Komponen | Props utama | Emit |
+| Component | Main props | Emits |
 |---|---|---|
 | `AuthLayout` | `variant: 'split' \| 'photo' \| 'centered'`, `appName`, `appSubtitle`, `logoSrc`, `image`, `imageAlt`, `tagline` | — (slot default, `aside`, `intro`, `footer`) |
 | `LoginForm` | `loading`, `error`, `title`, `description`, `ssoLabel`, `forgotHref`, `identifierLabel` | `submit({ email, password, remember })`, `sso` |
@@ -87,48 +87,48 @@ Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `i
 
 ---
 
-## Landing Kampus
+## Campus Landing
 
-Blok landing dengan gaya situs publik UNU (web-unu, web-pmb, ortu-asuh): hero foto penuh dengan overlay gelap, badge pill emas, navbar transparan yang berubah putih saat scroll, section gelap (`ink`) dan hijau tua (`landing`), sudut asimetris `rounded-tl-[48px]` / `rounded-br-[48px]`, dan aksen emas.
+Landing blocks in the style of the public UNU sites (web-unu, web-pmb, ortu-asuh): a full-photo hero with a dark overlay, a gold pill badge, a transparent navbar that turns white on scroll, dark (`ink`) and deep green (`landing`) sections, asymmetric `rounded-tl-[48px]` / `rounded-br-[48px]` corners and gold accents.
 
-## Token yang dipakai
+## Tokens used
 
-| Token | Nilai | Kelas Tailwind |
+| Token | Value | Tailwind class |
 |---|---|---|
-| `--ink` | `#191718` | `bg-ink`, `text-ink` (section gelap, teks utama) |
+| `--ink` | `#191718` | `bg-ink`, `text-ink` (dark sections, body text) |
 | `--ink-light` | `#242122` | `bg-ink-light` |
-| `--landing` | `#011817` | `bg-landing` (hijau sangat tua) |
-| `--gold` | `#bf8c16` | `text-gold`, `border-gold` (ikon, aksen; jangan untuk teks kecil di atas putih) |
-| `--gold-dark` | `#825011` | `bg-gold-dark` (tombol emas, kontras AA) |
+| `--landing` | `#011817` | `bg-landing` (very dark green) |
+| `--gold` | `#bf8c16` | `text-gold`, `border-gold` (icons, accents; not for small text on white) |
+| `--gold-dark` | `#825011` | `bg-gold-dark` (gold buttons, AA contrast) |
 | `--gold-light` | `#dbc059` | `text-gold-light` |
 | `--straw` | `#d5cc89` | `border-straw` |
-| `--cream` | `#fffdf0` | `bg-cream` (kotak keterangan) |
-| `--font-display` | Philosopher | `font-display` (judul hero/section opsional) |
+| `--cream` | `#fffdf0` | `bg-cream` (info boxes) |
+| `--font-display` | Philosopher | `font-display` (optional hero/section headings) |
 
-Font Philosopher tidak dibundel. Muat sendiri bila memakai `display`:
+The Philosopher font is not bundled. Load it yourself when you use `display`:
 
 ```ts
 // nuxt.config.ts
 app: { head: { link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap' }] } }
 ```
 
-## Blok
+## Blocks
 
-| Komponen | Props utama |
+| Component | Main props |
 |---|---|
-| `CampusNavbar` | `logoSrc`, `subLogoSrc` (logo kedua setelah garis emas), `links`, `login`, `cta`, `transparent` (default `true`) |
-| `CampusHero` | `title` (slot `title` untuk highlight), `description`, `badge`, `image`, `mobileImage`, `primary`, `secondary`, `align: 'left' \| 'center'`, `size: 'full' \| 'banner'`, `scrollTo`, `display` |
+| `CampusNavbar` | `logoSrc`, `subLogoSrc` (second logo after the gold divider), `links`, `login`, `cta`, `transparent` (default `true`) |
+| `CampusHero` | `title` (slot `title` for a highlight), `description`, `badge`, `image`, `mobileImage`, `primary`, `secondary`, `align: 'left' \| 'center'`, `size: 'full' \| 'banner'`, `scrollTo`, `display` |
 | `CampusSection` | `title`, `description`, `tone: 'light' \| 'muted' \| 'cream' \| 'dark' \| 'landing'`, `display`, slot `heading` |
 | `FeatureTiles` | `items: { title, description, icon? }[]`, `columns: 2 \| 3 \| 4`, `dark` |
 | `ChecklistMedia` | `items: { title, description? }[]`, `image`, `imageSide`, `dark` |
-| `ProgramCards` | `items: { title, badge?, subtitle?, benefits[], requirements?, href? }[]`, `columns` (beasiswa, jalur masuk, paket donasi) |
+| `ProgramCards` | `items: { title, badge?, subtitle?, benefits[], requirements?, href? }[]`, `columns` (scholarships, admission tracks, donation packages) |
 | `QuoteCarousel` | `items: { quote, name, role?, tag?, avatar? }[]`, `dark` (default `true`) |
 | `GalleryCarousel` | `images: { src, alt?, caption? }[]` |
 | `CampusFooter` | `logoSrc`, `subLogoSrc`, `tagline[]`, `socials: { label, href, icon }[]`, `columns`, `contacts: { icon, text, href? }[]`, `copyright`, `note` |
-| `StickyCta` | `text`, `cta`, `offset` (muncul setelah scroll N px) |
-| `WhatsAppFab` | `phone` (format 62…), `message`, `label` |
+| `StickyCta` | `text`, `cta`, `offset` (shows after scrolling N px) |
+| `WhatsAppFab` | `phone` (62… format), `message`, `label` |
 
-## Contoh susunan (halaman PMB)
+## Example layout (PMB admissions page)
 
 ```vue
 <template>
@@ -143,15 +143,15 @@ app: { head: { link: [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/c
 </template>
 ```
 
-Kode lengkap demo di atas: `apps/docs/examples/CampusPage.vue`. Untuk landing produk/aplikasi yang netral, pakai [Landing](/blocks/landing).
+Full code of the demo above: `apps/docs/examples/CampusPage.vue`. For a neutral product/app landing page, use [Landing](/blocks/landing).
 
-Ikon sosial media (Instagram, YouTube, dll.) tidak ada di lucide; kirim komponen ikon sendiri, mis. dari `@hugeicons/vue` atau SVG.
+Social media icons (Instagram, YouTube, etc.) are not in lucide; pass your own icon component, e.g. from `@hugeicons/vue` or an SVG.
 
 ---
 
 ## Editor
 
-Halaman tulis/ubah konten penuh layar (Website Builder, CMS berita): top bar dengan kembali + judul + aksi, form di tengah, dan kolom pengaturan (`#aside`) atau pratinjau langsung (`#preview`) di kanan.
+A full-screen page to write or edit content (Website Builder, news CMS): a top bar with back + title + actions, the form in the middle, and a settings column (`#aside`) or live preview (`#preview`) on the right.
 
 ```vue
 <UiEditorLayout title="Tulis Pengumuman" back-href="/pengumuman" status="Draf tersimpan 10.21">
@@ -170,9 +170,9 @@ Halaman tulis/ubah konten penuh layar (Website Builder, CMS berita): top bar den
 </UiEditorLayout>
 ```
 
-## Dengan pratinjau
+## With a preview
 
-Untuk editor section (hero, layanan, galeri) yang perlu melihat hasil langsung: isi slot `#preview`.
+For section editors (hero, services, gallery) that need to see the result live: fill the `#preview` slot.
 
 ```vue
 <UiEditorLayout title="Edit Section Hero" @back="router.back()">
@@ -181,16 +181,16 @@ Untuk editor section (hero, layanan, galeri) yang perlu melihat hasil langsung: 
 </UiEditorLayout>
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `title` | `string` | — |
-| `backHref` | `string` — tanpa ini panah kembali meng-emit `back` | — |
+| `backHref` | `string` — without it the back arrow emits `back` | — |
 | `backLabel` | `string` | `'Kembali'` |
-| `status` | `string` — teks kecil di samping judul | — |
+| `status` | `string` — small text next to the title | — |
 | `previewLabel` | `string` | `'Pratinjau'` |
-| `fullHeight` | `boolean` — setinggi layar, tiap kolom scroll sendiri | `true` |
+| `fullHeight` | `boolean` — screen height, each column scrolls on its own | `true` |
 
-Slot: default (form), `actions`, `title-extra` (mis. tab bahasa ID/EN), `aside`, `preview`. Untuk konfirmasi simpan draf / publikasi pakai `useConfirm({ icon: FileText })`.
+Slots: default (form), `actions`, `title-extra` (e.g. ID/EN language tabs), `aside`, `preview`. To confirm saving a draft or publishing use `useConfirm({ icon: FileText })`.
 
 ---
 
@@ -204,17 +204,17 @@ Slot: default (form), `actions`, `title-extra` (mis. tab bahasa ID/EN), `aside`,
 </template>
 ```
 
-`code`: 401, 403, 404, 500, 503 punya teks bawaan; kode lain memakai teks 500. Props `title`, `description`, `homeHref`, `homeLabel` untuk mengganti. `image` mengganti angka kode dengan ilustrasi (mis. halaman "Kendala Login"). Tombol "Coba lagi" muncul untuk kode ≥ 500 (emit `retry`).
+`code`: 401, 403, 404, 500 and 503 have built-in text; other codes use the 500 text. Override it with the `title`, `description`, `homeHref` and `homeLabel` props. `illustration` (a [standard illustration](/components/illustration) name) or `image` (your own URL) replaces the code number with a picture, e.g. a "Login problem" page. A "Try again" button shows for codes ≥ 500 (emits `retry`).
 
 ---
 
 ## Landing
 
-Section landing page yang bisa disusun bebas. Semua berbasis data (props), jadi agent cukup mengisi konten.
+Landing page sections you arrange freely. Everything is data-driven (props), so an agent only fills in the content.
 
-## Section
+## Sections
 
-| Komponen | Props utama |
+| Component | Main props |
 |---|---|
 | `LandingNavbar` | `appName`, `links: { label, href }[]`, `cta` |
 | `HeroSection` | `title`, `description`, `badge`, `primary`, `secondary`, `image`, `variant: 'centered' \| 'split'` (slot `media`) |
@@ -227,15 +227,15 @@ Section landing page yang bisa disusun bebas. Semua berbasis data (props), jadi 
 | `CtaSection` | `title`, `description`, `primary`, `secondary` |
 | `ContactSection` | `email`, `phone`, `address`, `loading` — emit `submit({ name, email, message })` |
 | `LandingFooter` | `appName`, `description`, `columns: { title, links[] }[]`, `copyright` |
-| `LandingSection` | pembungkus section sendiri: `eyebrow`, `title`, `description`, `muted` |
+| `LandingSection` | wrapper for your own section: `eyebrow`, `title`, `description`, `muted` |
 
-Kode lengkap: [Templates → Landing page](/templates/#landing-page).
+Full code: [Templates → Landing page](/templates/#landing-page).
 
 ---
 
 ## Notifications
 
-Lonceng notifikasi di navbar (popover) dan daftar notifikasi untuk halaman atau kartu. Klik lonceng di kanan atas demo.
+A notification bell in the navbar (popover) and a notification list for a page or card. Click the bell at the top right of the demo.
 
 ```vue
 
@@ -248,18 +248,18 @@ Lonceng notifikasi di navbar (popover) dan daftar notifikasi untuk halaman atau 
 </template>
 ```
 
-| Komponen | Props / event |
+| Component | Props / events |
 |---|---|
-| `NotificationBell` | `items`, `title`, `empty-text`, `v-model:open`; `@select(item)`, `@mark-all-read`; slot `footer` (mis. link "Lihat semua") |
-| `NotificationList` | `items: { id, title, description?, time, read?, icon?, tone? }[]`, `title`, `empty-text`, `hide-filter`; event dan slot sama. `tone`: `default`, `success`, `warning`, `info`, `destructive` |
+| `NotificationBell` | `items`, `title`, `empty-text`, `v-model:open`; `@select(item)`, `@mark-all-read`; slot `footer` (e.g. a "See all" link) |
+| `NotificationList` | `items: { id, title, description?, time, read?, icon?, tone? }[]`, `title`, `empty-text`, `hide-filter`; same events and slots. `tone`: `default`, `success`, `warning`, `info`, `destructive` |
 
-`time` sudah berupa teks ("5 menit lalu"); format di sisi aplikasi. Status baca disimpan di data Anda: komponen hanya memancarkan event.
+`time` is already text ("5 menit lalu"); format it in the app. Read state lives in your data: the components only emit events.
 
 ---
 
 ## Onboarding
 
-Checklist langkah awal ("lengkapi data", "bayar UKT", "isi KRS") dengan progress. Langkah berikutnya disorot dan tombolnya jadi tombol utama.
+A first-steps checklist ("complete your data", "pay tuition", "fill in course registration") with progress. The next step is highlighted and its button becomes the primary one.
 
 ```vue
 <UiOnboardingChecklist
@@ -274,19 +274,19 @@ Checklist langkah awal ("lengkapi data", "bayar UKT", "isi KRS") dengan progress
 />
 ```
 
-| Prop / event | Keterangan |
+| Prop / event | Description |
 |---|---|
-| `steps` | `{ id, title, description?, done?, action? }[]`. `action` = label tombol untuk langkah yang belum selesai |
-| `title`, `description` | judul kartu (default "Mulai di sini") |
-| `dismissible` | tombol tutup, memancarkan `@dismiss` |
-| `@action(step)` | tombol langkah diklik |
-| slot `footer` | catatan di bawah daftar |
+| `steps` | `{ id, title, description?, done?, action? }[]`. `action` = button label for a step not done yet |
+| `title`, `description` | card title (default "Mulai di sini") |
+| `dismissible` | a close button that emits `@dismiss` |
+| `@action(step)` | a step button was clicked |
+| slot `footer` | a note under the list |
 
 ---
 
 ## Profile
 
-Halaman profil mahasiswa, dosen, atau pengguna: header dengan cover, avatar, badge status, info singkat dan aksi, lalu kartu data berlabel.
+A profile page for a student, lecturer or user: a header with cover, avatar, status badges, short info and actions, then labeled data cards.
 
 ```vue
 <UiProfileHeader
@@ -300,16 +300,16 @@ Halaman profil mahasiswa, dosen, atau pengguna: header dengan cover, avatar, bad
 <UiProfileDetails title="Data akademik" :fields="[{ label: 'NIM', value: '23.11.0412' }, { label: 'IPK', value: '3,74' }]" />
 ```
 
-| Komponen | Props / slot |
+| Component | Props / slot |
 |---|---|
-| `ProfileHeader` | `name`, `subtitle`, `avatar`, `cover` (tanpa cover: gradien hijau UNU), `badges: { label, variant? }[]`, `meta: { label, icon?, href? }[]`; slot `actions`, slot default di bawah header (mis. `Tabs`) |
-| `ProfileDetails` | `title`, `description`, `fields: { label, value?, wide? }[]`, `columns: 1 \| 2`, `empty` (teks untuk nilai kosong, default `—`); slot `actions` |
+| `ProfileHeader` | `name`, `subtitle`, `avatar`, `cover` (without one: the UNU green gradient), `badges: { label, variant? }[]`, `meta: { label, icon?, href? }[]`; slot `actions`, default slot under the header (e.g. `Tabs`) |
+| `ProfileDetails` | `title`, `description`, `fields: { label, value?, wide? }[]`, `columns: 1 \| 2`, `empty` (text for empty values, default `—`); slot `actions` |
 
 ---
 
 ## Schedule
 
-Jadwal kuliah mingguan: grid jam × hari di layar `md` ke atas, daftar agenda per hari di ponsel. Coba mode **Mobile** di demo.
+A weekly class timetable: an hour × day grid from `md` screens up, an agenda list per day on phones. Try **Mobile** in the demo.
 
 ```vue
 
@@ -318,21 +318,21 @@ Jadwal kuliah mingguan: grid jam × hari di layar `md` ke atas, daftar agenda pe
 </template>
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `events` | `{ id, day, start, end, title, subtitle?, room?, tone? }[]`. `day` = indeks di `days`, jam `'HH:MM'` | wajib |
-| `days` | `string[]` | Senin–Sabtu |
+| `events` | `{ id, day, start, end, title, subtitle?, room?, tone? }[]`. `day` = index in `days`, times `'HH:MM'` | required |
+| `days` | `string[]` | Senin–Sabtu (Mon–Sat) |
 | `start-hour` / `end-hour` | `number` | `7` / `17` |
-| `hour-height` | px per jam di grid | `56` |
-| `empty-text` | teks saat kosong | `Tidak ada jadwal.` |
+| `hour-height` | px per hour in the grid | `56` |
+| `empty-text` | text when empty | `Tidak ada jadwal.` |
 
-Event `@select(event)` saat jadwal diklik.
+`@select(event)` fires when an entry is clicked.
 
 ---
 
 ## Settings
 
-Halaman pengaturan: daftar bagian di kiri, kartu bagian dengan header abu-abu, dan baris judul + deskripsi + kontrol (switch, input, select) di kanan.
+A settings page: a section list on the left, section cards with a gray header, and rows of title + description + control (switch, input, select) on the right.
 
 ```vue
 
@@ -347,10 +347,10 @@ Halaman pengaturan: daftar bagian di kiri, kartu bagian dengan header abu-abu, d
 </template>
 ```
 
-| Komponen | Props / slot |
+| Component | Props / slot |
 |---|---|
-| `SettingsLayout` | `sections: { id, label }[]`, `v-model` (id aktif); slot default (dapat `active`) |
-| `SettingsSection` | `title`, `description`; slot default (baris), `actions` (kanan header), `footer` (tombol simpan) |
-| `SettingsRow` | `title`, `description`, `for` (id kontrol); slot default = kontrol |
+| `SettingsLayout` | `sections: { id, label }[]`, `v-model` (active id); default slot (receives `active`) |
+| `SettingsSection` | `title`, `description`; default slot (rows), `actions` (right of the header), `footer` (save button) |
+| `SettingsRow` | `title`, `description`, `for` (control id); default slot = the control |
 
-Pelengkap di demo: `PageHeader` dengan aksi, `HeaderDetail` dengan `fields` (strip status/URL/tanggal), `Switch` dengan `icons`, dan slot `sidebar-context` + `navbar-actions` di `AppShell`.
+Also in the demo: `PageHeader` with actions, `HeaderDetail` with `fields` (a status/URL/date strip), `Switch` with `icons`, and the `sidebar-context` + `navbar-actions` slots of `AppShell`.

@@ -2,7 +2,7 @@
 
 # Message Scroller
 
-Area pesan yang otomatis menempel ke bawah saat pesan baru masuk, dengan tombol "ke pesan terbaru". Dipakai oleh [`ChatWidget`](./chat-widget).
+A message area that sticks to the bottom as new messages arrive, with a "jump to latest" button. Used by [`ChatWidget`](./chat-widget).
 
 <script setup>
 const messages = Array.from({ length: 14 }, (_, i) => ({
@@ -58,12 +58,12 @@ const messages = Array.from({ length: 14 }, (_, i) => ({
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from '@unuy/vue/message-scroller'
 ```
 
-Komponen: `UiMessageScroller`, `UiMessageScrollerButton`, `UiMessageScrollerContent`, `UiMessageScrollerItem`, `UiMessageScrollerProvider`, `UiMessageScrollerViewport` · composable: `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`
+Components: `UiMessageScroller`, `UiMessageScrollerButton`, `UiMessageScrollerContent`, `UiMessageScrollerItem`, `UiMessageScrollerProvider`, `UiMessageScrollerViewport` · composable: `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Message Scroller](https://www.shadcn-vue.com/docs/components/message-scroller); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Message Scroller](https://www.shadcn-vue.com/docs/components/message-scroller); styles already use the UNU tokens.

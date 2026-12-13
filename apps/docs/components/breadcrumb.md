@@ -2,7 +2,7 @@
 
 # Breadcrumb
 
-Jejak halaman. Di dalam `AppShell` cukup isi prop `breadcrumbs`.
+The page trail. Inside `AppShell`, just fill the `breadcrumbs` prop.
 
 <Demo>
 <UiBreadcrumb>
@@ -30,12 +30,12 @@ Jejak halaman. Di dalam `AppShell` cukup isi prop `breadcrumbs`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@unuy/vue/breadcrumb'
 ```
 
-Komponen: `UiBreadcrumb`, `UiBreadcrumbEllipsis`, `UiBreadcrumbItem`, `UiBreadcrumbLink`, `UiBreadcrumbList`, `UiBreadcrumbPage`, `UiBreadcrumbSeparator`
+Components: `UiBreadcrumb`, `UiBreadcrumbEllipsis`, `UiBreadcrumbItem`, `UiBreadcrumbLink`, `UiBreadcrumbList`, `UiBreadcrumbPage`, `UiBreadcrumbSeparator`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Breadcrumb](https://www.shadcn-vue.com/docs/components/breadcrumb); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Breadcrumb](https://www.shadcn-vue.com/docs/components/breadcrumb); styles already use the UNU tokens.

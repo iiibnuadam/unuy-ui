@@ -2,7 +2,7 @@
 
 # Bubble
 
-Gelembung chat. Varian: `default`, `secondary`, `muted`, `tinted`, `outline`, `ghost`, `destructive`.
+A chat bubble. Variants: `default`, `secondary`, `muted`, `tinted`, `outline`, `ghost`, `destructive`.
 
 <Demo>
 <UiBubbleGroup class="w-full max-w-md">
@@ -20,16 +20,16 @@ Gelembung chat. Varian: `default`, `secondary`, `muted`, `tinted`, `outline`, `g
 </UiBubbleGroup>
 ```
 
-Widget chat siap pakai: [`ChatWidget`](./chat-widget).
+A ready-made chat widget: [`ChatWidget`](./chat-widget).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Bubble, BubbleContent, BubbleGroup } from '@unuy/vue/bubble'
 ```
 
-Komponen: `UiBubble`, `UiBubbleContent`, `UiBubbleGroup`, `UiBubbleReactions`
+Components: `UiBubble`, `UiBubbleContent`, `UiBubbleGroup`, `UiBubbleReactions`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Bubble](https://www.shadcn-vue.com/docs/components/bubble); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Bubble](https://www.shadcn-vue.com/docs/components/bubble); styles already use the UNU tokens.

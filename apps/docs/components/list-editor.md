@@ -1,6 +1,6 @@
 # List Editor
 
-Input + tombol Tambah + daftar dengan hapus. Untuk kategori, persyaratan, tag sederhana (pola dialog "Kategori" dan field "Persyaratan" di Website Builder).
+An input, an Add button and a list with delete. For categories, requirements and simple tags (the "Kategori" dialog and "Persyaratan" field pattern from the Website Builder). An empty list shows the standard illustration.
 
 <script setup>
 import { ref } from 'vue'
@@ -19,15 +19,15 @@ const reqs = ref([])
 <UiListEditor v-model="kategori" placeholder="Nama kategori" @add="simpan" @remove="hapus" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string[]` | `[]` |
 | `placeholder` / `addLabel` | `string` | `'Tulis lalu tekan Enter'` / `'Tambah'` |
-| `emptyTitle` / `emptyDescription` | `string` | teks bawaan |
-| `searchAfter` | `number \| false` — kotak cari muncul jika item lebih dari ini | `5` |
+| `emptyTitle` / `emptyDescription` | `string` | built-in text |
+| `searchAfter` | `number \| false` — a search box shows when there are more items than this | `5` |
 | `max` | `number` | — |
-| `allowDuplicates` | `boolean` (cek tanpa beda huruf besar/kecil) | `false` |
+| `allowDuplicates` | `boolean` (case-insensitive check) | `false` |
 | `numbered` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 
-Emit `add(value)`, `remove(value, index)`. Slot `item` (`{ value, index }`).
+Emits `add(value)`, `remove(value, index)`. Slot `item` (`{ value, index }`).

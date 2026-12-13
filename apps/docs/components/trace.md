@@ -2,7 +2,7 @@
 
 # Trace
 
-Jejak langkah proses (mis. langkah agent AI atau riwayat status pengajuan).
+A trail of process steps (e.g. an AI agent's steps or the status history of a request).
 
 <Demo>
 <UiTrace class="w-full max-w-md">
@@ -38,12 +38,12 @@ Jejak langkah proses (mis. langkah agent AI atau riwayat status pengajuan).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Trace, TraceDescription, TraceLine, TraceTitle } from '@unuy/vue/trace'
 ```
 
-Komponen: `UiTrace`, `UiTraceCollapsible`, `UiTraceCollapsibleContent`, `UiTraceCollapsibleTrigger`, `UiTraceDescription`, `UiTraceIcon`, `UiTraceLine`, `UiTraceTitle`
+Components: `UiTrace`, `UiTraceCollapsible`, `UiTraceCollapsibleContent`, `UiTraceCollapsibleTrigger`, `UiTraceDescription`, `UiTraceIcon`, `UiTraceLine`, `UiTraceTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Trace](https://www.shadcn-vue.com/docs/components/trace); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Trace](https://www.shadcn-vue.com/docs/components/trace); styles already use the UNU tokens.

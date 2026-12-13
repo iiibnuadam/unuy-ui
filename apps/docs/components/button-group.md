@@ -2,7 +2,7 @@
 
 # Button Group
 
-Beberapa tombol yang menyatu.
+Several buttons joined together.
 
 <script setup>
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
@@ -42,12 +42,12 @@ import { ChevronLeft, ChevronRight } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ButtonGroup, ButtonGroupText } from '@unuy/vue/button-group'
 ```
 
-Komponen: `UiButtonGroup`, `UiButtonGroupSeparator`, `UiButtonGroupText`
+Components: `UiButtonGroup`, `UiButtonGroupSeparator`, `UiButtonGroupText`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Button Group](https://www.shadcn-vue.com/docs/components/button-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Button Group](https://www.shadcn-vue.com/docs/components/button-group); styles already use the UNU tokens.

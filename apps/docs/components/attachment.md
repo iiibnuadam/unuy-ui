@@ -2,7 +2,7 @@
 
 # Attachment
 
-Kartu lampiran file dengan status unggah (`idle`, `uploading`, `processing`, `error`, `done`).
+A file attachment card with an upload status (`idle`, `uploading`, `processing`, `error`, `done`).
 
 <script setup>
 import { FileText, X } from '@lucide/vue'
@@ -54,16 +54,16 @@ import { FileText, X } from '@lucide/vue'
 </template>
 ```
 
-Untuk area drag & drop pakai [`FileUpload`](./file-upload).
+For a drag & drop area use [`FileUpload`](./file-upload).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from '@unuy/vue/attachment'
 ```
 
-Komponen: `UiAttachment`, `UiAttachmentAction`, `UiAttachmentActions`, `UiAttachmentContent`, `UiAttachmentDescription`, `UiAttachmentGroup`, `UiAttachmentMedia`, `UiAttachmentTitle`, `UiAttachmentTrigger`
+Components: `UiAttachment`, `UiAttachmentAction`, `UiAttachmentActions`, `UiAttachmentContent`, `UiAttachmentDescription`, `UiAttachmentGroup`, `UiAttachmentMedia`, `UiAttachmentTitle`, `UiAttachmentTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Attachment](https://www.shadcn-vue.com/docs/components/attachment); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Attachment](https://www.shadcn-vue.com/docs/components/attachment); styles already use the UNU tokens.

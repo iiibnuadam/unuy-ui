@@ -2,7 +2,7 @@
 
 # Select
 
-Dropdown pilihan tunggal. Dengan pencarian: [`Combobox`](./combobox); banyak pilihan: [`MultiSelect`](./multi-select).
+A single-choice dropdown. With search: [`Combobox`](./combobox); several picks: [`MultiSelect`](./multi-select).
 
 <Demo>
 <UiSelect>
@@ -34,12 +34,12 @@ Dropdown pilihan tunggal. Dengan pencarian: [`Combobox`](./combobox); banyak pil
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@unuy/vue/select'
 ```
 
-Komponen: `UiSelect`, `UiSelectContent`, `UiSelectGroup`, `UiSelectItem`, `UiSelectItemText`, `UiSelectLabel`, `UiSelectScrollDownButton`, `UiSelectScrollUpButton`, `UiSelectSeparator`, `UiSelectTrigger`, `UiSelectValue`
+Components: `UiSelect`, `UiSelectContent`, `UiSelectGroup`, `UiSelectItem`, `UiSelectItemText`, `UiSelectLabel`, `UiSelectScrollDownButton`, `UiSelectScrollUpButton`, `UiSelectSeparator`, `UiSelectTrigger`, `UiSelectValue`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Select](https://www.shadcn-vue.com/docs/components/select); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Select](https://www.shadcn-vue.com/docs/components/select); styles already use the UNU tokens.

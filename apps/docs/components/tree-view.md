@@ -1,6 +1,6 @@
 # Tree View
 
-Struktur bertingkat (folder, unit organisasi, menu) di atas reka-ui `Tree`: keyboard, pilih satu/banyak, checkbox dengan status sebagian.
+A nested structure (folders, organization units, menus) on top of the reka-ui `Tree`: keyboard support, single/multiple selection, checkboxes with a partial state.
 
 <script setup>
 import { ref } from 'vue'
@@ -30,14 +30,14 @@ const expanded2 = ref(['feb', 'mnj', 'fst'])
 <UiTreeView v-model="selectedIds" :items="units" checkable />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `items` | `TreeNode[]` — `{ id, label, icon?, children?, disabled? }` | — |
-| `v-model` | `string` (satu) atau `string[]` (`multiple`/`checkable`) | — |
+| `v-model` | `string` (one) or `string[]` (`multiple`/`checkable`) | — |
 | `v-model:expanded` | `string[]` | `[]` |
 | `multiple` | `boolean` | `false` |
-| `checkable` | `boolean` — checkbox; memilih induk memilih anak | `false` |
-| `showIcons` | `boolean` — ikon folder/file bila node tanpa `icon` | `true` |
+| `checkable` | `boolean` — checkboxes; checking a parent checks its children | `false` |
+| `showIcons` | `boolean` — folder/file icons for nodes without an `icon` | `true` |
 | `disabled` | `boolean` | `false` |
 
-Emit `select(node)`. Slot `label` dan `icon` (`{ node }`).
+Emits `select(node)`. Slots `label` and `icon` (`{ node }`).

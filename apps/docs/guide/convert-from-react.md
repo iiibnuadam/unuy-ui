@@ -1,22 +1,22 @@
-# Konversi dari React / vibe code
+# Convert from React / vibe code
 
-Project yang dibuat cepat (v0, Lovable, Bolt, Cursor, dll.) biasanya React + shadcn/ui + Tailwind dengan warna acak. Karena UNUY UI berbasis shadcn-vue, **nama komponen dan strukturnya hampir sama** — konversinya sebagian besar mekanis.
+Quickly built projects (v0, Lovable, Bolt, Cursor and the like) are usually React + shadcn/ui + Tailwind with random colors. Because UNUY UI is built on shadcn-vue, **component names and structure are nearly the same**, so most of the conversion is mechanical.
 
-Vibe code yang sudah Vue/Nuxt (atau HTML + Tailwind biasa)? Lewati peta sintaks, langsung langkah 3–5: ganti komponen buatan sendiri dengan `Ui*` dan warna acak dengan token.
+Vibe code that is already Vue/Nuxt (or plain HTML + Tailwind)? Skip the syntax map and go straight to steps 3–5: replace home-made components with `Ui*` ones and random colors with tokens.
 
-## Langkah
+## Steps
 
-1. Buat project baru dari [starter](./starters) (Nuxt disarankan).
-2. Pindahkan per halaman: satu file React (`page.tsx` / komponen) → satu `.vue`.
-3. Ganti komponen dengan padanan UNUY UI (tabel di bawah). Jangan copy komponen `components/ui/*` dari project React.
-4. Ganti warna & style acak ke token (lihat [checklist](#checklist-vibe-code-→-design-system)).
-5. Jalankan, bandingkan visual, rapikan.
+1. Create a new project from a [starter](./starters) (Nuxt recommended).
+2. Move one page at a time: one React file (`page.tsx` / component) → one `.vue`.
+3. Replace components with their UNUY UI equivalents (table below). Don't copy the `components/ui/*` folder from the React project.
+4. Replace random colors and styles with tokens (see the [checklist](#checklist-vibe-code-→-design-system)).
+5. Run it, compare the visuals, tidy up.
 
-## Peta sintaks React → Vue
+## React → Vue syntax map
 
 | React | Vue (`<script setup lang="ts">`) |
 |---|---|
-| `const [x, setX] = useState(0)` | `const x = ref(0)` → `x.value = 1` (di template cukup `x`) |
+| `const [x, setX] = useState(0)` | `const x = ref(0)` → `x.value = 1` (just `x` in the template) |
 | `useMemo(() => a * 2, [a])` | `const b = computed(() => a.value * 2)` |
 | `useEffect(() => {…}, [a])` | `watch(a, () => {…})` |
 | `useEffect(() => {…}, [])` | `onMounted(() => {…})` |
@@ -29,32 +29,32 @@ Vibe code yang sudah Vue/Nuxt (atau HTML + Tailwind biasa)? Lewati peta sintaks,
 | `{cond && <A/>}` / ternary | `v-if` / `v-else` |
 | `items.map(i => <Row key={i.id} />)` | `<Row v-for="i in items" :key="i.id" />` |
 | `value={v} onChange={e => setV(e.target.value)}` | `v-model="v"` |
-| `useContext` | `provide` / `inject` (atau Pinia) |
-| `react-query` | `@tanstack/vue-query` (API sama) atau `useFetch` di Nuxt |
+| `useContext` | `provide` / `inject` (or Pinia) |
+| `react-query` | `@tanstack/vue-query` (same API) or `useFetch` in Nuxt |
 | `zustand` / `redux` | Pinia |
-| `react-hook-form` + `zod` | `vee-validate` + `zod`, atau langsung `<UiDynamicForm>` |
+| `react-hook-form` + `zod` | `vee-validate` + `zod`, or simply `<UiDynamicForm>` |
 | `next/link` | `NuxtLink` |
 | `next/navigation` `useRouter().push` | `navigateTo()` |
 | `app/(dashboard)/layout.tsx` | `app/layouts/dashboard.vue` |
 | `app/users/[id]/page.tsx` | `app/pages/users/[id].vue` |
 | Server action / route handler | `server/api/*.ts` (Nitro) |
 
-## Peta komponen
+## Component map
 
-| React (shadcn/ui & lib umum) | UNUY UI |
+| React (shadcn/ui & common libs) | UNUY UI |
 |---|---|
-| `@/components/ui/button` dkk. | `<UiButton>` dkk. — nama sama, prefix `Ui` |
-| `lucide-react` | `@lucide/vue` (nama ikon sama) |
-| `sonner` `toast()` | `toast()` (vue-sonner, API sama) |
-| `<DataTable>` buatan sendiri + `@tanstack/react-table` | `<UiDataTable :columns :data>` (`ColumnDef` sama; `cell` pakai `h()` alih-alih JSX) |
-| Sidebar/dashboard layout buatan sendiri | `<UiAppShell>` |
-| Halaman login buatan sendiri | `<UiAuthLayout>` + `<UiLoginForm>` |
-| Hero/feature/pricing/FAQ/footer | blocks [Landing](/blocks/landing) |
-| `<AlertDialog>` untuk konfirmasi hapus | `await useConfirm()({ … })` |
-| `framer-motion` | `tw-animate-css` class (`animate-in fade-in`), atau `@vueuse/motion` bila benar-benar perlu |
+| `@/components/ui/button` and friends | `<UiButton>` and friends — same names, `Ui` prefix |
+| `lucide-react` | `@lucide/vue` (same icon names) |
+| `sonner` `toast()` | `toast()` (vue-sonner, same API) |
+| Home-made `<DataTable>` + `@tanstack/react-table` | `<UiDataTable :columns :data>` (same `ColumnDef`; `cell` uses `h()` instead of JSX) |
+| Home-made sidebar/dashboard layout | `<UiAppShell>` |
+| Home-made login page | `<UiAuthLayout>` + `<UiLoginForm>` |
+| Hero/feature/pricing/FAQ/footer | [Landing](/blocks/landing) blocks |
+| `<AlertDialog>` to confirm a delete | `await useConfirm()({ … })` |
+| `framer-motion` | `tw-animate-css` classes (`animate-in fade-in`), or `@vueuse/motion` when really needed |
 | `recharts` | `<UiChartContainer>` (unovis) |
 
-Kolom `cell` di TanStack: JSX → `h()`:
+TanStack `cell` columns: JSX → `h()`:
 
 ```ts
 import { h } from 'vue'
@@ -68,25 +68,25 @@ const columns: ColumnDef<Row>[] = [
 
 ## Checklist vibe code → design system
 
-- [ ] Warna hex / `bg-blue-500` / `text-purple-600` → token (`bg-primary`, `text-muted-foreground`, `bg-success/15 text-success`). Tidak ada ungu/oranye/pink.
-- [ ] Gradien, glassmorphism, glow, blob dekoratif → hapus (kecuali banner `HeaderDetail` / `CtaSection`).
+- [ ] Hex colors / `bg-blue-500` / `text-purple-600` → tokens (`bg-primary`, `text-muted-foreground`, `bg-success/15 text-success`). No purple/orange/pink.
+- [ ] Gradients, glassmorphism, glows, decorative blobs → remove (except the `HeaderDetail` / `CtaSection` banners).
 - [ ] `shadow-md`/`shadow-xl`/`shadow-2xl` → `shadow-xs` / `shadow-sm` / `shadow-lg`.
-- [ ] Radius campur aduk → aturan [shape](/foundations/design-rules#bentuk).
-- [ ] Font custom → Inter (token).
-- [ ] Tombol/badge/tabel/dialog buatan sendiri → komponen `Ui*`.
-- [ ] `<select>` bawaan / `NativeSelect` → `<UiSelect>` (daftar pendek) atau `<UiCombobox>` (banyak opsi, bisa dicari).
-- [ ] State loading/error/kosong ada di setiap list (pakai `DataTable`).
-- [ ] Teks UI ke Bahasa Indonesia.
-- [ ] Ikon tombol icon-only punya `aria-label`.
+- [ ] Mixed radii → the [shape](/foundations/design-rules#shape) rules.
+- [ ] Custom fonts → Inter (token).
+- [ ] Home-made buttons/badges/tables/dialogs → `Ui*` components.
+- [ ] Native `<select>` / `NativeSelect` → `<UiSelect>` (short lists) or `<UiCombobox>` (many options, searchable).
+- [ ] Every list has loading/error/empty states (use `DataTable`).
+- [ ] UI text in Indonesian.
+- [ ] Icon-only buttons have an `aria-label`.
 
-## Prompt untuk agent
+## Prompt for an agent
 
 ```text
-Konversi project React di ./legacy ke Nuxt 4 di project ini (sudah memakai UNUY UI, ikuti AGENTS.md).
-Kerjakan per halaman. Untuk setiap file:
-1. Petakan sintaks React ke Vue <script setup lang="ts"> (lihat https://iiibnuadam.github.io/unuy-ui/guide/convert-from-react).
-2. Ganti komponen shadcn/ui React dan komponen buatan sendiri dengan komponen Ui* yang setara; jangan copy components/ui.
-3. Ganti semua warna/shadow/radius acak dengan token dan aturan desain UNU.
-4. Pastikan loading, error, dan empty state ada.
-Setelah tiap halaman, jalankan `pnpm build` dan perbaiki error sebelum lanjut.
+Convert the React project in ./legacy to Nuxt 4 in this project (it already uses UNUY UI; follow AGENTS.md).
+Work one page at a time. For each file:
+1. Map the React syntax to Vue <script setup lang="ts"> (see https://unuy-ui.ibnuadam.my.id/guide/convert-from-react).
+2. Replace React shadcn/ui components and home-made components with the matching Ui* components; don't copy components/ui.
+3. Replace every random color/shadow/radius with tokens and the UNU design rules.
+4. Make sure loading, error and empty states exist.
+After each page, run `pnpm build` and fix the errors before moving on.
 ```

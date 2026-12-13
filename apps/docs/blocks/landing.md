@@ -1,12 +1,12 @@
 # Landing
 
-Section landing page yang bisa disusun bebas. Semua berbasis data (props), jadi agent cukup mengisi konten.
+Landing page sections you arrange freely. Everything is data-driven (props), so an agent only fills in the content.
 
 <Demo src="/preview/landing" :height="720" />
 
-## Section
+## Sections
 
-| Komponen | Props utama |
+| Component | Main props |
 |---|---|
 | `LandingNavbar` | `appName`, `links: { label, href }[]`, `cta` |
 | `HeroSection` | `title`, `description`, `badge`, `primary`, `secondary`, `image`, `variant: 'centered' \| 'split'` (slot `media`) |
@@ -19,6 +19,6 @@ Section landing page yang bisa disusun bebas. Semua berbasis data (props), jadi 
 | `CtaSection` | `title`, `description`, `primary`, `secondary` |
 | `ContactSection` | `email`, `phone`, `address`, `loading` — emit `submit({ name, email, message })` |
 | `LandingFooter` | `appName`, `description`, `columns: { title, links[] }[]`, `copyright` |
-| `LandingSection` | pembungkus section sendiri: `eyebrow`, `title`, `description`, `muted` |
+| `LandingSection` | wrapper for your own section: `eyebrow`, `title`, `description`, `muted` |
 
-Kode lengkap: [Templates → Landing page](/templates/#landing-page).
+Full code: [Templates → Landing page](/templates/#landing-page).

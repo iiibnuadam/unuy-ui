@@ -1,6 +1,6 @@
 # File Upload
 
-Dropzone dengan pratinjau gambar dan validasi ukuran.
+A dropzone with image previews and size validation.
 
 <script setup>
 import { ref } from 'vue'
@@ -16,22 +16,22 @@ const demoFiles = [new File(['x'.repeat(7000)], 'laporan-akademik.xlsx'), new Fi
 <UiFileUpload v-model="files" accept="image/*,.pdf" :max-size-mb="5" multiple @error="toast.error" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `v-model` | `(File \| string)[]` — string = URL file yang sudah ada | `[]` |
+| `v-model` | `(File \| string)[]` — a string is the URL of an existing file | `[]` |
 | `accept` | `string` | — |
 | `maxSizeMb` | `number` | `5` |
 | `multiple` | `boolean` | `false` |
 | `hint` | `string` | `'PNG, JPG atau PDF, maks 5MB'` |
 | `label` / `browseLabel` | `string` | `'Seret file Anda ke sini atau'` / `'Telusuri'` |
 | `maxFiles` | `number` | — |
-| `progress` | `(number \| undefined)[]` — progres per file (0–100), urutan sama dengan model; 100 = ikon centang | — |
-| `fileErrors` | `(string \| undefined)[]` — error per file, baris jadi merah | — |
+| `progress` | `(number \| undefined)[]` — progress per file (0–100), in model order; 100 = check icon | — |
+| `fileErrors` | `(string \| undefined)[]` — an error per file; the row turns red | — |
 | `invalid` / `disabled` | `boolean` | `false` |
 
-Emit `error(message)` saat file ditolak.
+Emits `error(message)` when a file is rejected.
 
-## Progres unggah
+## Upload progress
 
 <Demo>
   <div class="w-full max-w-md"><UiFileUpload :model-value="demoFiles" multiple :progress="[100, 45, 25]" :file-errors="[undefined, undefined, 'Gagal mengunggah']" /></div>
@@ -41,4 +41,4 @@ Emit `error(message)` saat file ditolak.
 <UiFileUpload v-model="files" multiple :progress="progress" :file-errors="errors" />
 ```
 
-`progress` dan `fileErrors` diisi dari proses unggah Anda (mis. `onUploadProgress` axios).
+Fill `progress` and `fileErrors` from your upload code (e.g. axios `onUploadProgress`).

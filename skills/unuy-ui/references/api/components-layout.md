@@ -6,7 +6,7 @@
 
 # Accordion
 
-Daftar yang bisa dibuka-tutup. Cocok untuk FAQ dan pengaturan yang jarang dipakai.
+A list of sections that open and close. Good for FAQs and settings people rarely change.
 
 ```vue
 <UiAccordion type="single" collapsible default-value="a" class="w-full max-w-lg">
@@ -21,19 +21,19 @@ Daftar yang bisa dibuka-tutup. Cocok untuk FAQ dan pengaturan yang jarang dipaka
 </UiAccordion>
 ```
 
-`type="multiple"` untuk membuka beberapa item sekaligus.
+`type="multiple"` lets several items stay open at once.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@unuy/vue/accordion'
 ```
 
-Komponen: `UiAccordion`, `UiAccordionContent`, `UiAccordionItem`, `UiAccordionTrigger`
+Components: `UiAccordion`, `UiAccordionContent`, `UiAccordionItem`, `UiAccordionTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Accordion](https://www.shadcn-vue.com/docs/components/accordion); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Accordion](https://www.shadcn-vue.com/docs/components/accordion); styles already use the UNU tokens.
 
 ---
 
@@ -41,7 +41,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Accordion](https://ww
 
 # Aspect Ratio
 
-Menjaga rasio gambar atau video.
+Keeps an image or video at a fixed ratio.
 
 ```vue
 <div class="w-80">
@@ -53,15 +53,15 @@ Menjaga rasio gambar atau video.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { AspectRatio } from '@unuy/vue/aspect-ratio'
 ```
 
-Komponen: `UiAspectRatio`
+Components: `UiAspectRatio`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Aspect Ratio](https://www.shadcn-vue.com/docs/components/aspect-ratio); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Aspect Ratio](https://www.shadcn-vue.com/docs/components/aspect-ratio); styles already use the UNU tokens.
 
 ---
 
@@ -69,7 +69,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Aspect Ratio](https:/
 
 # Collapsible
 
-Satu bagian yang bisa dibuka-tutup.
+A single section that opens and closes.
 
 ```vue
 
@@ -90,37 +90,37 @@ Satu bagian yang bisa dibuka-tutup.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@unuy/vue/collapsible'
 ```
 
-Komponen: `UiCollapsible`, `UiCollapsibleContent`, `UiCollapsibleTrigger`
+Components: `UiCollapsible`, `UiCollapsibleContent`, `UiCollapsibleTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Collapsible](https://www.shadcn-vue.com/docs/components/collapsible); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Collapsible](https://www.shadcn-vue.com/docs/components/collapsible); styles already use the UNU tokens.
 
 ---
 
 ## Device
 
-Bingkai desktop/mobile untuk screenshot di landing page.
+Desktop and mobile frames for screenshots on a landing page.
 
 ```vue
 <UiDesktopDevice src="/screenshot.png" alt="Dashboard SIAKAD" url="siakad.unu-jogja.ac.id" />
 <UiMobileDevice src="/mobile.png" alt="Aplikasi mobile" />
 ```
 
-| Komponen | Props |
+| Component | Props |
 |---|---|
-| `DesktopDevice` | `src`, `alt`, `url` (teks di address bar) |
+| `DesktopDevice` | `src`, `alt`, `url` (text in the address bar) |
 | `MobileDevice` | `src`, `alt` |
 
 ---
 
 ## Header Detail
 
-Banner di halaman detail (satu-satunya tempat gradien dipakai di aplikasi).
+The banner on a detail page (the only place an app uses a gradient).
 
 ```vue
 <UiHeaderDetail title="Kurikulum Merdeka 2024" subtitle="Program Studi Informatika · 144 SKS" back @back="$router.back()">
@@ -129,13 +129,13 @@ Banner di halaman detail (satu-satunya tempat gradien dipakai di aplikasi).
 </UiHeaderDetail>
 ```
 
-Props: `title`, `subtitle`, `back` (emit `back`). Slot: `badges`, `actions`, default.
+Props: `title`, `subtitle`, `back` (emits `back`). Slots: `badges`, `actions`, default.
 
 ---
 
 ## Page Header
 
-Baris judul halaman + CTA. Urutan halaman data: breadcrumb → **PageHeader** → filter/search → tabel.
+The page title row plus CTA. Data page order: breadcrumb → **PageHeader** → filters/search → table.
 
 ```vue
 <UiPageHeader title="Mahasiswa" description="Kelola data mahasiswa aktif" :icon="GraduationCap">
@@ -145,7 +145,7 @@ Baris judul halaman + CTA. Urutan halaman data: breadcrumb → **PageHeader** �
 </UiPageHeader>
 ```
 
-Props: `title` (wajib), `description`, `icon`. Slot: `actions`.
+Props: `title` (required), `description`, `icon`. Slot: `actions`.
 
 ---
 
@@ -153,7 +153,7 @@ Props: `title` (wajib), `description`, `icon`. Slot: `actions`.
 
 # Resizable
 
-Panel yang ukurannya bisa digeser.
+Panels whose size can be dragged.
 
 ```vue
 <UiResizablePanelGroup direction="horizontal" class="min-h-40 w-full max-w-lg rounded-lg border">
@@ -165,15 +165,15 @@ Panel yang ukurannya bisa digeser.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@unuy/vue/resizable'
 ```
 
-Komponen: `UiResizableHandle`, `UiResizablePanel`, `UiResizablePanelGroup`
+Components: `UiResizableHandle`, `UiResizablePanel`, `UiResizablePanelGroup`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Resizable](https://www.shadcn-vue.com/docs/components/resizable); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Resizable](https://www.shadcn-vue.com/docs/components/resizable); styles already use the UNU tokens.
 
 ---
 
@@ -181,7 +181,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Resizable](https://ww
 
 # Scroll Area
 
-Area scroll dengan scrollbar yang konsisten di semua browser.
+A scroll area with the same scrollbar in every browser.
 
 ```vue
 <UiScrollArea class="h-48 w-56 rounded-md border">
@@ -194,15 +194,15 @@ Area scroll dengan scrollbar yang konsisten di semua browser.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ScrollArea } from '@unuy/vue/scroll-area'
 ```
 
-Komponen: `UiScrollArea`, `UiScrollBar`
+Components: `UiScrollArea`, `UiScrollBar`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area); styles already use the UNU tokens.
 
 ---
 
@@ -210,7 +210,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Scroll Area](https://
 
 # Separator
 
-Garis pemisah horizontal atau vertikal.
+A horizontal or vertical divider line.
 
 ```vue
 <div class="w-full max-w-sm">
@@ -223,12 +223,12 @@ Garis pemisah horizontal atau vertikal.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Separator } from '@unuy/vue/separator'
 ```
 
-Komponen: `UiSeparator`
+Components: `UiSeparator`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Separator](https://www.shadcn-vue.com/docs/components/separator); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Separator](https://www.shadcn-vue.com/docs/components/separator); styles already use the UNU tokens.

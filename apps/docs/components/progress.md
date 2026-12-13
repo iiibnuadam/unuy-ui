@@ -2,7 +2,7 @@
 
 # Progress
 
-Bilah progres.
+A progress bar.
 
 <Demo>
 <div class="w-full max-w-sm space-y-2">
@@ -20,12 +20,12 @@ Bilah progres.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Progress } from '@unuy/vue/progress'
 ```
 
-Komponen: `UiProgress`
+Components: `UiProgress`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Progress](https://www.shadcn-vue.com/docs/components/progress); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Progress](https://www.shadcn-vue.com/docs/components/progress); styles already use the UNU tokens.

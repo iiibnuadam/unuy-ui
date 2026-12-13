@@ -1,6 +1,6 @@
 # Rich Text Editor
 
-Editor berbasis Tiptap. Butuh dependensi opsional:
+A Tiptap-based editor. It needs optional dependencies:
 
 ::: code-group
 
@@ -35,4 +35,4 @@ const html = ref('<p>Deskripsi <strong>mata kuliah</strong>...</p>')
 <UiRichTextEditor v-model="description" placeholder="Tulis deskripsi..." />
 ```
 
-`v-model` berupa HTML (string kosong bila editor kosong). Props: `placeholder`, `disabled`.
+`v-model` is HTML (an empty string when the editor is empty). Props: `placeholder`, `disabled`.

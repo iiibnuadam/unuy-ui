@@ -2,7 +2,7 @@
 
 # Alert Dialog
 
-Dialog konfirmasi yang wajib dijawab. Untuk konfirmasi hapus yang dipanggil dari kode, pakai [`useConfirm`](./confirm-dialog).
+A confirmation dialog that must be answered. For a delete confirmation called from code, use [`useConfirm`](./confirm-dialog).
 
 <Demo center>
 <UiAlertDialog>
@@ -38,12 +38,12 @@ Dialog konfirmasi yang wajib dijawab. Untuk konfirmasi hapus yang dipanggil dari
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@unuy/vue/alert-dialog'
 ```
 
-Komponen: `UiAlertDialog`, `UiAlertDialogAction`, `UiAlertDialogCancel`, `UiAlertDialogContent`, `UiAlertDialogDescription`, `UiAlertDialogFooter`, `UiAlertDialogHeader`, `UiAlertDialogTitle`, `UiAlertDialogTrigger`
+Components: `UiAlertDialog`, `UiAlertDialogAction`, `UiAlertDialogCancel`, `UiAlertDialogContent`, `UiAlertDialogDescription`, `UiAlertDialogFooter`, `UiAlertDialogHeader`, `UiAlertDialogTitle`, `UiAlertDialogTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Alert Dialog](https://www.shadcn-vue.com/docs/components/alert-dialog); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Alert Dialog](https://www.shadcn-vue.com/docs/components/alert-dialog); styles already use the UNU tokens.

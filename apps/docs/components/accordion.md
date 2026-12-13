@@ -2,7 +2,7 @@
 
 # Accordion
 
-Daftar yang bisa dibuka-tutup. Cocok untuk FAQ dan pengaturan yang jarang dipakai.
+A list of sections that open and close. Good for FAQs and settings people rarely change.
 
 <Demo>
 <UiAccordion type="single" collapsible default-value="a" class="w-full max-w-lg">
@@ -30,16 +30,16 @@ Daftar yang bisa dibuka-tutup. Cocok untuk FAQ dan pengaturan yang jarang dipaka
 </UiAccordion>
 ```
 
-`type="multiple"` untuk membuka beberapa item sekaligus.
+`type="multiple"` lets several items stay open at once.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@unuy/vue/accordion'
 ```
 
-Komponen: `UiAccordion`, `UiAccordionContent`, `UiAccordionItem`, `UiAccordionTrigger`
+Components: `UiAccordion`, `UiAccordionContent`, `UiAccordionItem`, `UiAccordionTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Accordion](https://www.shadcn-vue.com/docs/components/accordion); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Accordion](https://www.shadcn-vue.com/docs/components/accordion); styles already use the UNU tokens.

@@ -1,6 +1,6 @@
 # Device
 
-Bingkai desktop/mobile untuk screenshot di landing page.
+Desktop and mobile frames for screenshots on a landing page.
 
 <Demo center>
   <div class="flex w-full flex-wrap items-end justify-center gap-6">
@@ -14,7 +14,7 @@ Bingkai desktop/mobile untuk screenshot di landing page.
 <UiMobileDevice src="/mobile.png" alt="Aplikasi mobile" />
 ```
 
-| Komponen | Props |
+| Component | Props |
 |---|---|
-| `DesktopDevice` | `src`, `alt`, `url` (teks di address bar) |
+| `DesktopDevice` | `src`, `alt`, `url` (text in the address bar) |
 | `MobileDevice` | `src`, `alt` |

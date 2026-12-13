@@ -1,6 +1,6 @@
 # Row Actions
 
-Menu ⋯ per baris tabel. Aksi `destructive` otomatis dipisah dan berwarna merah.
+The ⋯ menu on each table row. `destructive` actions are separated and red.
 
 <script setup>
 import { Eye, Pencil, Trash2 } from '@lucide/vue'
@@ -34,4 +34,4 @@ const actions = (row: Student): RowAction[] => [
 </template>
 ```
 
-Di kolom `DataTable`: `cell: ({ row }) => h(RowActions, { actions: actions(row.original) })`.
+In a `DataTable` column: `cell: ({ row }) => h(RowActions, { actions: actions(row.original) })`.

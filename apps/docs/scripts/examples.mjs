@@ -135,7 +135,7 @@ export function parsePage(name, md) {
 }
 
 /** Rewrites a component page for VitePress: code fences go into <Demo>'s code slot, demos get a story id. */
-export function transformPage(name, md) {
+export function transformPage(name, md, lang = 'en') {
   if (!categoryOf[name]) return md
   const { playground, variants } = parsePage(name, md)
   let n = 0
@@ -146,8 +146,12 @@ export function transformPage(name, md) {
     return `<Demo${attrs} story="${story}">${inner}${slot}\n</Demo>`
   })
   if (playground) {
-    const grid = Object.keys(variants).length ? `## Semua varian\n\nSetiap nilai prop varian \`Ui${playground.component}\`, dirender dari Storybook.\n\n<StorybookEmbed story="${storyId(name, 'Semua Varian')}" canvas />\n\n` : ''
-    const section = grid + `## Playground\n\nCoba semua props \`Ui${playground.component}\` lewat panel **Controls** di bawah (Storybook).\n\n<StorybookEmbed story="${storyId(name, 'Playground')}" />\n\n`
+    const c = `\`Ui${playground.component}\``
+    const t = lang === 'id'
+      ? { all: 'Semua varian', allText: `Setiap nilai prop varian ${c}, dirender dari Storybook.`, play: `Coba semua props ${c} lewat panel **Controls** di bawah (Storybook).` }
+      : { all: 'All variants', allText: `Every value of each ${c} variant prop, rendered from Storybook.`, play: `Try every ${c} prop in the **Controls** panel below (Storybook).` }
+    const grid = Object.keys(variants).length ? `## ${t.all}\n\n${t.allText}\n\n<StorybookEmbed story="${storyId(name, 'Semua Varian')}" canvas />\n\n` : ''
+    const section = grid + `## Playground\n\n${t.play}\n\n<StorybookEmbed story="${storyId(name, 'Playground')}" />\n\n`
     out = /\n## Import\n/.test(out) ? out.replace(/\n## Import\n/, `\n${section}## Import\n`) : `${out.trimEnd()}\n\n${section}`
   }
   return out

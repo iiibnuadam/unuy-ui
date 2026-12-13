@@ -2,7 +2,7 @@
 
 # Empty
 
-Primitif untuk keadaan kosong yang bisa disusun bebas. Versi siap pakai: [`EmptyState`](./empty-state).
+Primitives for an empty state you compose yourself. The ready-made version: [`EmptyState`](./empty-state).
 
 <script setup>
 import { Inbox } from '@lucide/vue'
@@ -38,12 +38,12 @@ import { Inbox } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@unuy/vue/empty'
 ```
 
-Komponen: `UiEmpty`, `UiEmptyContent`, `UiEmptyDescription`, `UiEmptyHeader`, `UiEmptyMedia`, `UiEmptyTitle`
+Components: `UiEmpty`, `UiEmptyContent`, `UiEmptyDescription`, `UiEmptyHeader`, `UiEmptyMedia`, `UiEmptyTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Empty](https://www.shadcn-vue.com/docs/components/empty); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Empty](https://www.shadcn-vue.com/docs/components/empty); styles already use the UNU tokens.

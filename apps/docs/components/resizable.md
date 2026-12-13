@@ -2,7 +2,7 @@
 
 # Resizable
 
-Panel yang ukurannya bisa digeser.
+Panels whose size can be dragged.
 
 <Demo>
 <UiResizablePanelGroup direction="horizontal" class="min-h-40 w-full max-w-lg rounded-lg border">
@@ -22,12 +22,12 @@ Panel yang ukurannya bisa digeser.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@unuy/vue/resizable'
 ```
 
-Komponen: `UiResizableHandle`, `UiResizablePanel`, `UiResizablePanelGroup`
+Components: `UiResizableHandle`, `UiResizablePanel`, `UiResizablePanelGroup`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Resizable](https://www.shadcn-vue.com/docs/components/resizable); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Resizable](https://www.shadcn-vue.com/docs/components/resizable); styles already use the UNU tokens.

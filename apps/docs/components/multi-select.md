@@ -1,6 +1,6 @@
 # Multi Select
 
-Pilihan banyak dengan pencarian; juga dipakai sebagai filter.
+Several picks with search; also used as a filter.
 
 <script setup>
 import { ref } from 'vue'
@@ -21,11 +21,11 @@ const options = [
 <UiMultiSelect v-model="prodi" :options="options" placeholder="Semua Program Studi" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string[]` | — |
 | `options` | `{ value: string, label: string }[]` | — |
 | `placeholder` / `searchPlaceholder` / `emptyText` | `string` | `'Pilih...'` / `'Cari...'` / `'Tidak ada data'` |
 | `disabled` | `boolean` | `false` |
 
-Satu pilihan dengan pencarian: `Combobox`. Tanpa pencarian: `Select`.
+One pick with search: `Combobox`. Without search: `Select`.

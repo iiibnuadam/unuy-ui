@@ -2,7 +2,7 @@
 
 # Chart
 
-Wadah grafik (unovis) yang membaca warna dari token `--chart-1` … `--chart-5`. Butuh peer `@unovis/ts` dan `@unovis/vue`.
+A chart container (unovis) that reads its colors from the `--chart-1` … `--chart-5` tokens. Needs the `@unovis/ts` and `@unovis/vue` peers.
 
 <script setup>
 import { VisAxis, VisGroupedBar, VisXYContainer } from '@unovis/vue'
@@ -42,7 +42,7 @@ const config = { daftar: { label: 'Pendaftar', color: 'var(--chart-1)' } }
 </template>
 ```
 
-Di Nuxt/SSR bungkus grafik dengan `<ClientOnly>` (unovis butuh `window`).
+In Nuxt/SSR wrap charts in `<ClientOnly>` (unovis needs `window`).
 
 ```sh
 pnpm add @unovis/ts @unovis/vue
@@ -50,12 +50,12 @@ pnpm add @unovis/ts @unovis/vue
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ChartContainer } from '@unuy/vue/chart'
 ```
 
-Komponen: `UiChartContainer`, `UiChartLegendContent`, `UiChartTooltipContent`
+Components: `UiChartContainer`, `UiChartLegendContent`, `UiChartTooltipContent`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Chart](https://www.shadcn-vue.com/docs/components/chart); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Chart](https://www.shadcn-vue.com/docs/components/chart); styles already use the UNU tokens.

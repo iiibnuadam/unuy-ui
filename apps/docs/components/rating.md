@@ -1,6 +1,6 @@
 # Rating
 
-Penilaian bintang atau hati. Memakai radio native, jadi bisa dipakai di form dan dengan keyboard (panah kiri/kanan).
+A star or heart rating. It uses native radios, so it works in forms and with the keyboard (left/right arrows).
 
 <script setup>
 import { ref } from 'vue'
@@ -15,7 +15,7 @@ const hearts = ref(4)
     <UiRating v-model="hearts" icon="heart" size="lg" />
     <UiRating :model-value="4" readonly size="sm" />
     <UiRating :model-value="2" :icon="ThumbsUp" :max="3" disabled />
-    <span class="text-muted-foreground text-sm">nilai: {{ stars }}</span>
+    <span class="text-muted-foreground text-sm">value: {{ stars }}</span>
   </div>
 </Demo>
 
@@ -24,13 +24,13 @@ const hearts = ref(4)
 <UiRating :model-value="4.0" readonly size="sm" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `v-model` | `number` (0 = belum dinilai) | `0` |
+| `v-model` | `number` (0 = not rated yet) | `0` |
 | `max` | `number` | `5` |
 | `icon` | `'star' \| 'heart' \| Component` | `'star'` |
 | `size` | `'sm' \| 'default' \| 'lg'` | `'default'` |
 | `readonly` / `disabled` | `boolean` | `false` |
-| `clearable` | `boolean` — klik nilai yang sama untuk reset ke 0 | `false` |
-| `name` | `string` — nama field form | otomatis |
-| `label` | `string` — label aksesibel grup | `'Rating'` |
+| `clearable` | `boolean` — click the same value to reset to 0 | `false` |
+| `name` | `string` — form field name | automatic |
+| `label` | `string` — accessible group label | `'Rating'` |

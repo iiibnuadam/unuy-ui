@@ -2,7 +2,7 @@
 
 # Combobox
 
-Pilih satu dari daftar panjang dengan pencarian. Banyak pilihan: [`MultiSelect`](./multi-select).
+Pick one item from a long list, with search. For several picks: [`MultiSelect`](./multi-select).
 
 <script setup>
 import { ref } from 'vue'
@@ -56,12 +56,12 @@ const options = ['Informatika', 'Sistem Informasi', 'Akuntansi', 'Manajemen', 'F
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Combobox, ComboboxAnchor, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxItemIndicator, ComboboxList, ComboboxTrigger } from '@unuy/vue/combobox'
 ```
 
-Komponen: `UiCombobox`, `UiComboboxAnchor`, `UiComboboxEmpty`, `UiComboboxGroup`, `UiComboboxInput`, `UiComboboxItem`, `UiComboboxItemIndicator`, `UiComboboxList`, `UiComboboxSeparator`, `UiComboboxTrigger`, `UiComboboxViewport`
+Components: `UiCombobox`, `UiComboboxAnchor`, `UiComboboxEmpty`, `UiComboboxGroup`, `UiComboboxInput`, `UiComboboxItem`, `UiComboboxItemIndicator`, `UiComboboxList`, `UiComboboxSeparator`, `UiComboboxTrigger`, `UiComboboxViewport`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Combobox](https://www.shadcn-vue.com/docs/components/combobox); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Combobox](https://www.shadcn-vue.com/docs/components/combobox); styles already use the UNU tokens.

@@ -2,7 +2,7 @@
 
 # Collapsible
 
-Satu bagian yang bisa dibuka-tutup.
+A single section that opens and closes.
 
 <script setup>
 import { ChevronsUpDown } from '@lucide/vue'
@@ -44,12 +44,12 @@ import { ChevronsUpDown } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@unuy/vue/collapsible'
 ```
 
-Komponen: `UiCollapsible`, `UiCollapsibleContent`, `UiCollapsibleTrigger`
+Components: `UiCollapsible`, `UiCollapsibleContent`, `UiCollapsibleTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Collapsible](https://www.shadcn-vue.com/docs/components/collapsible); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Collapsible](https://www.shadcn-vue.com/docs/components/collapsible); styles already use the UNU tokens.

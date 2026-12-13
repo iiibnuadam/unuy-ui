@@ -2,7 +2,7 @@
 
 # Pin Input
 
-Kotak PIN per digit (nilai `number[]` jika `type="number"`). Dipakai di [`OtpForm`](/blocks/auth).
+One box per PIN digit (the value is `number[]` with `type="number"`). Used in [`OtpForm`](/blocks/auth).
 
 <Demo>
 <UiPinInput id="pin" placeholder="○" type="number">
@@ -22,12 +22,12 @@ Kotak PIN per digit (nilai `number[]` jika `type="number"`). Dipakai di [`OtpFor
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { PinInput, PinInputGroup, PinInputSlot } from '@unuy/vue/pin-input'
 ```
 
-Komponen: `UiPinInput`, `UiPinInputGroup`, `UiPinInputSeparator`, `UiPinInputSlot`
+Components: `UiPinInput`, `UiPinInputGroup`, `UiPinInputSeparator`, `UiPinInputSlot`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Pin Input](https://www.shadcn-vue.com/docs/components/pin-input); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Pin Input](https://www.shadcn-vue.com/docs/components/pin-input); styles already use the UNU tokens.

@@ -2,79 +2,79 @@
 import { CircleCheck, Info, TriangleAlert, CircleX } from '@lucide/vue'
 </script>
 
-# Theming & Token
+# Theming & Tokens
 
-Semua warna, radius, dan font UNUY UI adalah CSS variable dari paket `@unuy/tokens`. Nilai di halaman ini dibaca langsung dari `theme.css`, jadi selalu sama dengan paket yang terpasang. Klik swatch untuk menyalin `var(--token)`.
+Every UNUY UI color, radius and font is a CSS variable from the `@unuy/tokens` package. The values on this page are read straight from `theme.css`, so they always match the installed package. Click a swatch to copy `var(--token)`.
 
-## Cara kerja
+## How it works
 
-Token mengalir lewat tiga lapis. Komponen hanya memakai lapis ketiga, jadi cukup ubah lapis pertama untuk mengganti tema.
+Tokens flow through three layers. Components only use the third, so changing the first is enough to change the theme.
 
-| Lapis | Contoh | Di mana |
+| Layer | Example | Where |
 |---|---|---|
-| 1. CSS variable | `--primary: var(--unu-700)` | `:root` (light) dan `.dark` (dark) di `@unuy/tokens` |
-| 2. Tema Tailwind | `--color-primary: var(--primary)` | `@theme inline` di file yang sama |
-| 3. Utility | `bg-primary`, `text-primary-foreground`, `ring-ring` | Class di komponen dan halaman Anda |
+| 1. CSS variable | `--primary: var(--unu-700)` | `:root` (light) and `.dark` (dark) in `@unuy/tokens` |
+| 2. Tailwind theme | `--color-primary: var(--primary)` | `@theme inline` in the same file |
+| 3. Utility | `bg-primary`, `text-primary-foreground`, `ring-ring` | Classes in components and your pages |
 
 ```css
 /* app.css */
 @import "tailwindcss";
-@import "@unuy/vue/style.css"; /* sudah memuat @unuy/tokens */
+@import "@unuy/vue/style.css"; /* already loads @unuy/tokens */
 ```
 
-Proyek tanpa komponen Vue (mis. React, HTML biasa) cukup `@import "@unuy/tokens";` setelah Tailwind.
+Projects without the Vue components (e.g. React, plain HTML) just add `@import "@unuy/tokens";` after Tailwind.
 
-## Palet brand
+## Brand palette
 
-### Hijau UNU
+### UNU green
 
-Skala `unu-50` … `unu-950` sama dengan `green` Tailwind (sesuai Figma UNU DS). **700** adalah warna primary. Angka di swatch = kontras terbaik terhadap teks putih atau hitam.
+The `unu-50` … `unu-950` scale equals Tailwind's `green` (as in the UNU DS Figma). **700** is the primary color. The number on each swatch is the best contrast against white or black text.
 
 <ColorScale :tokens="[{ name: 'unu-50' }, { name: 'unu-100' }, { name: 'unu-200' }, { name: 'unu-300' }, { name: 'unu-400' }, { name: 'unu-500' }, { name: 'unu-600' }, { name: 'unu-700', note: 'primary' }, { name: 'unu-800' }, { name: 'unu-900' }, { name: 'unu-950' }]" />
 
-Pakai untuk ilustrasi, gradien banner, dan latar lembut (`bg-unu-50`). Untuk tombol, link, dan status, pakai token semantik di bawah.
+Use it for illustrations, banner gradients and soft backgrounds (`bg-unu-50`). For buttons, links and status, use the semantic tokens below.
 
-### Aksen emas
+### Gold accent
 
-<ColorScale compact :tokens="[{ name: 'gold', note: 'text-gold, ikon aksen' }, { name: 'gold-light', note: 'garis dan ornamen' }, { name: 'gold-dark', note: 'Button variant gold' }, { name: 'straw', note: 'border-straw' }, { name: 'cream', note: 'bg-cream, section hangat' }]" />
+<ColorScale compact :tokens="[{ name: 'gold', note: 'text-gold, accent icons' }, { name: 'gold-light', note: 'lines and ornaments' }, { name: 'gold-dark', note: 'Button variant gold' }, { name: 'straw', note: 'border-straw' }, { name: 'cream', note: 'bg-cream, warm sections' }]" />
 
-### Palet landing / kampus
+### Landing / campus palette
 
-Untuk situs publik (PMB, web UNU, ortu asuh). Jangan dipakai di aplikasi admin.
+For public sites (PMB, the UNU website, ortu asuh). Not for admin apps.
 
-<ColorScale compact :tokens="[{ name: 'ink', note: 'bg-ink, section gelap' }, { name: 'ink-light', note: 'kartu di section gelap' }, { name: 'landing', note: 'bg-landing, hijau-hitam' }]" />
+<ColorScale compact :tokens="[{ name: 'ink', note: 'bg-ink, dark sections' }, { name: 'ink-light', note: 'cards on dark sections' }, { name: 'landing', note: 'bg-landing, green-black' }]" />
 
-## Warna semantik
+## Semantic colors
 
-Setiap token latar punya pasangan `-foreground` untuk teks di atasnya. Tabel menunjukkan nilai light dan dark, rasio kontras teks, dan nilai WCAG (AA = minimal 4.5 untuk teks biasa).
+Every background token has a `-foreground` partner for the text on top of it. The tables show the light and dark values, the text contrast ratio and the WCAG grade (AA = at least 4.5 for normal text).
 
-### Permukaan
+### Surfaces
 
 <SemanticTokens :rows="[
-  { bg: 'background', fg: 'foreground', use: 'Latar halaman dan teks utama' },
-  { bg: 'card', fg: 'card-foreground', use: 'Kartu, panel, tabel' },
-  { bg: 'popover', fg: 'popover-foreground', use: 'Dropdown, popover, dialog' },
-  { bg: 'muted', fg: 'muted-foreground', use: 'Latar sekunder, header tabel, teks bantu', utility: 'bg-muted · text-muted-foreground' },
+  { bg: 'background', fg: 'foreground', use: 'Page background and body text' },
+  { bg: 'card', fg: 'card-foreground', use: 'Cards, panels, tables' },
+  { bg: 'popover', fg: 'popover-foreground', use: 'Dropdowns, popovers, dialogs' },
+  { bg: 'muted', fg: 'muted-foreground', use: 'Secondary background, table headers, helper text', utility: 'bg-muted · text-muted-foreground' },
 ]" />
 
-### Aksi
+### Actions
 
 <SemanticTokens :rows="[
-  { bg: 'primary', fg: 'primary-foreground', use: 'Tombol utama, menu aktif, link' },
-  { bg: 'secondary', fg: 'secondary-foreground', use: 'Tombol sekunder, chip' },
-  { bg: 'accent', fg: 'accent-foreground', use: 'Hover dan highlight lembut' },
-  { bg: 'destructive', fg: 'destructive-foreground', use: 'Hapus, error' },
+  { bg: 'primary', fg: 'primary-foreground', use: 'Primary buttons, active menu, links' },
+  { bg: 'secondary', fg: 'secondary-foreground', use: 'Secondary buttons, chips' },
+  { bg: 'accent', fg: 'accent-foreground', use: 'Hover and soft highlight' },
+  { bg: 'destructive', fg: 'destructive-foreground', use: 'Delete, error' },
 ]" />
 
 ### Status
 
 <SemanticTokens :rows="[
-  { bg: 'success', fg: 'success-foreground', use: 'Berhasil, aktif, lunas' },
-  { bg: 'warning', fg: 'warning-foreground', use: 'Menunggu, perlu perhatian' },
-  { bg: 'info', fg: 'info-foreground', use: 'Informasi, tautan netral' },
+  { bg: 'success', fg: 'success-foreground', use: 'Success, active, paid' },
+  { bg: 'warning', fg: 'warning-foreground', use: 'Pending, needs attention' },
+  { bg: 'info', fg: 'info-foreground', use: 'Information, neutral links' },
 ]" />
 
-Untuk pill dan latar status, pakai versi transparan (`bg-success/15 text-success`) atau langsung komponennya:
+For status pills and backgrounds, use the transparent version (`bg-success/15 text-success`) or the components directly:
 
 <Demo center>
   <div class="flex w-full flex-col gap-4">
@@ -101,60 +101,60 @@ Untuk pill dan latar status, pakai versi transparan (`bg-success/15 text-success
 <span class="bg-success/15 text-success rounded-md px-2 py-0.5 text-xs font-semibold">Lunas</span>
 ```
 
-### Garis dan fokus
+### Lines and focus
 
 <SemanticTokens :rows="[
-  { bg: 'border', use: 'Semua garis: kartu, tabel, separator', utility: 'border-border (default)' },
-  { bg: 'input', use: 'Border input, select, checkbox', utility: 'border-input' },
-  { bg: 'ring', use: 'Focus ring keyboard', utility: 'ring-ring · outline-ring/50' },
+  { bg: 'border', use: 'Every line: cards, tables, separators', utility: 'border-border (default)' },
+  { bg: 'input', use: 'Input, select, checkbox borders', utility: 'border-input' },
+  { bg: 'ring', use: 'Keyboard focus ring', utility: 'ring-ring · outline-ring/50' },
 ]" />
 
 ### Sidebar
 
 <SemanticTokens :rows="[
-  { bg: 'sidebar', fg: 'sidebar-foreground', use: 'Latar dan teks sidebar' },
-  { bg: 'sidebar-primary', fg: 'sidebar-primary-foreground', use: 'Logo dan item utama' },
-  { bg: 'sidebar-accent', fg: 'sidebar-accent-foreground', use: 'Item menu aktif dan hover' },
-  { bg: 'sidebar-border', use: 'Garis sidebar', utility: 'border-sidebar-border' },
+  { bg: 'sidebar', fg: 'sidebar-foreground', use: 'Sidebar background and text' },
+  { bg: 'sidebar-primary', fg: 'sidebar-primary-foreground', use: 'Logo and main items' },
+  { bg: 'sidebar-accent', fg: 'sidebar-accent-foreground', use: 'Active and hovered menu items' },
+  { bg: 'sidebar-border', use: 'Sidebar lines', utility: 'border-sidebar-border' },
 ]" />
 
 ### Chart
 
-Urutan seri untuk `UiChart` dan grafik lain (`--chart-1` … `--chart-5`, utility `fill-chart-1`, `bg-chart-1`).
+Series order for `UiChart` and other charts (`--chart-1` … `--chart-5`, utilities `fill-chart-1`, `bg-chart-1`).
 
 <ColorScale compact :tokens="[{ name: 'chart-1' }, { name: 'chart-2' }, { name: 'chart-3' }, { name: 'chart-4' }, { name: 'chart-5' }]" />
 
 ## Radius
 
-Satu variable `--radius` (default `0.5rem` = 8px) menjadi `rounded-lg`; ukuran lain diturunkan darinya. Mengubah `--radius` mengubah semua sudut secara proporsional.
+One variable, `--radius` (default `0.5rem` = 8px), becomes `rounded-lg`; the other sizes derive from it. Changing `--radius` changes every corner proportionally.
 
 <RadiusScale />
 
-| Utility | Dipakai di |
+| Utility | Used on |
 |---|---|
-| `rounded-md` | Input, tombol kecil, badge |
-| `rounded-lg` | Tombol, dropdown, alert |
-| `rounded-xl` | Kartu, dialog, tabel |
-| `rounded-full` | Avatar, pill, switch |
+| `rounded-md` | Inputs, small buttons, badges |
+| `rounded-lg` | Buttons, dropdowns, alerts |
+| `rounded-xl` | Cards, dialogs, tables |
+| `rounded-full` | Avatars, pills, switches |
 
-## Tipografi
+## Typography
 
-| Token | Utility | Font | Untuk |
+| Token | Utility | Font | For |
 |---|---|---|---|
-| `--font-sans` | `font-sans` (default body) | Inter, system-ui | Semua UI |
-| `--font-heading` | `font-heading` | sama dengan sans | Judul (override lewat `@theme`) |
-| `--font-mono` | `font-mono` | JetBrains Mono | Kode, NIM, angka tabel |
-| `--font-display` | `font-display` | Philosopher | Hero landing / kampus saja |
+| `--font-sans` | `font-sans` (default body) | Inter, system-ui | All UI |
+| `--font-heading` | `font-heading` | same as sans | Headings (override through `@theme`) |
+| `--font-mono` | `font-mono` | JetBrains Mono | Code, student IDs, table numbers |
+| `--font-display` | `font-display` | Philosopher | Landing / campus heroes only |
 
-Font tidak ikut dibundel: muat sendiri (Google Fonts atau `@fontsource`). Tanpa itu, fallback `system-ui` yang dipakai.
+Fonts are not bundled: load them yourself (Google Fonts or `@fontsource`). Without them, the `system-ui` fallback is used.
 
 <Demo>
   <div class="w-full space-y-3">
     <p class="font-display text-3xl font-bold">Kampus NU di Yogyakarta</p>
-    <p class="text-2xl font-semibold">text-2xl · Judul halaman</p>
-    <p class="text-lg font-semibold">text-lg · Judul kartu</p>
-    <p class="text-sm">text-sm · Teks body default di aplikasi (14px)</p>
-    <p class="text-muted-foreground text-xs">text-xs · Label, hint, metadata</p>
+    <p class="text-2xl font-semibold">text-2xl · Page title</p>
+    <p class="text-lg font-semibold">text-lg · Card title</p>
+    <p class="text-sm">text-sm · Default body text in apps (14px)</p>
+    <p class="text-muted-foreground text-xs">text-xs · Labels, hints, metadata</p>
     <p class="font-mono text-sm">font-mono · 23.11.0412 · Rp3.200.000</p>
   </div>
 </Demo>
@@ -162,12 +162,12 @@ Font tidak ikut dibundel: muat sendiri (Google Fonts atau `@fontsource`). Tanpa 
 ```html
 <h1 class="text-2xl font-semibold">Data Mahasiswa</h1>
 <p class="text-muted-foreground text-sm">4.218 mahasiswa aktif</p>
-<h1 class="font-display text-5xl">Kampus NU di Yogyakarta</h1> <!-- landing saja -->
+<h1 class="font-display text-5xl">Kampus NU di Yogyakarta</h1> <!-- landing only -->
 ```
 
 ## Dark mode
 
-Semua token punya nilai dark di `.dark`. Tambahkan class `dark` di `<html>`; komponen ikut tanpa perubahan. Toggle tema di kanan atas docs ini untuk melihatnya.
+Every token has a dark value in `.dark`. Add the `dark` class to `<html>` and components follow without changes. Toggle the theme at the top right of these docs to see it.
 
 ::: code-group
 
@@ -175,58 +175,58 @@ Semua token punya nilai dark di `.dark`. Tambahkan class `dark` di `<html>`; kom
 // pnpm add -D @nuxtjs/color-mode
 export default defineNuxtConfig({
   modules: ['@unuy/vue/nuxt', '@nuxtjs/color-mode'],
-  colorMode: { classSuffix: '' }, // class "dark", bukan "dark-mode"
+  colorMode: { classSuffix: '' }, // class "dark", not "dark-mode"
 })
-// di komponen: useColorMode().preference = 'dark'
+// in a component: useColorMode().preference = 'dark'
 ```
 
 ```ts [Vue]
 import { useDark, useToggle } from '@vueuse/core'
 
-const isDark = useDark()          // menyimpan pilihan di localStorage
+const isDark = useDark()          // stores the choice in localStorage
 const toggleDark = useToggle(isDark)
 ```
 
 :::
 
-Utility `dark:` juga tersedia untuk kasus khusus: `class="bg-unu-50 dark:bg-unu-950"`.
+`dark:` utilities are there for special cases too: `class="bg-unu-50 dark:bg-unu-950"`.
 
-## Coba tema
+## Try a theme
 
-Pilih primary dan radius, lihat hasilnya di komponen asli, lalu salin CSS-nya ke proyek.
+Pick a primary and a radius, see the result on real components, then copy the CSS into your project.
 
 <ThemePlayground />
 
-## Override per proyek
+## Per-project overrides
 
-Ubah token, jangan class komponen. Taruh setelah import style:
+Change tokens, not component classes. Put this after the style import:
 
 ```css
 @import "tailwindcss";
 @import "@unuy/vue/style.css";
 
 :root {
-  --radius: 0.375rem;            /* sudut lebih tegas */
-  --primary: var(--unu-800);     /* hijau lebih gelap */
+  --radius: 0.375rem;            /* sharper corners */
+  --primary: var(--unu-800);     /* darker green */
   --ring: var(--unu-800);
 }
 .dark {
   --primary: var(--unu-500);
 }
 
-/* Font ada di tema Tailwind, jadi override lewat @theme (bukan :root) */
+/* Fonts live in the Tailwind theme, so override them with @theme (not :root) */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 ```
 
-Untuk satu bagian halaman saja, set variable di elemen pembungkus: `<section style="--primary: var(--unu-900)">`.
+For one part of a page only, set the variable on a wrapper element: `<section style="--primary: var(--unu-900)">`.
 
-## Aturan
+## Rules
 
-- Pakai token semantik (`bg-primary`, `text-muted-foreground`), bukan warna mentah (`bg-green-700`, `#15803d`), supaya dark mode dan override tetap jalan.
-- Status selalu lewat `success` / `warning` / `info` / `destructive`; jangan menambah warna brand baru (ungu, oranye, pink).
-- Teks di atas warna memakai pasangan `-foreground`-nya.
-- Emas dan palet landing hanya untuk situs publik, bukan aplikasi admin.
+- Use semantic tokens (`bg-primary`, `text-muted-foreground`), not raw colors (`bg-green-700`, `#15803d`), so dark mode and overrides keep working.
+- Status always goes through `success` / `warning` / `info` / `destructive`; don't add new brand colors (purple, orange, pink).
+- Text on a color uses its `-foreground` partner.
+- Gold and the landing palette are for public sites only, not admin apps.
 
-Semua nilai: [`packages/tokens/theme.css`](https://github.com/iiibnuadam/unuy-ui/blob/main/packages/tokens/theme.css). Aturan desain lengkap: [Foundations](/foundations/design-rules).
+All values: [`packages/tokens/theme.css`](https://github.com/iiibnuadam/unuy-ui/blob/main/packages/tokens/theme.css). The full design rules: [Foundations](/foundations/design-rules).

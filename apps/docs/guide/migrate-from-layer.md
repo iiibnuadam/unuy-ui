@@ -1,56 +1,56 @@
-# Migrasi dari unu-design-system (Nuxt layer)
+# Migrate from unu-design-system (Nuxt layer)
 
-Project lama (mis. oba-fe) memakai:
+Older projects (e.g. oba-fe) use:
 
 ```ts
 extends: [['gitlab:transformasidigitalunuy/unu-design-system', { install: false, auth: process.env.GITLAB_PERSONAL_ACCESS_TOKEN }]]
 ```
 
-## Langkah
+## Steps
 
-1. **Kunci versi lama dulu** supaya tidak ikut berubah: tambahkan tag/branch di URL layer (`…/unu-design-system#v1`).
-2. Install paket baru dan hapus `extends` layer:
+1. **Pin the old version first** so it stops changing under you: add a tag/branch to the layer URL (`…/unu-design-system#v1`).
+2. Install the new package and remove the layer `extends`:
    ```bash
    pnpm add @unuy/vue @lucide/vue
    ```
    ```ts
    export default defineNuxtConfig({
-     modules: ['@unuy/vue/nuxt'],   // prefix Ui tetap sama
+     modules: ['@unuy/vue/nuxt'],   // same Ui prefix
    })
    ```
-3. CSS: ganti import tailwind.css layer dengan
+3. CSS: replace the layer's tailwind.css import with
    ```css
    @import "tailwindcss";
    @import "@unuy/vue/style.css";
    ```
-4. Hapus konfigurasi `components: [{ path: 'node_modules/.c12/…', prefix: 'Ui' }]` — module sudah mendaftarkan semuanya.
-5. Ganti pemakaian yang berubah (tabel di bawah). Cari dengan `grep -rn "variant=\"unu\"\|isLoading\|lucide-vue-next" app components pages`.
+4. Remove the `components: [{ path: 'node_modules/.c12/…', prefix: 'Ui' }]` config; the module registers everything.
+5. Update the usages that changed (table below). Find them with `grep -rn "variant=\"unu\"\|isLoading\|lucide-vue-next" app components pages`.
 
-## Perubahan API
+## API changes
 
-| Lama | Baru |
+| Old | New |
 |---|---|
-| `<UiButton variant="unu">` | `<UiButton>` (primary sudah hijau UNU) |
-| `<UiBadge variant="unu">` | `<UiBadge>` atau `variant="success"` |
+| `<UiButton variant="unu">` | `<UiButton>` (primary is already UNU green) |
+| `<UiBadge variant="unu">` | `<UiBadge>` or `variant="success"` |
 | `<UiButton :is-loading="x">` | `<UiButton :loading="x">` |
-| `lucide-vue-next` | `@lucide/vue` (nama ikon sama) |
-| `bg-unu-700`, `text-unu-600` | `bg-primary`, `text-primary` (skala `unu-*` tetap ada untuk kebutuhan khusus) |
-| `<UiDialog title subtitle>` (props custom) | `<UiDialog>` + `<UiDialogContent>` + `<UiDialogHeader>` (API shadcn-vue) |
-| `<UiTooltip text="…">` (props custom) | `<UiTooltip>` + `<UiTooltipTrigger>` + `<UiTooltipContent>` |
-| `<UiCalendarMonthYearPicker>` | `<UiCalendar layout="month-and-year">` atau `<UiDatePicker>` |
-| `<UiSonner>` | `<UiToaster>`; `import { toast } from 'vue-sonner'` (atau auto-import `toast`) |
-| `<UiLoadingContent>`, `TableWrapper`/`TableContent`/`TableSkeleton`/`PaginationWrapper`/`TotalDataResult` (komponen lokal) | `<UiDataTable>` |
+| `lucide-vue-next` | `@lucide/vue` (same icon names) |
+| `bg-unu-700`, `text-unu-600` | `bg-primary`, `text-primary` (the `unu-*` scale is still there for special cases) |
+| `<UiDialog title subtitle>` (custom props) | `<UiDialog>` + `<UiDialogContent>` + `<UiDialogHeader>` (shadcn-vue API) |
+| `<UiTooltip text="…">` (custom props) | `<UiTooltip>` + `<UiTooltipTrigger>` + `<UiTooltipContent>` |
+| `<UiCalendarMonthYearPicker>` | `<UiCalendar layout="month-and-year">` or `<UiDatePicker>` |
+| `<UiSonner>` | `<UiToaster>`; `import { toast } from 'vue-sonner'` (or the auto-imported `toast`) |
+| `<UiLoadingContent>`, `TableWrapper`/`TableContent`/`TableSkeleton`/`PaginationWrapper`/`TotalDataResult` (local components) | `<UiDataTable>` |
 | `BaseNotFound` / `BaseSearchNotFound` | `<UiEmptyState variant="empty">` / `variant="search"` |
 | `ActionTable` | `<UiRowActions>` |
-| `HeaderDetail` lokal | `<UiHeaderDetail>` |
+| local `HeaderDetail` | `<UiHeaderDetail>` |
 | `AppDialogProvider` / `ConfirmModals` | `<UiConfirmDialogProvider>` + `useConfirm()` |
-| `DatePicker` lokal | `<UiDatePicker>` |
+| local `DatePicker` | `<UiDatePicker>` |
 | `CustomFile`, `FileUploadDropzone` | `<UiFileUpload>` |
-| `ChatWidget` lokal | `<UiChatWidget>` |
+| local `ChatWidget` | `<UiChatWidget>` |
 
-## siakad-fe (komponen hasil copy shadcn-vue)
+## siakad-fe (copied shadcn-vue components)
 
-1. Install paket + module seperti di atas.
-2. Ganti `import { Button } from '@/components/ui/button'` → hapus import, pakai `<UiButton>` (atau `import { Button } from '@unuy/vue/button'` kalau tidak mau auto-import).
-3. Hapus `app/components/ui/` setelah semua import diganti.
-4. Ganti `docs/unu-design-system.md` dengan `AGENTS.md` dari starter.
+1. Install the package + module as above.
+2. For `import { Button } from '@/components/ui/button'`: drop the import and use `<UiButton>` (or `import { Button } from '@unuy/vue/button'` if you don't want auto-import).
+3. Delete `app/components/ui/` once every import is replaced.
+4. Replace `docs/unu-design-system.md` with the starter's `AGENTS.md`.

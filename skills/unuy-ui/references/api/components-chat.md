@@ -6,7 +6,7 @@
 
 # Bubble
 
-Gelembung chat. Varian: `default`, `secondary`, `muted`, `tinted`, `outline`, `ghost`, `destructive`.
+A chat bubble. Variants: `default`, `secondary`, `muted`, `tinted`, `outline`, `ghost`, `destructive`.
 
 ```vue
 <UiBubbleGroup class="w-full max-w-md">
@@ -16,25 +16,25 @@ Gelembung chat. Varian: `default`, `secondary`, `muted`, `tinted`, `outline`, `g
 </UiBubbleGroup>
 ```
 
-Widget chat siap pakai: [`ChatWidget`](./chat-widget).
+A ready-made chat widget: [`ChatWidget`](./chat-widget).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Bubble, BubbleContent, BubbleGroup } from '@unuy/vue/bubble'
 ```
 
-Komponen: `UiBubble`, `UiBubbleContent`, `UiBubbleGroup`, `UiBubbleReactions`
+Components: `UiBubble`, `UiBubbleContent`, `UiBubbleGroup`, `UiBubbleReactions`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Bubble](https://www.shadcn-vue.com/docs/components/bubble); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Bubble](https://www.shadcn-vue.com/docs/components/bubble); styles already use the UNU tokens.
 
 ---
 
 ## Chat Widget
 
-Tombol chat mengambang + panel percakapan. Kirim pesan ke backend/AI Anda lewat event `send`.
+A floating chat button plus a conversation panel. Send messages to your backend/AI through the `send` event.
 
 ```vue
 
@@ -46,12 +46,12 @@ Tombol chat mengambang + panel percakapan. Kirim pesan ke backend/AI Anda lewat 
 | Prop | Default |
 |---|---|
 | `messages` | `{ id, role: 'user' \| 'assistant', content }[]` |
-| `loading` | `false` — indikator "Mengetik..." |
-| `title` / `subtitle` / `placeholder` | teks bawaan |
-| `inline` | `false` — render panel langsung tanpa tombol mengambang |
+| `loading` | `false` — "Mengetik..." (typing) indicator |
+| `title` / `subtitle` / `placeholder` | built-in text |
+| `inline` | `false` — render the panel directly, without the floating button |
 | `v-model:open` | `false` |
 
-Slot `message` untuk render markdown/kode; slot `empty` untuk saran pertanyaan. Untuk UI chat penuh, gunakan juga primitive `Message`, `Bubble`, `Attachment`, `MessageScroller`, `Trace` dari shadcn-vue.
+Slot `message` renders markdown/code; slot `empty` shows suggested questions. For a full chat UI, also use the `Message`, `Bubble`, `Attachment`, `MessageScroller` and `Trace` primitives.
 
 ---
 
@@ -59,7 +59,7 @@ Slot `message` untuk render markdown/kode; slot `empty` untuk saran pertanyaan. 
 
 # Message
 
-Pesan chat lengkap dengan avatar, header, isi, dan footer. Isi biasanya `Bubble`.
+A full chat message with avatar, header, body and footer. The body is usually a `Bubble`.
 
 ```vue
 <UiMessageGroup class="w-full max-w-md">
@@ -82,15 +82,15 @@ Pesan chat lengkap dengan avatar, header, isi, dan footer. Isi biasanya `Bubble`
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from '@unuy/vue/message'
 ```
 
-Komponen: `UiMessage`, `UiMessageAvatar`, `UiMessageContent`, `UiMessageFooter`, `UiMessageGroup`, `UiMessageHeader`
+Components: `UiMessage`, `UiMessageAvatar`, `UiMessageContent`, `UiMessageFooter`, `UiMessageGroup`, `UiMessageHeader`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Message](https://www.shadcn-vue.com/docs/components/message); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Message](https://www.shadcn-vue.com/docs/components/message); styles already use the UNU tokens.
 
 ---
 
@@ -98,7 +98,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Message](https://www.
 
 # Message Scroller
 
-Area pesan yang otomatis menempel ke bawah saat pesan baru masuk, dengan tombol "ke pesan terbaru". Dipakai oleh [`ChatWidget`](./chat-widget).
+A message area that sticks to the bottom as new messages arrive, with a "jump to latest" button. Used by [`ChatWidget`](./chat-widget).
 
 ```vue
 
@@ -122,12 +122,12 @@ Area pesan yang otomatis menempel ke bawah saat pesan baru masuk, dengan tombol 
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from '@unuy/vue/message-scroller'
 ```
 
-Komponen: `UiMessageScroller`, `UiMessageScrollerButton`, `UiMessageScrollerContent`, `UiMessageScrollerItem`, `UiMessageScrollerProvider`, `UiMessageScrollerViewport` · composable: `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`
+Components: `UiMessageScroller`, `UiMessageScrollerButton`, `UiMessageScrollerContent`, `UiMessageScrollerItem`, `UiMessageScrollerProvider`, `UiMessageScrollerViewport` · composable: `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Message Scroller](https://www.shadcn-vue.com/docs/components/message-scroller); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Message Scroller](https://www.shadcn-vue.com/docs/components/message-scroller); styles already use the UNU tokens.

@@ -2,7 +2,7 @@
 
 # Scroll Area
 
-Area scroll dengan scrollbar yang konsisten di semua browser.
+A scroll area with the same scrollbar in every browser.
 
 <Demo>
 <UiScrollArea class="h-48 w-56 rounded-md border">
@@ -24,12 +24,12 @@ Area scroll dengan scrollbar yang konsisten di semua browser.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ScrollArea } from '@unuy/vue/scroll-area'
 ```
 
-Komponen: `UiScrollArea`, `UiScrollBar`
+Components: `UiScrollArea`, `UiScrollBar`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area); styles already use the UNU tokens.

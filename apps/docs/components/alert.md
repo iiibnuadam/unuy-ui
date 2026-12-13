@@ -21,7 +21,7 @@ import { CircleCheck, Info, TriangleAlert, CircleX } from '@lucide/vue'
 </UiAlert>
 ```
 
-## Solid, outline, pill, tutup, aksi
+## Solid, outline, pill, dismiss, actions
 
 <Demo>
   <div class="grid w-full gap-3">
@@ -41,13 +41,13 @@ import { CircleCheck, Info, TriangleAlert, CircleX } from '@lucide/vue'
 <UiAlert variant="success" appearance="solid" shape="pill"><UiAlertTitle>Tersimpan</UiAlertTitle></UiAlert>
 ```
 
-| Prop | Nilai | Default |
+| Prop | Values | Default |
 |---|---|---|
 | `variant` | `'default' \| 'success' \| 'warning' \| 'info' \| 'destructive'` | `'default'` |
-| `appearance` | `'soft'` (latar tipis) \| `'solid'` (penuh) \| `'outline'` (putih, ikon berwarna) | `'soft'` |
+| `appearance` | `'soft'` (light background) \| `'solid'` (filled) \| `'outline'` (white, colored icon) | `'soft'` |
 | `shape` | `'rounded' \| 'pill'` | `'rounded'` |
-| `dismissible` | `boolean` — tombol tutup, emit `dismiss` | `false` |
+| `dismissible` | `boolean` — close button, emits `dismiss` | `false` |
 | `v-model:open` | `boolean` | `true` |
 | `dismissLabel` | `string` | `'Tutup'` |
 
-Slot `actions`: tautan/tombol di bawah deskripsi.
+Slot `actions`: links/buttons under the description.

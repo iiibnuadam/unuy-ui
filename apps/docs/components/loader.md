@@ -1,6 +1,6 @@
 # Loader
 
-Layar tunggu untuk proses yang harus ditunggu user: login SSO, pindah modul/peran, impor besar. Untuk tombol pakai `loading` di `Button`, untuk isi halaman pakai `Skeleton`.
+A waiting screen for work the user has to wait for: SSO login, switching module/role, a big import. For buttons use the `loading` prop of `Button`; for page content use `Skeleton`.
 
 <script setup>
 import { useLoader } from '@unuy/vue'
@@ -22,44 +22,44 @@ function demo() {
 </Demo>
 
 ```vue
-<!-- Di dalam halaman / kartu -->
+<!-- Inside a page / card -->
 <UiLoader title="Memproses Login Google" description="Menghubungkan akun Google Anda dengan sistem..." />
 <UiLoader variant="illustration" description="Mohon tunggu terlebih dahulu..." />
 
-<!-- Halaman callback SSO: layar penuh -->
+<!-- SSO callback page: full screen -->
 <UiLoader fullscreen title="Menyiapkan Sesi" />
 ```
 
-## Loader global
+## Global loader
 
-Pasang `LoaderProvider` sekali di `app.vue` (starter sudah memasangnya), lalu panggil dari mana saja:
+Mount `LoaderProvider` once in `app.vue` (the starters already do), then call it from anywhere:
 
 ```ts
 const loader = useLoader()
 
-// otomatis tampil lalu hilang, juga kalau gagal
+// shows, then hides, also when it fails
 await loader.wrap(() => authService.switchRole(role), { title: 'Menyiapkan Sesi' })
 
-// atau manual
+// or by hand
 loader.show('Mengimpor data')
 try { await importFile(file) }
 finally { loader.hide() }
 ```
 
-Panggilan bertumpuk aman: loader baru hilang setelah `hide()` terakhir.
+Nested calls are safe: the loader hides only after the last `hide()`.
 
 ## Props
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `variant` | `'logo'` (emblem UNU dalam cincin berputar + bar) · `'illustration'` (gambar `tasks`) | `'logo'` |
+| `variant` | `'logo'` (UNU emblem in a spinning ring + bar) · `'illustration'` (the `tasks` picture) | `'logo'` |
 | `title` | `string` | `'Mohon Tunggu'` |
 | `description` | `string` | — |
-| `fullscreen` | `boolean` — menutup seluruh layar | `false` |
-| `logoSrc` | `string` — logo lain di tengah cincin | emblem UNU |
-| slot default | tombol, mis. "Batal" | — |
+| `fullscreen` | `boolean` — covers the whole screen | `false` |
+| `logoSrc` | `string` — another logo inside the ring | UNU emblem |
+| default slot | buttons, e.g. "Batal" (cancel) | — |
 
-`LoaderProvider` menerima `variant`. `useLoader()` mengembalikan `show(title | { title, description })`, `hide()`, `wrap(fn, options)`.
+`LoaderProvider` takes `variant`. `useLoader()` returns `show(title | { title, description })`, `hide()`, `wrap(fn, options)`.
 
 ## Import
 

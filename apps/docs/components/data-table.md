@@ -1,6 +1,6 @@
 # Data Table
 
-Tabel TanStack dengan semua state halaman data: skeleton saat loading, error + "Coba lagi", empty state vs pencarian tidak ditemukan, total data, pagination, dan sorting.
+A TanStack table with every state a data page needs: a skeleton while loading, an error + "Try again", empty state vs nothing found for a search, the record count, pagination and sorting. Empty states show the standard illustrations.
 
 <script setup>
 import { h, ref, computed } from 'vue'
@@ -46,9 +46,9 @@ const columns = [
   </div>
 </Demo>
 
-## Freeze kolom, pilih baris, tinggi tetap
+## Frozen columns, row selection, fixed height
 
-Geser tabel ke samping: kolom NIM dan Nama tetap di kiri, kolom aksi tetap di kanan. Header tetap terlihat saat scroll ke bawah (`max-height`).
+Scroll the table sideways: the NIM and Name columns stay on the left and the action column stays on the right. The header stays visible while scrolling down (`max-height`).
 
 <Demo>
   <div class="w-full space-y-3">
@@ -85,11 +85,11 @@ Geser tabel ke samping: kolom NIM dan Nama tetap di kiri, kolom aksi tetap di ka
 />
 ```
 
-- `pin.left` / `pin.right`: id kolom (`accessorKey` atau `id`). Beri `size` di kolom yang di-freeze agar posisinya pas: `{ accessorKey: 'nim', header: 'NIM', size: 110 }`.
-- `selectable` menambah kolom checkbox di paling kiri (otomatis ikut freeze). Ambil baris terpilih: `rows.filter(r => selection.value[r.nim])`.
-- `dense` untuk baris rapat, `striped` untuk baris belang.
+- `pin.left` / `pin.right`: column ids (`accessorKey` or `id`). Give frozen columns a `size` so they line up: `{ accessorKey: 'nim', header: 'NIM', size: 110 }`.
+- `selectable` adds a checkbox column on the far left (frozen automatically). Get the selected rows with `rows.filter(r => selection.value[r.nim])`.
+- `dense` for tight rows, `striped` for zebra rows.
 
-## Client-side (data kecil)
+## Client-side (small data)
 
 ```vue
 <script setup lang="ts">
@@ -111,7 +111,7 @@ const columns: ColumnDef<Student>[] = [
 </template>
 ```
 
-## Server-side (paginasi dari API)
+## Server-side (pagination from the API)
 
 ```vue
 <script setup lang="ts">
@@ -142,30 +142,30 @@ const { data, pending, error, refresh } = await useFetch('/api/students', {
 
 ## Props
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `columns` | `ColumnDef<T>[]` (TanStack) | — |
 | `data` | `T[]` | — |
 | `loading` | `boolean` | `false` |
-| `error` | `string \| null` — tampilkan error + tombol retry (emit `retry`) | — |
-| `manual` | `boolean` — paginasi & sorting di server | `false` |
-| `total` | `number` — wajib saat `manual` | — |
+| `error` | `string \| null` — shows the error + a retry button (emits `retry`) | — |
+| `manual` | `boolean` — pagination & sorting on the server | `false` |
+| `total` | `number` — required with `manual` | — |
 | `v-model:page-size` | `number` | `10` |
-| `pageSizeOptions` | `number[]` — select baris per halaman di footer, mis. `[10, 25, 50]` | — |
-| `v-model:page` | `number` (mulai 1) | `1` |
+| `pageSizeOptions` | `number[]` — rows-per-page select in the footer, e.g. `[10, 25, 50]` | — |
+| `v-model:page` | `number` (starts at 1) | `1` |
 | `v-model:sorting` | `SortingState` | `[]` |
-| `searchActive` | `boolean` — hasil kosong = "tidak ditemukan" | `false` |
-| `emptyTitle` / `emptyDescription` | `string` | teks bawaan |
-| `hideFooter` | `boolean` — sembunyikan total & pagination | `false` |
-| `pin` | `{ left?: string[], right?: string[] }` — freeze kolom | — |
-| `selectable` | `boolean` — kolom checkbox | `false` |
-| `rowKey` | `keyof T` — id baris untuk `selection` | index |
+| `searchActive` | `boolean` — an empty result means "not found" | `false` |
+| `emptyTitle` / `emptyDescription` | `string` | built-in text |
+| `hideFooter` | `boolean` — hides the count & pagination | `false` |
+| `pin` | `{ left?: string[], right?: string[] }` — frozen columns | — |
+| `selectable` | `boolean` — checkbox column | `false` |
+| `rowKey` | `keyof T` — row id for `selection` | index |
 | `v-model:selection` | `Record<string, boolean>` | `{}` |
-| `v-model:column-visibility` | `Record<string, boolean>` (`false` = sembunyi) | `{}` |
-| `maxHeight` | `string` — area scroll, header sticky | — |
+| `v-model:column-visibility` | `Record<string, boolean>` (`false` = hidden) | `{}` |
+| `maxHeight` | `string` — scroll area, sticky header | — |
 | `dense` / `striped` | `boolean` | `false` |
-| `rowClass` | `(row) => class` — kelas per baris, mis. sorot baris error saat review import | — |
+| `rowClass` | `(row) => class` — a class per row, e.g. to highlight rows with errors when reviewing an import | — |
 
-Emit `row-click(row)`: klik baris (tidak terpicu dari tombol/link di dalamnya). Footer: "Menampilkan 1–10 dari N data".
+Emits `row-click(row)`: a row click (not fired by buttons/links inside it). Footer: "Menampilkan 1–10 dari N data" (showing 1–10 of N).
 
-Slot `empty`: tombol di empty state. Kolom tanpa sorting: `enableSorting: false`. Lebar kolom: `size: 80`.
+Slot `empty`: buttons in the empty state. Columns without sorting: `enableSorting: false`. Column width: `size: 80`.

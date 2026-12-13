@@ -2,7 +2,7 @@
 
 # Spinner
 
-Indikator loading. Tombol sudah punya prop `loading` sendiri.
+A loading indicator. Buttons have their own `loading` prop.
 
 <Demo center>
 <UiSpinner />
@@ -18,12 +18,12 @@ Indikator loading. Tombol sudah punya prop `loading` sendiri.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Spinner } from '@unuy/vue/spinner'
 ```
 
-Komponen: `UiSpinner`
+Components: `UiSpinner`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Spinner](https://www.shadcn-vue.com/docs/components/spinner); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Spinner](https://www.shadcn-vue.com/docs/components/spinner); styles already use the UNU tokens.

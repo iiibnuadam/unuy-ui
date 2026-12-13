@@ -1,6 +1,6 @@
 # Change Diff
 
-Perbandingan nilai sebelum dan sesudah per field, untuk detail log aktivitas atau riwayat perubahan.
+Before and after values per field, for an activity log entry or change history.
 
 <script setup>
 const changes = [
@@ -18,8 +18,8 @@ const changes = [
 <UiChangeDiff :changes="[{ field: 'Status', before: 'Draf', after: 'Dipublikasikan' }]" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `changes` | `{ field, before?, after? }[]` | — |
 | `beforeLabel` / `afterLabel` | `string` | `'Sebelum'` / `'Sesudah'` |
-| `emptyText` | `string` — untuk nilai kosong | `'—'` |
+| `emptyText` | `string` — for empty values | `'—'` |

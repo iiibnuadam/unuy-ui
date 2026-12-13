@@ -2,7 +2,7 @@
 
 # Toggle
 
-Tombol dua keadaan (on/off).
+A two-state (on/off) button.
 
 <script setup>
 import { Bold, Italic } from '@lucide/vue'
@@ -26,12 +26,12 @@ import { Bold, Italic } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Toggle } from '@unuy/vue/toggle'
 ```
 
-Komponen: `UiToggle`
+Components: `UiToggle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Toggle](https://www.shadcn-vue.com/docs/components/toggle); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Toggle](https://www.shadcn-vue.com/docs/components/toggle); styles already use the UNU tokens.

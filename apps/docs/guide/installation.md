@@ -1,6 +1,6 @@
-# Instalasi
+# Installation
 
-Butuh Tailwind CSS v4 dan Vue 3.5+. Node ≥ 22.
+Needs Tailwind CSS v4 and Vue 3.5+. Node ≥ 22.
 
 ## Nuxt 4
 
@@ -45,7 +45,7 @@ export default defineNuxtConfig({
 @import "@unuy/vue/style.css";
 ```
 
-Semua komponen sekarang tersedia dengan prefix `Ui`, tanpa import:
+Every component is now available with the `Ui` prefix, no imports:
 
 ```vue
 <template>
@@ -54,21 +54,21 @@ Semua komponen sekarang tersedia dengan prefix `Ui`, tanpa import:
 </template>
 ```
 
-Composable juga auto-import: `useConfirm()`, `useSidebar()`, `toast`.
+Composables are auto-imported too: `useConfirm()`, `useLoader()`, `useSidebar()`, `toast`.
 
-### Opsi module
+### Module options
 
 ```ts
 export default defineNuxtConfig({
   unu: {
     prefix: 'Ui',                               // <UiButton>
-    components: ['button', 'dialog', 'data-table'], // hanya daftarkan sebagian (default: semua)
+    components: ['button', 'dialog', 'data-table'], // register only some (default: all)
   },
 })
 ```
 
-::: tip Install semua vs per komponen
-Default-nya semua komponen terdaftar, tapi Nuxt hanya mem-bundle yang benar-benar dipakai di template. Opsi `components` berguna untuk membatasi apa yang boleh dipakai tim/agent, bukan untuk ukuran bundle.
+::: tip Install everything vs per component
+By default every component is registered, but Nuxt only bundles the ones a template actually uses. The `components` option is for limiting what a team/agent may use, not for bundle size.
 :::
 
 ## Vue 3 + Vite
@@ -110,7 +110,7 @@ export default { plugins: [vue(), tailwindcss()] }
 @import "@unuy/vue/style.css";
 ```
 
-### Per komponen (disarankan)
+### Per component (recommended)
 
 ```vue
 <script setup lang="ts">
@@ -120,19 +120,19 @@ import { AppShell } from '@unuy/vue/blocks/app-shell'
 </script>
 ```
 
-### Semua sekaligus
+### Everything at once
 
 ```ts
 import { Button, Dialog, DataTable } from '@unuy/vue'
 ```
 
-Keduanya tree-shaken; subpath per komponen hanya membuat import lebih jelas dan type-check lebih cepat.
+Both are tree-shaken; per-component subpaths just make imports clearer and typechecking faster.
 
-## Dependensi opsional
+## Optional dependencies
 
-Beberapa komponen butuh library tambahan. Install hanya kalau komponennya dipakai:
+Some components need extra libraries. Install them only when you use the component:
 
-| Komponen | Install |
+| Component | Install |
 |---|---|
 | `DynamicForm`, `Form` | `vee-validate @vee-validate/zod zod@3` |
 | `RichTextEditor` | `@tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/pm` |
@@ -141,4 +141,4 @@ Beberapa komponen butuh library tambahan. Install hanya kalau komponennya dipaka
 
 ## Font
 
-Token memakai `Inter`. Di Nuxt: `@nuxt/fonts` (otomatis), atau tambahkan `<link>` Google Fonts. Tanpa Inter, fallback ke font sistem.
+The tokens use `Inter`. In Nuxt: `@nuxt/fonts` (automatic), or add a Google Fonts `<link>`. Without Inter, the system font is the fallback.

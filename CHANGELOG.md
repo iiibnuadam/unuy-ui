@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs are bilingual: English at the root (default) and Bahasa Indonesia under `/id/`, with a language switcher, translated navigation and search, and `hreflang` links between the two. Component examples keep their Indonesian UI copy. The AI skill's API reference is now generated from the English pages.
+
 ## 0.2.2
 
 - Starters require `@unuy/vue` ^0.2.2 (they mount `LoaderProvider`). Design rule 10 now points to `Illustration` / `EmptyState` / `Loader` instead of banning illustrations.

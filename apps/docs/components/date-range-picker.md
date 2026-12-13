@@ -1,6 +1,6 @@
 # Date Range Picker
 
-Rentang tanggal untuk filter (log aktivitas, laporan). Nilai `{ start, end }` dalam ISO `YYYY-MM-DD`.
+A date range for filters (activity logs, reports). The value is `{ start, end }` in ISO `YYYY-MM-DD`.
 
 <script setup>
 import { ref } from 'vue'
@@ -18,9 +18,9 @@ const empty = ref({ start: null, end: null })
 <UiDateRangePicker v-model="periode" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `v-model` | `{ start: string \| null, end: string \| null }` | kosong |
+| `v-model` | `{ start: string \| null, end: string \| null }` | empty |
 | `placeholder` | `string` | `'Pilih rentang tanggal'` |
 | `locale` | `string` | `'id-ID'` |
 | `min` / `max` | `string` (ISO) | — |

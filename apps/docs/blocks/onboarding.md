@@ -1,6 +1,6 @@
 # Onboarding
 
-Checklist langkah awal ("lengkapi data", "bayar UKT", "isi KRS") dengan progress. Langkah berikutnya disorot dan tombolnya jadi tombol utama.
+A first-steps checklist ("complete your data", "pay tuition", "fill in course registration") with progress. The next step is highlighted and its button becomes the primary one.
 
 <Demo src="/preview/home" :height="760" />
 
@@ -17,10 +17,10 @@ Checklist langkah awal ("lengkapi data", "bayar UKT", "isi KRS") dengan progress
 />
 ```
 
-| Prop / event | Keterangan |
+| Prop / event | Description |
 |---|---|
-| `steps` | `{ id, title, description?, done?, action? }[]`. `action` = label tombol untuk langkah yang belum selesai |
-| `title`, `description` | judul kartu (default "Mulai di sini") |
-| `dismissible` | tombol tutup, memancarkan `@dismiss` |
-| `@action(step)` | tombol langkah diklik |
-| slot `footer` | catatan di bawah daftar |
+| `steps` | `{ id, title, description?, done?, action? }[]`. `action` = button label for a step not done yet |
+| `title`, `description` | card title (default "Mulai di sini") |
+| `dismissible` | a close button that emits `@dismiss` |
+| `@action(step)` | a step button was clicked |
+| slot `footer` | a note under the list |

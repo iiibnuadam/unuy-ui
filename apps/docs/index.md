@@ -1,30 +1,30 @@
 ---
 layout: home
-description: UNUY UI, UI framework Universitas Nahdlatul Ulama Yogyakarta untuk Vue 3 dan Nuxt 4. Komponen shadcn-vue dengan token UNU, blocks, starter, dan skill AI agent.
+description: UNUY UI, the UI framework of Universitas Nahdlatul Ulama Yogyakarta for Vue 3 and Nuxt 4. shadcn-vue components with UNU tokens, blocks, starters and an AI agent skill.
 hero:
   name: UNUY UI
-  text: UI framework untuk Vue & Nuxt
-  tagline: shadcn-vue yang disesuaikan dengan design system UNU. Siap dipakai developer — dan AI agent.
+  text: The UI framework for Vue & Nuxt
+  tagline: shadcn-vue tuned to the UNU design system. Ready for developers, and for AI agents.
   image:
     src: /logo-unu.png
     alt: Logo Universitas Nahdlatul Ulama Yogyakarta
   actions:
     - theme: brand
-      text: Mulai
+      text: Get started
       link: /guide/introduction
     - theme: alt
-      text: Komponen
+      text: Components
       link: /components/
     - theme: alt
       text: Templates
       link: /templates/
 features:
-  - title: Install semua atau per komponen
-    details: Satu paket npm. Nuxt module auto-import semua komponen (atau pilih sebagian). Vue cukup import yang dipakai — tree-shaken.
+  - title: Install everything or per component
+    details: One npm package. The Nuxt module auto-imports every component (or a subset). In Vue, import only what you use; it is tree-shaken.
   - title: Blocks & page templates
-    details: App shell (sidebar + navbar + breadcrumb + ⌘K), halaman auth, section landing page, halaman CRUD, detail, dashboard, error.
-  - title: Ramah AI agent
-    details: Skill `unuy-ui` untuk Claude Code, Codex, Antigravity, Kimi, Cursor, dan agent lain, AGENTS.md siap copy, aturan desain tertulis, dan komponen komposit yang membuat agent menulis lebih sedikit kode.
-  - title: Token, bukan warna acak
-    details: Tailwind v4 theme di @unuy/tokens — hijau UNU sebagai primary, status success/warning/info, dark mode via .dark.
+    details: App shell (sidebar + navbar + breadcrumb + ⌘K), auth pages, landing page sections, CRUD, detail, dashboard and error pages.
+  - title: Built for AI agents
+    details: The `unuy-ui` skill for Claude Code, Codex, Antigravity, Kimi, Cursor and other agents, a ready-to-copy AGENTS.md, written design rules, and composite components so agents write less code.
+  - title: Tokens, not random colors
+    details: A Tailwind v4 theme in @unuy/tokens — UNU green as primary, success/warning/info status colors, dark mode via .dark.
 ---

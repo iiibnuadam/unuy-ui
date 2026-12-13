@@ -1,6 +1,6 @@
 # Illustration
 
-Ilustrasi standar UNU (gaya "UNU line": garis hijau dengan latar lembut, merah/kuning untuk gagal/peringatan). Gambarnya ikut di paket, jadi tidak perlu menyalin PNG ke `public/` lagi. Setiap gambar dimuat terpisah, hanya saat dipakai.
+The standard UNU illustrations (the "UNU line" style: green line art on a soft background, red/yellow for failure/warning). They ship in the package, so there is no need to copy PNGs into `public/` anymore. Each picture loads separately, only when used.
 
 <script setup>
 import { illustrationNames } from '@unuy/vue'
@@ -20,33 +20,33 @@ import { illustrationNames } from '@unuy/vue'
 <UiIllustration name="success" class="w-36" />
 ```
 
-## Kapan dipakai
+## When to use
 
-| Nama | Untuk | Sudah dipakai otomatis oleh |
+| Name | For | Already used by |
 |---|---|---|
-| `empty` | belum ada data di tabel/daftar | `EmptyState`, `DataTable` |
-| `search` | pencarian atau filter tidak menemukan apa pun | `EmptyState variant="search"`, `DataTable :search-active` |
-| `documents` | pilih filter dulu, belum ada dokumen, impor | — |
-| `tasks` | tidak ada tugas, mohon tunggu | `Loader variant="illustration"` |
-| `locked` | fitur dikunci, tidak punya akses | — (`ErrorPage :code="403" illustration="locked"`) |
-| `success` | berhasil disimpan / dikirim | — (`useConfirm({ illustration: 'success' })`) |
-| `error` | gagal | — |
-| `warning` | periksa dulu sebelum lanjut | — |
-| `danger` | aksi berbahaya atau diblokir | — |
-| `document-warning` | dokumen bermasalah (hasil impor, validasi) | — |
-| `document-parse` | dokumen sedang dibaca / diproses AI | — |
-| `connection-error` | login atau koneksi gagal (callback SSO) | — |
+| `empty` | no data in a table/list yet | `EmptyState`, `DataTable` |
+| `search` | a search or filter found nothing | `EmptyState variant="search"`, `DataTable :search-active` |
+| `documents` | pick a filter first, no documents yet, import | — |
+| `tasks` | no tasks, please wait | `Loader variant="illustration"` |
+| `locked` | feature locked, no access | — (`ErrorPage :code="403" illustration="locked"`) |
+| `success` | saved / sent successfully | — (`useConfirm({ illustration: 'success' })`) |
+| `error` | failed | — |
+| `warning` | check before going on | — |
+| `danger` | dangerous or blocked action | — |
+| `document-warning` | a document with problems (import result, validation) | — |
+| `document-parse` | a document being read / processed by AI | — |
+| `connection-error` | login or connection failed (SSO callback) | — |
 
 ## Props
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `name` | salah satu `illustrationNames` | — |
-| `alt` | `string` — isi hanya kalau teks di sebelahnya tidak menjelaskan gambar | `''` (dekoratif) |
-| `class` | ukuran: lebar menentukan, rasio tetap 5:4 | `w-50` |
+| `name` | one of `illustrationNames` | — |
+| `alt` | `string` — fill it only when the text next to it does not explain the picture | `''` (decorative) |
+| `class` | size: the width decides, the ratio stays 5:4 | `w-50` |
 
-::: tip Jangan salin gambar lama
-Repo lama menyimpan salinan sendiri (`NotFound.png`, `EmptyInbox.png`, `NoDocuments.svg`, `Done.png`, …). Ganti dengan `<UiIllustration>` atau `<UiEmptyState>`. Gaya lama (Storyset abu-abu, ikon flat) tidak dipakai lagi.
+::: tip Don't copy the old images
+Older repos keep their own copies (`NotFound.png`, `EmptyInbox.png`, `NoDocuments.svg`, `Done.png`, …). Replace them with `<UiIllustration>` or `<UiEmptyState>`. The old styles (gray Storyset, flat icons) are no longer used.
 :::
 
 ## Import

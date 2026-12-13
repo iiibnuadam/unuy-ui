@@ -1,6 +1,6 @@
 # Editor
 
-Halaman tulis/ubah konten penuh layar (Website Builder, CMS berita): top bar dengan kembali + judul + aksi, form di tengah, dan kolom pengaturan (`#aside`) atau pratinjau langsung (`#preview`) di kanan.
+A full-screen page to write or edit content (Website Builder, news CMS): a top bar with back + title + actions, the form in the middle, and a settings column (`#aside`) or live preview (`#preview`) on the right.
 
 <Demo src="/preview/editor" :height="760" />
 
@@ -21,9 +21,9 @@ Halaman tulis/ubah konten penuh layar (Website Builder, CMS berita): top bar den
 </UiEditorLayout>
 ```
 
-## Dengan pratinjau
+## With a preview
 
-Untuk editor section (hero, layanan, galeri) yang perlu melihat hasil langsung: isi slot `#preview`.
+For section editors (hero, services, gallery) that need to see the result live: fill the `#preview` slot.
 
 <Demo src="/preview/editor-preview" :height="640" />
 
@@ -34,13 +34,13 @@ Untuk editor section (hero, layanan, galeri) yang perlu melihat hasil langsung: 
 </UiEditorLayout>
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `title` | `string` | — |
-| `backHref` | `string` — tanpa ini panah kembali meng-emit `back` | — |
+| `backHref` | `string` — without it the back arrow emits `back` | — |
 | `backLabel` | `string` | `'Kembali'` |
-| `status` | `string` — teks kecil di samping judul | — |
+| `status` | `string` — small text next to the title | — |
 | `previewLabel` | `string` | `'Pratinjau'` |
-| `fullHeight` | `boolean` — setinggi layar, tiap kolom scroll sendiri | `true` |
+| `fullHeight` | `boolean` — screen height, each column scrolls on its own | `true` |
 
-Slot: default (form), `actions`, `title-extra` (mis. tab bahasa ID/EN), `aside`, `preview`. Untuk konfirmasi simpan draf / publikasi pakai `useConfirm({ icon: FileText })`.
+Slots: default (form), `actions`, `title-extra` (e.g. ID/EN language tabs), `aside`, `preview`. To confirm saving a draft or publishing use `useConfirm({ icon: FileText })`.

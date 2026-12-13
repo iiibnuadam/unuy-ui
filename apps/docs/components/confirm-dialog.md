@@ -1,6 +1,6 @@
 # Confirm Dialog
 
-Konfirmasi berbasis Promise. Pasang provider sekali di `app.vue`, lalu panggil dari mana saja.
+Promise-based confirmation. Mount the provider once in `app.vue`, then call it from anywhere.
 
 <script setup>
 import { useConfirm, toast } from '@unuy/vue'
@@ -51,11 +51,11 @@ async function remove(row: Student) {
 }
 ```
 
-| Opsi | Default |
+| Option | Default |
 |---|---|
 | `title` | — |
 | `description` | — |
 | `confirmText` / `cancelText` | `'Ya, lanjutkan'` / `'Batal'` |
-| `variant` | `'default' \| 'warning' \| 'destructive'` — ikon di lingkaran (gaya Preline); `destructive` juga membuat tombol konfirmasi merah |
-| `icon` | `Component` — ganti ikon varian, mis. `FileText` untuk "Simpan draf?" |
-| `illustration` | nama [ilustrasi](/components/illustration) menggantikan ikon, mis. `'success'` setelah simpan, `'error'` saat gagal |
+| `variant` | `'default' \| 'warning' \| 'destructive'` — icon in a circle (Preline style); `destructive` also makes the confirm button red |
+| `icon` | `Component` — replaces the variant icon, e.g. `FileText` for "Save draft?" |
+| `illustration` | an [illustration](/components/illustration) name in place of the icon, e.g. `'success'` after saving, `'error'` on failure |

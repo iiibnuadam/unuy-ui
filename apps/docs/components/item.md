@@ -2,7 +2,7 @@
 
 # Item
 
-Baris daftar dengan media, judul, deskripsi, dan aksi. Cocok untuk daftar notifikasi, file, atau pengaturan.
+A list row with media, title, description and actions. Good for notification, file or settings lists.
 
 <script setup>
 import { BellRing, ChevronRight } from '@lucide/vue'
@@ -50,12 +50,12 @@ import { BellRing, ChevronRight } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@unuy/vue/item'
 ```
 
-Komponen: `UiItem`, `UiItemActions`, `UiItemContent`, `UiItemDescription`, `UiItemFooter`, `UiItemGroup`, `UiItemHeader`, `UiItemMedia`, `UiItemSeparator`, `UiItemTitle`
+Components: `UiItem`, `UiItemActions`, `UiItemContent`, `UiItemDescription`, `UiItemFooter`, `UiItemGroup`, `UiItemHeader`, `UiItemMedia`, `UiItemSeparator`, `UiItemTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Item](https://www.shadcn-vue.com/docs/components/item); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Item](https://www.shadcn-vue.com/docs/components/item); styles already use the UNU tokens.

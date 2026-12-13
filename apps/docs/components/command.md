@@ -2,7 +2,7 @@
 
 # Command
 
-Daftar perintah yang bisa dicari. Palet ⌘K siap pakai: [`CommandPalette`](./command-palette).
+A searchable list of commands. A ready-made ⌘K palette: [`CommandPalette`](./command-palette).
 
 <Demo>
 <UiCommand class="w-full max-w-md rounded-lg border shadow-xs">
@@ -40,12 +40,12 @@ Daftar perintah yang bisa dicari. Palet ⌘K siap pakai: [`CommandPalette`](./co
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from '@unuy/vue/command'
 ```
 
-Komponen: `UiCommand`, `UiCommandDialog`, `UiCommandEmpty`, `UiCommandGroup`, `UiCommandInput`, `UiCommandItem`, `UiCommandList`, `UiCommandSeparator`, `UiCommandShortcut`
+Components: `UiCommand`, `UiCommandDialog`, `UiCommandEmpty`, `UiCommandGroup`, `UiCommandInput`, `UiCommandItem`, `UiCommandList`, `UiCommandSeparator`, `UiCommandShortcut`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Command](https://www.shadcn-vue.com/docs/components/command); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Command](https://www.shadcn-vue.com/docs/components/command); styles already use the UNU tokens.

@@ -2,7 +2,7 @@
 
 # Textarea
 
-Input teks multi-baris. Tinggi mengikuti isi (`field-sizing: content`).
+A multi-line text input. Its height follows the content (`field-sizing: content`).
 
 <Demo>
 <div class="grid w-full max-w-md gap-2"><UiLabel for="ta">Catatan</UiLabel><UiTextarea id="ta" placeholder="Tulis catatan untuk dosen wali..." /></div>
@@ -12,16 +12,16 @@ Input teks multi-baris. Tinggi mengikuti isi (`field-sizing: content`).
 <div class="grid w-full max-w-md gap-2"><UiLabel for="ta">Catatan</UiLabel><UiTextarea id="ta" placeholder="Tulis catatan untuk dosen wali..." /></div>
 ```
 
-Teks berformat: [`RichTextEditor`](./rich-text-editor).
+Formatted text: [`RichTextEditor`](./rich-text-editor).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Textarea } from '@unuy/vue/textarea'
 ```
 
-Komponen: `UiTextarea`
+Components: `UiTextarea`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Textarea](https://www.shadcn-vue.com/docs/components/textarea); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Textarea](https://www.shadcn-vue.com/docs/components/textarea); styles already use the UNU tokens.

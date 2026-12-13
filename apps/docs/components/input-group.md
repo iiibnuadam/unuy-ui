@@ -2,7 +2,7 @@
 
 # Input Group
 
-Input dengan ikon, teks, atau tombol di depan/belakang.
+An input with an icon, text or button before or after it.
 
 <script setup>
 import { Search } from '@lucide/vue'
@@ -52,12 +52,12 @@ import { Search } from '@lucide/vue'
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@unuy/vue/input-group'
 ```
 
-Komponen: `UiInputGroup`, `UiInputGroupAddon`, `UiInputGroupButton`, `UiInputGroupInput`, `UiInputGroupText`, `UiInputGroupTextarea`
+Components: `UiInputGroup`, `UiInputGroupAddon`, `UiInputGroupButton`, `UiInputGroupInput`, `UiInputGroupText`, `UiInputGroupTextarea`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Input Group](https://www.shadcn-vue.com/docs/components/input-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Input Group](https://www.shadcn-vue.com/docs/components/input-group); styles already use the UNU tokens.

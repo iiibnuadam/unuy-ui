@@ -2,7 +2,7 @@
 
 # Radio Group
 
-Pilih satu dari sedikit opsi yang semuanya terlihat.
+Pick one of a few options that are all visible.
 
 <Demo>
 <UiRadioGroup default-value="reguler" class="gap-3">
@@ -22,12 +22,12 @@ Pilih satu dari sedikit opsi yang semuanya terlihat.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { RadioGroup, RadioGroupItem } from '@unuy/vue/radio-group'
 ```
 
-Komponen: `UiRadioGroup`, `UiRadioGroupItem`
+Components: `UiRadioGroup`, `UiRadioGroupItem`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Radio Group](https://www.shadcn-vue.com/docs/components/radio-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Radio Group](https://www.shadcn-vue.com/docs/components/radio-group); styles already use the UNU tokens.

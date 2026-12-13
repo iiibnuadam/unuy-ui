@@ -16,4 +16,4 @@ import { Users, BookOpen, GraduationCap } from '@lucide/vue'
 <UiStatCard label="Mahasiswa aktif" value="4.218" :icon="Users" :change="5.2" hint="dari semester lalu" />
 ```
 
-Props: `label`, `value`, `icon`, `change` (persen; positif hijau, negatif merah), `hint`, `loading` (skeleton), `href` (seluruh kartu jadi link). Slot default untuk isi tambahan (mis. sparkline).
+Props: `label`, `value`, `icon`, `change` (percent; positive is green, negative red), `hint`, `loading` (skeleton), `href` (the whole card becomes a link). The default slot takes extra content (e.g. a sparkline).

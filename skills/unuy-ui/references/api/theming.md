@@ -2,53 +2,53 @@
 
 # Theming, tokens and design rules
 
-## Theming & Token
+## Theming & Tokens
 
-Semua warna, radius, dan font UNUY UI adalah CSS variable dari paket `@unuy/tokens`. Nilai di halaman ini dibaca langsung dari `theme.css`, jadi selalu sama dengan paket yang terpasang. Klik swatch untuk menyalin `var(--token)`.
+Every UNUY UI color, radius and font is a CSS variable from the `@unuy/tokens` package. The values on this page are read straight from `theme.css`, so they always match the installed package. Click a swatch to copy `var(--token)`.
 
-## Cara kerja
+## How it works
 
-Token mengalir lewat tiga lapis. Komponen hanya memakai lapis ketiga, jadi cukup ubah lapis pertama untuk mengganti tema.
+Tokens flow through three layers. Components only use the third, so changing the first is enough to change the theme.
 
-| Lapis | Contoh | Di mana |
+| Layer | Example | Where |
 |---|---|---|
-| 1. CSS variable | `--primary: var(--unu-700)` | `:root` (light) dan `.dark` (dark) di `@unuy/tokens` |
-| 2. Tema Tailwind | `--color-primary: var(--primary)` | `@theme inline` di file yang sama |
-| 3. Utility | `bg-primary`, `text-primary-foreground`, `ring-ring` | Class di komponen dan halaman Anda |
+| 1. CSS variable | `--primary: var(--unu-700)` | `:root` (light) and `.dark` (dark) in `@unuy/tokens` |
+| 2. Tailwind theme | `--color-primary: var(--primary)` | `@theme inline` in the same file |
+| 3. Utility | `bg-primary`, `text-primary-foreground`, `ring-ring` | Classes in components and your pages |
 
 ```css
 /* app.css */
 @import "tailwindcss";
-@import "@unuy/vue/style.css"; /* sudah memuat @unuy/tokens */
+@import "@unuy/vue/style.css"; /* already loads @unuy/tokens */
 ```
 
-Proyek tanpa komponen Vue (mis. React, HTML biasa) cukup `@import "@unuy/tokens";` setelah Tailwind.
+Projects without the Vue components (e.g. React, plain HTML) just add `@import "@unuy/tokens";` after Tailwind.
 
-## Palet brand
+## Brand palette
 
-### Hijau UNU
+### UNU green
 
-Skala `unu-50` … `unu-950` sama dengan `green` Tailwind (sesuai Figma UNU DS). **700** adalah warna primary. Angka di swatch = kontras terbaik terhadap teks putih atau hitam.
+The `unu-50` … `unu-950` scale equals Tailwind's `green` (as in the UNU DS Figma). **700** is the primary color. The number on each swatch is the best contrast against white or black text.
 
-Pakai untuk ilustrasi, gradien banner, dan latar lembut (`bg-unu-50`). Untuk tombol, link, dan status, pakai token semantik di bawah.
+Use it for illustrations, banner gradients and soft backgrounds (`bg-unu-50`). For buttons, links and status, use the semantic tokens below.
 
-### Aksen emas
+### Gold accent
 
-### Palet landing / kampus
+### Landing / campus palette
 
-Untuk situs publik (PMB, web UNU, ortu asuh). Jangan dipakai di aplikasi admin.
+For public sites (PMB, the UNU website, ortu asuh). Not for admin apps.
 
-## Warna semantik
+## Semantic colors
 
-Setiap token latar punya pasangan `-foreground` untuk teks di atasnya. Tabel menunjukkan nilai light dan dark, rasio kontras teks, dan nilai WCAG (AA = minimal 4.5 untuk teks biasa).
+Every background token has a `-foreground` partner for the text on top of it. The tables show the light and dark values, the text contrast ratio and the WCAG grade (AA = at least 4.5 for normal text).
 
-### Permukaan
+### Surfaces
 
-### Aksi
+### Actions
 
 ### Status
 
-Untuk pill dan latar status, pakai versi transparan (`bg-success/15 text-success`) atau langsung komponennya:
+For status pills and backgrounds, use the transparent version (`bg-success/15 text-success`) or the components directly:
 
 ```vue
 <UiBadge variant="success">Aktif</UiBadge>
@@ -56,45 +56,45 @@ Untuk pill dan latar status, pakai versi transparan (`bg-success/15 text-success
 <span class="bg-success/15 text-success rounded-md px-2 py-0.5 text-xs font-semibold">Lunas</span>
 ```
 
-### Garis dan fokus
+### Lines and focus
 
 ### Sidebar
 
 ### Chart
 
-Urutan seri untuk `UiChart` dan grafik lain (`--chart-1` … `--chart-5`, utility `fill-chart-1`, `bg-chart-1`).
+Series order for `UiChart` and other charts (`--chart-1` … `--chart-5`, utilities `fill-chart-1`, `bg-chart-1`).
 
 ## Radius
 
-Satu variable `--radius` (default `0.5rem` = 8px) menjadi `rounded-lg`; ukuran lain diturunkan darinya. Mengubah `--radius` mengubah semua sudut secara proporsional.
+One variable, `--radius` (default `0.5rem` = 8px), becomes `rounded-lg`; the other sizes derive from it. Changing `--radius` changes every corner proportionally.
 
-| Utility | Dipakai di |
+| Utility | Used on |
 |---|---|
-| `rounded-md` | Input, tombol kecil, badge |
-| `rounded-lg` | Tombol, dropdown, alert |
-| `rounded-xl` | Kartu, dialog, tabel |
-| `rounded-full` | Avatar, pill, switch |
+| `rounded-md` | Inputs, small buttons, badges |
+| `rounded-lg` | Buttons, dropdowns, alerts |
+| `rounded-xl` | Cards, dialogs, tables |
+| `rounded-full` | Avatars, pills, switches |
 
-## Tipografi
+## Typography
 
-| Token | Utility | Font | Untuk |
+| Token | Utility | Font | For |
 |---|---|---|---|
-| `--font-sans` | `font-sans` (default body) | Inter, system-ui | Semua UI |
-| `--font-heading` | `font-heading` | sama dengan sans | Judul (override lewat `@theme`) |
-| `--font-mono` | `font-mono` | JetBrains Mono | Kode, NIM, angka tabel |
-| `--font-display` | `font-display` | Philosopher | Hero landing / kampus saja |
+| `--font-sans` | `font-sans` (default body) | Inter, system-ui | All UI |
+| `--font-heading` | `font-heading` | same as sans | Headings (override through `@theme`) |
+| `--font-mono` | `font-mono` | JetBrains Mono | Code, student IDs, table numbers |
+| `--font-display` | `font-display` | Philosopher | Landing / campus heroes only |
 
-Font tidak ikut dibundel: muat sendiri (Google Fonts atau `@fontsource`). Tanpa itu, fallback `system-ui` yang dipakai.
+Fonts are not bundled: load them yourself (Google Fonts or `@fontsource`). Without them, the `system-ui` fallback is used.
 
 ```html
 <h1 class="text-2xl font-semibold">Data Mahasiswa</h1>
 <p class="text-muted-foreground text-sm">4.218 mahasiswa aktif</p>
-<h1 class="font-display text-5xl">Kampus NU di Yogyakarta</h1> <!-- landing saja -->
+<h1 class="font-display text-5xl">Kampus NU di Yogyakarta</h1> <!-- landing only -->
 ```
 
 ## Dark mode
 
-Semua token punya nilai dark di `.dark`. Tambahkan class `dark` di `<html>`; komponen ikut tanpa perubahan. Toggle tema di kanan atas docs ini untuk melihatnya.
+Every token has a dark value in `.dark`. Add the `dark` class to `<html>` and components follow without changes. Toggle the theme at the top right of these docs to see it.
 
 ::: code-group
 
@@ -102,133 +102,133 @@ Semua token punya nilai dark di `.dark`. Tambahkan class `dark` di `<html>`; kom
 // pnpm add -D @nuxtjs/color-mode
 export default defineNuxtConfig({
   modules: ['@unuy/vue/nuxt', '@nuxtjs/color-mode'],
-  colorMode: { classSuffix: '' }, // class "dark", bukan "dark-mode"
+  colorMode: { classSuffix: '' }, // class "dark", not "dark-mode"
 })
-// di komponen: useColorMode().preference = 'dark'
+// in a component: useColorMode().preference = 'dark'
 ```
 
 ```ts [Vue]
 import { useDark, useToggle } from '@vueuse/core'
 
-const isDark = useDark()          // menyimpan pilihan di localStorage
+const isDark = useDark()          // stores the choice in localStorage
 const toggleDark = useToggle(isDark)
 ```
 
 :::
 
-Utility `dark:` juga tersedia untuk kasus khusus: `class="bg-unu-50 dark:bg-unu-950"`.
+`dark:` utilities are there for special cases too: `class="bg-unu-50 dark:bg-unu-950"`.
 
-## Coba tema
+## Try a theme
 
-Pilih primary dan radius, lihat hasilnya di komponen asli, lalu salin CSS-nya ke proyek.
+Pick a primary and a radius, see the result on real components, then copy the CSS into your project.
 
-## Override per proyek
+## Per-project overrides
 
-Ubah token, jangan class komponen. Taruh setelah import style:
+Change tokens, not component classes. Put this after the style import:
 
 ```css
 @import "tailwindcss";
 @import "@unuy/vue/style.css";
 
 :root {
-  --radius: 0.375rem;            /* sudut lebih tegas */
-  --primary: var(--unu-800);     /* hijau lebih gelap */
+  --radius: 0.375rem;            /* sharper corners */
+  --primary: var(--unu-800);     /* darker green */
   --ring: var(--unu-800);
 }
 .dark {
   --primary: var(--unu-500);
 }
 
-/* Font ada di tema Tailwind, jadi override lewat @theme (bukan :root) */
+/* Fonts live in the Tailwind theme, so override them with @theme (not :root) */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 ```
 
-Untuk satu bagian halaman saja, set variable di elemen pembungkus: `<section style="--primary: var(--unu-900)">`.
+For one part of a page only, set the variable on a wrapper element: `<section style="--primary: var(--unu-900)">`.
 
-## Aturan
+## Rules
 
-- Pakai token semantik (`bg-primary`, `text-muted-foreground`), bukan warna mentah (`bg-green-700`, `#15803d`), supaya dark mode dan override tetap jalan.
-- Status selalu lewat `success` / `warning` / `info` / `destructive`; jangan menambah warna brand baru (ungu, oranye, pink).
-- Teks di atas warna memakai pasangan `-foreground`-nya.
-- Emas dan palet landing hanya untuk situs publik, bukan aplikasi admin.
+- Use semantic tokens (`bg-primary`, `text-muted-foreground`), not raw colors (`bg-green-700`, `#15803d`), so dark mode and overrides keep working.
+- Status always goes through `success` / `warning` / `info` / `destructive`; don't add new brand colors (purple, orange, pink).
+- Text on a color uses its `-foreground` partner.
+- Gold and the landing palette are for public sites only, not admin apps.
 
-Semua nilai: [`packages/tokens/theme.css`](https://github.com/iiibnuadam/unuy-ui/blob/main/packages/tokens/theme.css). Aturan desain lengkap: [Foundations](/foundations/design-rules).
+All values: [`packages/tokens/theme.css`](https://github.com/iiibnuadam/unuy-ui/blob/main/packages/tokens/theme.css). The full design rules: [Foundations](/foundations/design-rules).
 
 ---
 
-## Aturan desain
+## Design rules
 
-Ringkasan visual design system UNU. Komponen UNUY UI sudah mengikuti aturan ini — bagian ini untuk saat menulis layout & halaman sendiri.
+A summary of the UNU visual design system. UNUY UI components already follow these rules; this page is for when you write your own layouts and pages.
 
-Sumber desain: Figma UNU, yang memakai kit [Preline UI](https://preline.co/) dengan token UNU (hijau UNU, Inter, ikon lucide). UNUY UI dibangun di atas shadcn-vue, tetapi ukuran dan bentuknya mengikuti Preline: kontrol setinggi 38 / 46 / 62px (`sm` / default / `lg`), radius `rounded-lg` untuk kontrol dan menu, `rounded-xl` untuk kartu dan modal, bayangan tipis `shadow-2xs`, header tabel huruf kapital kecil abu-abu. Saat menyalin pola dari Preline, ganti kelas warnanya dengan token (`bg-primary`, `text-muted-foreground`, `border-border`).
+Design source: the UNU Figma, which uses the [Preline UI](https://preline.co/) kit with UNU tokens (UNU green, Inter, lucide icons). UNUY UI is built on shadcn-vue, but sizes and shapes follow Preline: controls 38 / 46 / 62px tall (`sm` / default / `lg`), `rounded-lg` for controls and menus, `rounded-xl` for cards and modals, a thin `shadow-2xs`, small gray uppercase table headers. When you copy a pattern from Preline, swap its color classes for tokens (`bg-primary`, `text-muted-foreground`, `border-border`).
 
-## Warna
+## Color
 
-- **Hanya token.** `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-accent`. Lihat [Theming](/guide/theming).
-- Aksi utama: `bg-primary text-primary-foreground`, hover `bg-primary/90`.
-- Status: success (hijau), warning (kuning), info (biru), destructive (merah). Pill: `<UiBadge variant="success">`.
-- Jangan menambah warna brand baru (ungu, oranye, pink).
+- **Tokens only.** `bg-primary`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-accent`. See [Theming](/guide/theming).
+- Primary action: `bg-primary text-primary-foreground`, hover `bg-primary/90`.
+- Status: success (green), warning (yellow), info (blue), destructive (red). Pill: `<UiBadge variant="success">`.
+- Don't add new brand colors (purple, orange, pink).
 
-## Bentuk
+## Shape
 
-| Elemen | Radius |
+| Element | Radius |
 |---|---|
-| Tombol, input, select, tabel, dialog, alert | `rounded-lg` |
+| Buttons, inputs, selects, tables, dialogs, alerts | `rounded-lg` |
 | Card, empty state | `rounded-xl` |
-| Banner header detail, CTA, hero image | `rounded-2xl` |
-| Search input, badge, menu sidebar aktif, avatar | `rounded-full` |
+| Detail header banner, CTA, hero image | `rounded-2xl` |
+| Search input, badge, active sidebar item, avatar | `rounded-full` |
 
-## Elevasi
+## Elevation
 
-`shadow-xs` untuk kontrol (tombol, input), `shadow-sm` untuk card & menu aktif & header tabel sticky, `shadow-lg` untuk dialog, sheet, popover. Tidak ada `shadow-md` / `shadow-xl`.
+`shadow-xs` for controls (buttons, inputs), `shadow-sm` for cards, the active menu item and sticky table headers, `shadow-lg` for dialogs, sheets, popovers. No `shadow-md` / `shadow-xl`.
 
-## Tipografi
+## Typography
 
-| Pakai | Class |
+| Use | Class |
 |---|---|
-| Teks UI default | `text-sm` |
-| Judul halaman | `text-base font-semibold` |
-| Judul dialog / card | `text-lg`–`text-xl font-semibold` |
+| Default UI text | `text-sm` |
+| Page title | `text-base font-semibold` |
+| Dialog / card title | `text-lg`–`text-xl font-semibold` |
 | Label, caption, badge | `text-xs` |
-| Tombol, header tabel | `font-medium` |
+| Buttons, table headers | `font-medium` |
 
 Font: Inter.
 
-## Spasi
+## Spacing
 
-| Konteks | Nilai |
+| Context | Value |
 |---|---|
-| Padding halaman | `p-4` (mobile) / `p-6` (desktop) — sudah diatur `AppShell` |
+| Page padding | `p-4` (mobile) / `p-6` (desktop), set by `AppShell` |
 | Card & dialog | `p-6`, gap `gap-4`–`gap-6` |
-| Form dua kolom | `grid grid-cols-1 md:grid-cols-2 gap-4` |
-| Tinggi kontrol | `h-9` default, `h-8` sm, `h-10` lg |
+| Two-column form | `grid grid-cols-1 md:grid-cols-2 gap-4` |
+| Control height | `h-9` default, `h-8` sm, `h-10` lg |
 
 ## Layout
 
-**App shell:** sidebar (bisa diciutkan, menu bersarang, pill aktif) + navbar sticky (breadcrumb `/`, pencarian ⌘K, menu user) + konten. Pakai `<UiAppShell>`.
+**App shell:** sidebar (collapsible, nested menus, active pill) + sticky navbar (`/` breadcrumb, ⌘K search, user menu) + content. Use `<UiAppShell>`.
 
-**Halaman data, urutan baku:**
+**Data pages, fixed order:**
 
-1. Breadcrumb (dari `AppShell`)
-2. `PageHeader` — ikon + judul + deskripsi, tombol "Tambah …" di kanan
-3. Filter (kiri) + `SearchInput` (kanan)
-   - Satu filter: langsung berlaku saat berubah.
-   - Beberapa filter: tombol **Terapkan** / **Reset**.
-4. `DataTable` — total data + pagination sudah termasuk
-5. `Dialog` / `Sheet` untuk tambah/ubah/detail
+1. Breadcrumb (from `AppShell`)
+2. `PageHeader` — icon + title + description, an "Add …" button on the right
+3. Filters (left) + `SearchInput` (right)
+   - One filter: applies as soon as it changes.
+   - Several filters: **Apply** / **Reset** buttons.
+4. `DataTable` — record count and pagination built in
+5. `Dialog` / `Sheet` for add/edit/detail
 
-**State wajib:** loading (skeleton), error (pesan + "Coba lagi"), kosong (`EmptyState variant="empty"`), pencarian kosong (`variant="search"`). `DataTable` menangani semuanya.
+**Required states:** loading (skeleton), error (message + "Try again"), empty (`EmptyState variant="empty"`), empty search (`variant="search"`). `DataTable` handles all of them.
 
-## Gerak
+## Motion
 
-Transisi hover `transition-colors`/`duration-200`. Dialog fade + zoom, sheet slide (bawaan). Tombol tidak di-scale saat hover.
+Hover transitions `transition-colors`/`duration-200`. Dialogs fade + zoom, sheets slide (built in). Buttons don't scale on hover.
 
-## Dekorasi
+## Decoration
 
-Tidak ada gradien kecuali `HeaderDetail` dan `CtaSection`, tidak ada glassmorphism, neon glow, atau ilustrasi dekoratif.
+No gradients except `HeaderDetail` and `CtaSection`, no glassmorphism or neon glow. Illustrations only from [`Illustration`](/components/illustration) / `EmptyState` / `Loader`, never copied PNGs or stock art.
 
-## Aksesibilitas
+## Accessibility
 
-Tombol asli (`<button>`), link asli (`<a>`/`NuxtLink`), label di setiap input, `aria-label` di tombol icon-only, kontras token sudah memenuhi WCAG AA, navigasi keyboard dari reka-ui.
+Real buttons (`<button>`), real links (`<a>`/`NuxtLink`), a label on every input, `aria-label` on icon-only buttons; token contrast meets WCAG AA; keyboard navigation comes from reka-ui.

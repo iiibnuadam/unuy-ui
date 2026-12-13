@@ -2,7 +2,7 @@
 
 # Aspect Ratio
 
-Menjaga rasio gambar atau video.
+Keeps an image or video at a fixed ratio.
 
 <Demo>
 <div class="w-80">
@@ -22,12 +22,12 @@ Menjaga rasio gambar atau video.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { AspectRatio } from '@unuy/vue/aspect-ratio'
 ```
 
-Komponen: `UiAspectRatio`
+Components: `UiAspectRatio`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Aspect Ratio](https://www.shadcn-vue.com/docs/components/aspect-ratio); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Aspect Ratio](https://www.shadcn-vue.com/docs/components/aspect-ratio); styles already use the UNU tokens.

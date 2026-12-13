@@ -2,7 +2,7 @@
 
 # Message
 
-Pesan chat lengkap dengan avatar, header, isi, dan footer. Isi biasanya `Bubble`.
+A full chat message with avatar, header, body and footer. The body is usually a `Bubble`.
 
 <Demo>
 <UiMessageGroup class="w-full max-w-md">
@@ -44,12 +44,12 @@ Pesan chat lengkap dengan avatar, header, isi, dan footer. Isi biasanya `Bubble`
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from '@unuy/vue/message'
 ```
 
-Komponen: `UiMessage`, `UiMessageAvatar`, `UiMessageContent`, `UiMessageFooter`, `UiMessageGroup`, `UiMessageHeader`
+Components: `UiMessage`, `UiMessageAvatar`, `UiMessageContent`, `UiMessageFooter`, `UiMessageGroup`, `UiMessageHeader`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Message](https://www.shadcn-vue.com/docs/components/message); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Message](https://www.shadcn-vue.com/docs/components/message); styles already use the UNU tokens.

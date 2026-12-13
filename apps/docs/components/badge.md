@@ -1,6 +1,6 @@
 # Badge
 
-Label status. Ukuran dan bentuk mengikuti Figma UNU DS: tinggi 18 / 28 / 38px, sudut `rounded-md` atau `pill`.
+A status label. Size and shape follow the UNU DS Figma: 18 / 28 / 38px tall, `rounded-md` or `pill` corners.
 
 <Demo center>
   <UiBadge>Default</UiBadge>
@@ -17,7 +17,7 @@ Label status. Ukuran dan bentuk mengikuti Figma UNU DS: tinggi 18 / 28 / 38px, s
 <UiBadge variant="success">Aktif</UiBadge>
 ```
 
-## Ukuran dan bentuk
+## Size and shape
 
 <Demo center>
   <UiBadge size="sm">Small</UiBadge>
@@ -32,10 +32,10 @@ Label status. Ukuran dan bentuk mengikuti Figma UNU DS: tinggi 18 / 28 / 38px, s
 <UiBadge size="sm" shape="pill" variant="soft">Baru</UiBadge>
 ```
 
-| Prop | Nilai | Default |
+| Prop | Values | Default |
 |---|---|---|
 | `variant` | `'default' \| 'soft' \| 'secondary' \| 'success' \| 'warning' \| 'info' \| 'destructive' \| 'outline'` | `'default'` |
 | `size` | `'sm' \| 'default' \| 'lg'` (18 / 28 / 38px) | `'default'` |
 | `shape` | `'rounded' \| 'pill'` | `'rounded'` |
 
-Di dalam tabel padat pakai `size="sm"`.
+In dense tables use `size="sm"`.

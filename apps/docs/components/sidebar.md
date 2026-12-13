@@ -2,7 +2,7 @@
 
 # Sidebar
 
-Primitif sidebar (collapsible, mobile sheet, rail). Untuk layout aplikasi lengkap pakai block [`AppShell`](/blocks/app-shell) yang sudah menyusunnya.
+Sidebar primitives (collapsible, mobile sheet, rail). For a full app layout use the [`AppShell`](/blocks/app-shell) block, which already puts them together.
 
 <script setup>
 import { Home, Users } from '@lucide/vue'
@@ -56,16 +56,16 @@ import { Home, Users } from '@lucide/vue'
 </template>
 ```
 
-Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.
+The demo uses `collapsible="none"` so it fits the box. In an app use `collapsible="icon"` (collapses to icons, `<UiSidebarRail />` to drag) or `"offcanvas"`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@unuy/vue/sidebar'
 ```
 
-Komponen: `UiSidebar`, `UiSidebarContent`, `UiSidebarFooter`, `UiSidebarGroup`, `UiSidebarGroupAction`, `UiSidebarGroupContent`, `UiSidebarGroupLabel`, `UiSidebarHeader`, `UiSidebarInput`, `UiSidebarInset`, `UiSidebarMenu`, `UiSidebarMenuAction`, `UiSidebarMenuBadge`, `UiSidebarMenuButton`, `UiSidebarMenuItem`, `UiSidebarMenuSkeleton`, `UiSidebarMenuSub`, `UiSidebarMenuSubButton`, `UiSidebarMenuSubItem`, `UiSidebarProvider`, `UiSidebarRail`, `UiSidebarSeparator`, `UiSidebarTrigger` · composable: `useSidebar`
+Components: `UiSidebar`, `UiSidebarContent`, `UiSidebarFooter`, `UiSidebarGroup`, `UiSidebarGroupAction`, `UiSidebarGroupContent`, `UiSidebarGroupLabel`, `UiSidebarHeader`, `UiSidebarInput`, `UiSidebarInset`, `UiSidebarMenu`, `UiSidebarMenuAction`, `UiSidebarMenuBadge`, `UiSidebarMenuButton`, `UiSidebarMenuItem`, `UiSidebarMenuSkeleton`, `UiSidebarMenuSub`, `UiSidebarMenuSubButton`, `UiSidebarMenuSubItem`, `UiSidebarProvider`, `UiSidebarRail`, `UiSidebarSeparator`, `UiSidebarTrigger` · composable: `useSidebar`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Sidebar](https://www.shadcn-vue.com/docs/components/sidebar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Sidebar](https://www.shadcn-vue.com/docs/components/sidebar); styles already use the UNU tokens.

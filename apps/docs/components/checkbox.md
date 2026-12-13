@@ -2,7 +2,7 @@
 
 # Checkbox
 
-Kotak centang. Dalam form, bungkus dengan `Field` atau `FormItem`.
+A checkbox. In a form, wrap it in `Field` or `FormItem`.
 
 <script setup>
 import { ref } from 'vue'
@@ -32,12 +32,12 @@ const agree = ref(true)
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Checkbox } from '@unuy/vue/checkbox'
 ```
 
-Komponen: `UiCheckbox`
+Components: `UiCheckbox`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Checkbox](https://www.shadcn-vue.com/docs/components/checkbox); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Checkbox](https://www.shadcn-vue.com/docs/components/checkbox); styles already use the UNU tokens.

@@ -2,7 +2,7 @@
 
 # Avatar
 
-Foto profil dengan inisial sebagai cadangan.
+A profile photo with initials as the fallback.
 
 <Demo center>
 <UiAvatar><UiAvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ahmad" /><UiAvatarFallback>AF</UiAvatarFallback></UiAvatar>
@@ -16,16 +16,16 @@ Foto profil dengan inisial sebagai cadangan.
 <UiAvatar class="size-12 rounded-lg"><UiAvatarFallback class="rounded-lg">RP</UiAvatarFallback></UiAvatar>
 ```
 
-Beberapa avatar bertumpuk: [`AvatarGroup`](./avatar-group).
+Stacked avatars: [`AvatarGroup`](./avatar-group).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Avatar, AvatarFallback, AvatarImage } from '@unuy/vue/avatar'
 ```
 
-Komponen: `UiAvatar`, `UiAvatarFallback`, `UiAvatarImage`
+Components: `UiAvatar`, `UiAvatarFallback`, `UiAvatarImage`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Avatar](https://www.shadcn-vue.com/docs/components/avatar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Avatar](https://www.shadcn-vue.com/docs/components/avatar); styles already use the UNU tokens.

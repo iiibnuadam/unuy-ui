@@ -2,7 +2,7 @@
 
 # Input
 
-Input teks. Mendukung `v-model`, semua atribut `<input>`, dan `aria-invalid` untuk state error.
+A text input. Supports `v-model`, every `<input>` attribute and `aria-invalid` for the error state.
 
 <Demo>
 <div class="grid w-full max-w-sm gap-3">
@@ -24,16 +24,16 @@ Input teks. Mendukung `v-model`, semua atribut `<input>`, dan `aria-invalid` unt
 </div>
 ```
 
-Pencarian dengan debounce: [`SearchInput`](./search-input). Prefix/suffix: [`InputGroup`](./input-group).
+Debounced search: [`SearchInput`](./search-input). Prefix/suffix: [`InputGroup`](./input-group).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Input } from '@unuy/vue/input'
 ```
 
-Komponen: `UiInput`
+Components: `UiInput`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Input](https://www.shadcn-vue.com/docs/components/input); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Input](https://www.shadcn-vue.com/docs/components/input); styles already use the UNU tokens.

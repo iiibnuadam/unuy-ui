@@ -1,6 +1,6 @@
 # Empty State
 
-Dua kondisi wajib dibedakan: **belum ada data** dan **pencarian tidak ditemukan**. `DataTable` memilih otomatis lewat prop `searchActive`. Gambarnya memakai [ilustrasi standar](/components/illustration) `empty` dan `search`.
+Always tell two cases apart: **no data yet** and **nothing found for a search**. `DataTable` picks the right one through its `searchActive` prop. The pictures are the `empty` and `search` [standard illustrations](/components/illustration).
 
 <script setup>
 import { Plus } from '@lucide/vue'
@@ -25,11 +25,11 @@ import { Plus } from '@lucide/vue'
 <UiEmptyState illustration="documents" title="Pilih filter terlebih dahulu" description="Pilih tahun akademik dan program studi untuk melihat data." />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `variant` | `'empty' \| 'search'` | `'empty'` |
-| `title`, `description` | `string` | teks bawaan per varian |
-| `illustration` | nama [ilustrasi](/components/illustration), atau `false` untuk ikon | `'empty'` / `'search'` |
-| `icon` | `Component` — tampilkan ikon (dalam lingkaran) alih-alih ilustrasi | — |
-| `image` | `string` — URL gambar sendiri | — |
-| slot default | tombol aksi | — |
+| `title`, `description` | `string` | built-in text per variant |
+| `illustration` | an [illustration](/components/illustration) name, or `false` for an icon | `'empty'` / `'search'` |
+| `icon` | `Component` — show an icon (in a circle) instead of the illustration | — |
+| `image` | `string` — URL of your own picture | — |
+| default slot | action buttons | — |

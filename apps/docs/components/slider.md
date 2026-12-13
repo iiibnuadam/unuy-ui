@@ -2,7 +2,7 @@
 
 # Slider
 
-Penggeser nilai atau rentang.
+Drag to pick a value or a range.
 
 <script setup>
 import { ref } from 'vue'
@@ -32,12 +32,12 @@ const ipk = ref([2.75, 4])
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Slider } from '@unuy/vue/slider'
 ```
 
-Komponen: `UiSlider`
+Components: `UiSlider`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Slider](https://www.shadcn-vue.com/docs/components/slider); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Slider](https://www.shadcn-vue.com/docs/components/slider); styles already use the UNU tokens.

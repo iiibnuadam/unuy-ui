@@ -2,7 +2,7 @@
 
 # Range Calendar
 
-Kalender untuk memilih rentang tanggal (mis. periode KRS).
+A calendar for picking a date range (e.g. the course registration period).
 
 <Demo center>
 <UiRangeCalendar locale="id-ID" class="rounded-lg border" />
@@ -14,12 +14,12 @@ Kalender untuk memilih rentang tanggal (mis. periode KRS).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { RangeCalendar } from '@unuy/vue/range-calendar'
 ```
 
-Komponen: `UiRangeCalendar`, `UiRangeCalendarCell`, `UiRangeCalendarCellTrigger`, `UiRangeCalendarGrid`, `UiRangeCalendarGridBody`, `UiRangeCalendarGridHead`, `UiRangeCalendarGridRow`, `UiRangeCalendarHeadCell`, `UiRangeCalendarHeader`, `UiRangeCalendarHeading`, `UiRangeCalendarNextButton`, `UiRangeCalendarPrevButton`
+Components: `UiRangeCalendar`, `UiRangeCalendarCell`, `UiRangeCalendarCellTrigger`, `UiRangeCalendarGrid`, `UiRangeCalendarGridBody`, `UiRangeCalendarGridHead`, `UiRangeCalendarGridRow`, `UiRangeCalendarHeadCell`, `UiRangeCalendarHeader`, `UiRangeCalendarHeading`, `UiRangeCalendarNextButton`, `UiRangeCalendarPrevButton`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Range Calendar](https://www.shadcn-vue.com/docs/components/range-calendar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Range Calendar](https://www.shadcn-vue.com/docs/components/range-calendar); styles already use the UNU tokens.

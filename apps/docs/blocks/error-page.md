@@ -14,4 +14,4 @@ defineProps<{ error: NuxtError }>()
 </template>
 ```
 
-`code`: 401, 403, 404, 500, 503 punya teks bawaan; kode lain memakai teks 500. Props `title`, `description`, `homeHref`, `homeLabel` untuk mengganti. `image` mengganti angka kode dengan ilustrasi (mis. halaman "Kendala Login"). Tombol "Coba lagi" muncul untuk kode ≥ 500 (emit `retry`).
+`code`: 401, 403, 404, 500 and 503 have built-in text; other codes use the 500 text. Override it with the `title`, `description`, `homeHref` and `homeLabel` props. `illustration` (a [standard illustration](/components/illustration) name) or `image` (your own URL) replaces the code number with a picture, e.g. a "Login problem" page. A "Try again" button shows for codes ≥ 500 (emits `retry`).

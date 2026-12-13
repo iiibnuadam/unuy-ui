@@ -1,6 +1,6 @@
 # Import Dialog
 
-Dialog import data dari Excel/CSV: tautan template, catatan, unggah dengan progres dan error. Komponen tidak mem-parsing file; Anda menerima `upload(file)` lalu menampilkan hasil validasi, mis. `DataTable` dengan `rowClass` untuk menyorot baris bermasalah.
+A dialog to import data from Excel/CSV: a template link, notes, and an upload with progress and errors. It does not parse the file; you receive `upload(file)` and then show the validation result, e.g. a `DataTable` with `rowClass` to highlight rows with problems.
 
 <script setup>
 import { ref } from 'vue'
@@ -37,16 +37,16 @@ function upload() {
 <UiDataTable :columns="cols" :data="rows" :row-class="r => r.errors.length && 'bg-warning/10'" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model:open` | `boolean` | `false` |
-| `title` / `description` | `string` | `'Import Data'` / teks bawaan |
+| `title` / `description` | `string` | `'Import Data'` / built-in text |
 | `templateHref` / `templateLabel` | `string` | — / `'Unduh template'` |
 | `accept` | `string` | `'.xlsx,.xls,.csv'` |
 | `maxSizeMb` | `number` | `10` |
-| `notes` | `string[]` — kotak peringatan | — |
+| `notes` | `string[]` — a warning box | — |
 | `loading` / `progress` | `boolean` / `number` | — |
 | `error` | `string \| null` | — |
 | `submitLabel` / `cancelLabel` | `string` | `'Import'` / `'Batalkan'` |
 
-Emit `upload(file: File)`.
+Emits `upload(file: File)`.

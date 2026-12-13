@@ -2,7 +2,7 @@
 
 # Questionnaire
 
-Kuesioner bertahap (satu pertanyaan per langkah) dengan validasi, pilihan, dan navigasi. Cocok untuk survei kepuasan atau EDOM.
+A step-by-step questionnaire (one question per step) with validation, choices and navigation. Good for satisfaction surveys or lecturer evaluations (EDOM).
 
 <script setup>
 import { toast } from '@unuy/vue'
@@ -74,16 +74,16 @@ const items = [
 </template>
 ```
 
-Untuk form biasa (semua field sekaligus) pakai [`DynamicForm`](./dynamic-form).
+For a normal form (every field at once) use [`DynamicForm`](./dynamic-form).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSubmit, QuestionnaireTitle } from '@unuy/vue/questionnaire'
 ```
 
-Komponen: `UiQuestionnaire`, `UiQuestionnaireActions`, `UiQuestionnaireChoice`, `UiQuestionnaireChoiceDescription`, `UiQuestionnaireChoices`, `UiQuestionnaireDescription`, `UiQuestionnaireError`, `UiQuestionnaireInput`, `UiQuestionnaireItem`, `UiQuestionnaireNext`, `UiQuestionnairePrevious`, `UiQuestionnaireProgress`, `UiQuestionnaireSkip`, `UiQuestionnaireSubmit`, `UiQuestionnaireTitle`
+Components: `UiQuestionnaire`, `UiQuestionnaireActions`, `UiQuestionnaireChoice`, `UiQuestionnaireChoiceDescription`, `UiQuestionnaireChoices`, `UiQuestionnaireDescription`, `UiQuestionnaireError`, `UiQuestionnaireInput`, `UiQuestionnaireItem`, `UiQuestionnaireNext`, `UiQuestionnairePrevious`, `UiQuestionnaireProgress`, `UiQuestionnaireSkip`, `UiQuestionnaireSubmit`, `UiQuestionnaireTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Questionnaire](https://www.shadcn-vue.com/docs/components/questionnaire); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Questionnaire](https://www.shadcn-vue.com/docs/components/questionnaire); styles already use the UNU tokens.

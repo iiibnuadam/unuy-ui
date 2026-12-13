@@ -2,7 +2,7 @@
 
 # Context Menu
 
-Menu klik kanan.
+A right-click menu.
 
 <Demo>
 <UiContextMenu>
@@ -30,12 +30,12 @@ Menu klik kanan.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from '@unuy/vue/context-menu'
 ```
 
-Komponen: `UiContextMenu`, `UiContextMenuCheckboxItem`, `UiContextMenuContent`, `UiContextMenuGroup`, `UiContextMenuItem`, `UiContextMenuLabel`, `UiContextMenuRadioGroup`, `UiContextMenuRadioItem`, `UiContextMenuSeparator`, `UiContextMenuShortcut`, `UiContextMenuSub`, `UiContextMenuSubContent`, `UiContextMenuSubTrigger`, `UiContextMenuTrigger`
+Components: `UiContextMenu`, `UiContextMenuCheckboxItem`, `UiContextMenuContent`, `UiContextMenuGroup`, `UiContextMenuItem`, `UiContextMenuLabel`, `UiContextMenuRadioGroup`, `UiContextMenuRadioItem`, `UiContextMenuSeparator`, `UiContextMenuShortcut`, `UiContextMenuSub`, `UiContextMenuSubContent`, `UiContextMenuSubTrigger`, `UiContextMenuTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Context Menu](https://www.shadcn-vue.com/docs/components/context-menu); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Context Menu](https://www.shadcn-vue.com/docs/components/context-menu); styles already use the UNU tokens.

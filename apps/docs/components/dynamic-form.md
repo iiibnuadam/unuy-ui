@@ -1,6 +1,6 @@
 # Dynamic Form
 
-Form dari daftar field + skema zod. Cocok untuk dialog tambah/ubah — agent cukup menulis config.
+A form built from a field list + a zod schema. Good for add/edit dialogs: an agent only writes the config.
 
 ::: code-group
 
@@ -75,24 +75,24 @@ const fields: FieldConfig[] = [
 </template>
 ```
 
-## Tipe field
+## Field types
 
 `text` `email` `number` `password` `tel` `url` `time` `textarea` `select` `multiselect` `radio` `checkbox` `switch` `date` `file` `richtext` `custom`
 
-`custom` merender slot `field-<name>` dengan `{ field, value, handleChange, errors }`.
+`custom` renders the slot `field-<name>` with `{ field, value, handleChange, errors }`.
 
 ## FieldConfig
 
-| Key | Keterangan |
+| Key | Description |
 |---|---|
-| `name`, `type` | wajib |
+| `name`, `type` | required |
 | `label`, `description`, `placeholder`, `disabled` | |
-| `options` | untuk `select` / `multiselect` / `radio` |
-| `colSpan` | `2` = lebar penuh di layout 2 kolom |
+| `options` | for `select` / `multiselect` / `radio` |
+| `colSpan` | `2` = full width in a 2-column layout |
 | `rows` | `textarea` |
 | `accept`, `multiple` | `file` |
-| `showIf(values)` | tampil kondisional |
+| `showIf(values)` | show conditionally |
 
 ## Props
 
-`fields`, `schema`, `initialValues`, `columns` (1/2), `submitText`, `cancelText`, `hideActions`, `loading`. Emit `submit(values)`, `cancel`. Slot `actions` untuk tombol sendiri. `ref` mengekspos `form` (vee-validate).
+`fields`, `schema`, `initialValues`, `columns` (1/2), `submitText`, `cancelText`, `hideActions`, `loading`. Emits `submit(values)`, `cancel`. Slot `actions` for your own buttons. The `ref` exposes `form` (vee-validate).

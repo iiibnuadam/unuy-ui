@@ -2,7 +2,7 @@
 
 # Navigation Menu
 
-Navigasi situs dengan submenu (mega menu).
+Site navigation with submenus (mega menu).
 
 <Demo>
 <UiNavigationMenu>
@@ -40,12 +40,12 @@ Navigasi situs dengan submenu (mega menu).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@unuy/vue/navigation-menu'
 ```
 
-Komponen: `UiNavigationMenu`, `UiNavigationMenuContent`, `UiNavigationMenuIndicator`, `UiNavigationMenuItem`, `UiNavigationMenuLink`, `UiNavigationMenuList`, `UiNavigationMenuTrigger`, `UiNavigationMenuViewport`
+Components: `UiNavigationMenu`, `UiNavigationMenuContent`, `UiNavigationMenuIndicator`, `UiNavigationMenuItem`, `UiNavigationMenuLink`, `UiNavigationMenuList`, `UiNavigationMenuTrigger`, `UiNavigationMenuViewport`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Navigation Menu](https://www.shadcn-vue.com/docs/components/navigation-menu); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Navigation Menu](https://www.shadcn-vue.com/docs/components/navigation-menu); styles already use the UNU tokens.

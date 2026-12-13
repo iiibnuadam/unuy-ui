@@ -1,6 +1,6 @@
 # Settings
 
-Halaman pengaturan: daftar bagian di kiri, kartu bagian dengan header abu-abu, dan baris judul + deskripsi + kontrol (switch, input, select) di kanan.
+A settings page: a section list on the left, section cards with a gray header, and rows of title + description + control (switch, input, select) on the right.
 
 <Demo src="/preview/settings" :height="820" />
 
@@ -25,10 +25,10 @@ const indexable = ref(true)
 </template>
 ```
 
-| Komponen | Props / slot |
+| Component | Props / slot |
 |---|---|
-| `SettingsLayout` | `sections: { id, label }[]`, `v-model` (id aktif); slot default (dapat `active`) |
-| `SettingsSection` | `title`, `description`; slot default (baris), `actions` (kanan header), `footer` (tombol simpan) |
-| `SettingsRow` | `title`, `description`, `for` (id kontrol); slot default = kontrol |
+| `SettingsLayout` | `sections: { id, label }[]`, `v-model` (active id); default slot (receives `active`) |
+| `SettingsSection` | `title`, `description`; default slot (rows), `actions` (right of the header), `footer` (save button) |
+| `SettingsRow` | `title`, `description`, `for` (control id); default slot = the control |
 
-Pelengkap di demo: `PageHeader` dengan aksi, `HeaderDetail` dengan `fields` (strip status/URL/tanggal), `Switch` dengan `icons`, dan slot `sidebar-context` + `navbar-actions` di `AppShell`.
+Also in the demo: `PageHeader` with actions, `HeaderDetail` with `fields` (a status/URL/date strip), `Switch` with `icons`, and the `sidebar-context` + `navbar-actions` slots of `AppShell`.

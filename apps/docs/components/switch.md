@@ -2,7 +2,7 @@
 
 # Switch
 
-Saklar on/off untuk pengaturan yang langsung berlaku. Ukuran default 44×24 (Preline); `size="sm"` untuk versi kecil; `icons` menampilkan ✕/✓ di dalam saklar.
+An on/off switch for settings that apply at once. The default size is 44×24 (Preline); `size="sm"` is the small one; `icons` shows ✕/✓ inside the switch.
 
 <Demo>
 <div class="grid gap-4">
@@ -20,16 +20,16 @@ Saklar on/off untuk pengaturan yang langsung berlaku. Ukuran default 44×24 (Pre
 </div>
 ```
 
-Untuk halaman pengaturan berisi banyak saklar pakai block [Settings](/blocks/settings).
+For a settings page full of switches use the [Settings](/blocks/settings) block.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Switch } from '@unuy/vue/switch'
 ```
 
-Komponen: `UiSwitch`
+Components: `UiSwitch`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Switch](https://www.shadcn-vue.com/docs/components/switch); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Switch](https://www.shadcn-vue.com/docs/components/switch); styles already use the UNU tokens.

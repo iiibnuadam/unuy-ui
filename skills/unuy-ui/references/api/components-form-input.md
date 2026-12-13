@@ -4,7 +4,7 @@
 
 ## Button
 
-shadcn-vue Button dengan bentuk UNU (`rounded-lg`, `shadow-xs`), varian `success`, dan prop `loading`.
+The shadcn-vue Button with the UNU shape (`rounded-lg`, `shadow-xs`), a `success` variant and a `loading` prop.
 
 ```vue
 <UiButton><Plus /> Tambah Data</UiButton>
@@ -12,14 +12,14 @@ shadcn-vue Button dengan bentuk UNU (`rounded-lg`, `shadow-xs`), varian `success
 <UiButton :loading="saving">Simpan</UiButton>
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `variant` | `'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'link' \| 'destructive' \| 'success' \| 'gold'` | `'default'` |
 | `size` | `'default' \| 'xs' \| 'sm' \| 'lg' \| 'icon' \| 'icon-xs' \| 'icon-sm' \| 'icon-lg'` | `'default'` |
 | `loading` | `boolean` — spinner + disabled | `false` |
-| `as` / `as-child` | dari reka-ui `Primitive` | `'button'` |
+| `as` / `as-child` | from the reka-ui `Primitive` | `'button'` |
 
-Aturan: aksi utama selalu ikon + teks; tombol icon-only wajib `aria-label`.
+Rule: primary actions always have an icon + text; icon-only buttons need an `aria-label`.
 
 ---
 
@@ -27,7 +27,7 @@ Aturan: aksi utama selalu ikon + teks; tombol icon-only wajib `aria-label`.
 
 # Button Group
 
-Beberapa tombol yang menyatu.
+Several buttons joined together.
 
 ```vue
 
@@ -47,15 +47,15 @@ Beberapa tombol yang menyatu.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ButtonGroup, ButtonGroupText } from '@unuy/vue/button-group'
 ```
 
-Komponen: `UiButtonGroup`, `UiButtonGroupSeparator`, `UiButtonGroupText`
+Components: `UiButtonGroup`, `UiButtonGroupSeparator`, `UiButtonGroupText`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Button Group](https://www.shadcn-vue.com/docs/components/button-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Button Group](https://www.shadcn-vue.com/docs/components/button-group); styles already use the UNU tokens.
 
 ---
 
@@ -63,7 +63,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Button Group](https:/
 
 # Calendar
 
-Kalender (nilai `DateValue` dari `@internationalized/date`). Untuk input tanggal di form pakai [`DatePicker`](./date-picker).
+A calendar (a `DateValue` from `@internationalized/date`). For a date input in a form use [`DatePicker`](./date-picker).
 
 ```vue
 <UiCalendar locale="id-ID" class="rounded-lg border" />
@@ -71,15 +71,15 @@ Kalender (nilai `DateValue` dari `@internationalized/date`). Untuk input tanggal
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Calendar } from '@unuy/vue/calendar'
 ```
 
-Komponen: `UiCalendar`, `UiCalendarCell`, `UiCalendarCellTrigger`, `UiCalendarGrid`, `UiCalendarGridBody`, `UiCalendarGridHead`, `UiCalendarGridRow`, `UiCalendarHeadCell`, `UiCalendarHeader`, `UiCalendarHeading`, `UiCalendarNextButton`, `UiCalendarPrevButton`
+Components: `UiCalendar`, `UiCalendarCell`, `UiCalendarCellTrigger`, `UiCalendarGrid`, `UiCalendarGridBody`, `UiCalendarGridHead`, `UiCalendarGridRow`, `UiCalendarHeadCell`, `UiCalendarHeader`, `UiCalendarHeading`, `UiCalendarNextButton`, `UiCalendarPrevButton`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Calendar](https://www.shadcn-vue.com/docs/components/calendar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Calendar](https://www.shadcn-vue.com/docs/components/calendar); styles already use the UNU tokens.
 
 ---
 
@@ -87,7 +87,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Calendar](https://www
 
 # Checkbox
 
-Kotak centang. Dalam form, bungkus dengan `Field` atau `FormItem`.
+A checkbox. In a form, wrap it in `Field` or `FormItem`.
 
 ```vue
 
@@ -101,15 +101,15 @@ Kotak centang. Dalam form, bungkus dengan `Field` atau `FormItem`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Checkbox } from '@unuy/vue/checkbox'
 ```
 
-Komponen: `UiCheckbox`
+Components: `UiCheckbox`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Checkbox](https://www.shadcn-vue.com/docs/components/checkbox); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Checkbox](https://www.shadcn-vue.com/docs/components/checkbox); styles already use the UNU tokens.
 
 ---
 
@@ -117,7 +117,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Checkbox](https://www
 
 # Combobox
 
-Pilih satu dari daftar panjang dengan pencarian. Banyak pilihan: [`MultiSelect`](./multi-select).
+Pick one item from a long list, with search. For several picks: [`MultiSelect`](./multi-select).
 
 ```vue
 
@@ -141,48 +141,48 @@ Pilih satu dari daftar panjang dengan pencarian. Banyak pilihan: [`MultiSelect`]
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Combobox, ComboboxAnchor, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxItemIndicator, ComboboxList, ComboboxTrigger } from '@unuy/vue/combobox'
 ```
 
-Komponen: `UiCombobox`, `UiComboboxAnchor`, `UiComboboxEmpty`, `UiComboboxGroup`, `UiComboboxInput`, `UiComboboxItem`, `UiComboboxItemIndicator`, `UiComboboxList`, `UiComboboxSeparator`, `UiComboboxTrigger`, `UiComboboxViewport`
+Components: `UiCombobox`, `UiComboboxAnchor`, `UiComboboxEmpty`, `UiComboboxGroup`, `UiComboboxInput`, `UiComboboxItem`, `UiComboboxItemIndicator`, `UiComboboxList`, `UiComboboxSeparator`, `UiComboboxTrigger`, `UiComboboxViewport`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Combobox](https://www.shadcn-vue.com/docs/components/combobox); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Combobox](https://www.shadcn-vue.com/docs/components/combobox); styles already use the UNU tokens.
 
 ---
 
 ## Date Picker
 
-Tombol + kalender dalam popover. `v-model` berupa string ISO `YYYY-MM-DD` — format yang dipakai API.
+A button plus a calendar in a popover. `v-model` is an ISO `YYYY-MM-DD` string, the format APIs use.
 
 ```vue
 <UiDatePicker v-model="startDate" min="2026-01-01" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string \| null` (ISO) | `null` |
 | `min` / `max` | `string` (ISO) | — |
 | `locale` | `string` | `'id-ID'` |
 | `placeholder` | `string` | `'Pilih tanggal'` |
 
-Rentang tanggal: `RangeCalendar`. Waktu: `<UiInput type="time" />` (native, tidak perlu komponen).
+Date range: [`DateRangePicker`](./date-range-picker). Time: `<UiInput type="time" />` (native, no component needed).
 
 ---
 
 ## Date Range Picker
 
-Rentang tanggal untuk filter (log aktivitas, laporan). Nilai `{ start, end }` dalam ISO `YYYY-MM-DD`.
+A date range for filters (activity logs, reports). The value is `{ start, end }` in ISO `YYYY-MM-DD`.
 
 ```vue
 <UiDateRangePicker v-model="periode" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `v-model` | `{ start: string \| null, end: string \| null }` | kosong |
+| `v-model` | `{ start: string \| null, end: string \| null }` | empty |
 | `placeholder` | `string` | `'Pilih rentang tanggal'` |
 | `locale` | `string` | `'id-ID'` |
 | `min` / `max` | `string` (ISO) | — |
@@ -195,7 +195,7 @@ Rentang tanggal untuk filter (log aktivitas, laporan). Nilai `{ start, end }` da
 
 ## Dynamic Form
 
-Form dari daftar field + skema zod. Cocok untuk dialog tambah/ubah — agent cukup menulis config.
+A form built from a field list + a zod schema. Good for add/edit dialogs: an agent only writes the config.
 
 ::: code-group
 
@@ -224,27 +224,27 @@ bun add vee-validate @vee-validate/zod zod@3
 </template>
 ```
 
-## Tipe field
+## Field types
 
 `text` `email` `number` `password` `tel` `url` `time` `textarea` `select` `multiselect` `radio` `checkbox` `switch` `date` `file` `richtext` `custom`
 
-`custom` merender slot `field-<name>` dengan `{ field, value, handleChange, errors }`.
+`custom` renders the slot `field-<name>` with `{ field, value, handleChange, errors }`.
 
 ## FieldConfig
 
-| Key | Keterangan |
+| Key | Description |
 |---|---|
-| `name`, `type` | wajib |
+| `name`, `type` | required |
 | `label`, `description`, `placeholder`, `disabled` | |
-| `options` | untuk `select` / `multiselect` / `radio` |
-| `colSpan` | `2` = lebar penuh di layout 2 kolom |
+| `options` | for `select` / `multiselect` / `radio` |
+| `colSpan` | `2` = full width in a 2-column layout |
 | `rows` | `textarea` |
 | `accept`, `multiple` | `file` |
-| `showIf(values)` | tampil kondisional |
+| `showIf(values)` | show conditionally |
 
 ## Props
 
-`fields`, `schema`, `initialValues`, `columns` (1/2), `submitText`, `cancelText`, `hideActions`, `loading`. Emit `submit(values)`, `cancel`. Slot `actions` untuk tombol sendiri. `ref` mengekspos `form` (vee-validate).
+`fields`, `schema`, `initialValues`, `columns` (1/2), `submitText`, `cancelText`, `hideActions`, `loading`. Emits `submit(values)`, `cancel`. Slot `actions` for your own buttons. The `ref` exposes `form` (vee-validate).
 
 ---
 
@@ -252,7 +252,7 @@ bun add vee-validate @vee-validate/zod zod@3
 
 # Field
 
-Susunan label, input, deskripsi, dan pesan error. Dipakai untuk form tanpa vee-validate; dengan vee-validate pakai [`Form`](./form) atau [`DynamicForm`](./dynamic-form).
+Lays out a label, input, description and error message. For forms without vee-validate; with vee-validate use [`Form`](./form) or [`DynamicForm`](./dynamic-form).
 
 ```vue
 <UiFieldSet class="w-full max-w-md">
@@ -277,48 +277,48 @@ Susunan label, input, deskripsi, dan pesan error. Dipakai untuk form tanpa vee-v
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from '@unuy/vue/field'
 ```
 
-Komponen: `UiField`, `UiFieldContent`, `UiFieldDescription`, `UiFieldError`, `UiFieldGroup`, `UiFieldLabel`, `UiFieldLegend`, `UiFieldSeparator`, `UiFieldSet`, `UiFieldTitle`
+Components: `UiField`, `UiFieldContent`, `UiFieldDescription`, `UiFieldError`, `UiFieldGroup`, `UiFieldLabel`, `UiFieldLegend`, `UiFieldSeparator`, `UiFieldSet`, `UiFieldTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Field](https://www.shadcn-vue.com/docs/components/field); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Field](https://www.shadcn-vue.com/docs/components/field); styles already use the UNU tokens.
 
 ---
 
 ## File Upload
 
-Dropzone dengan pratinjau gambar dan validasi ukuran.
+A dropzone with image previews and size validation.
 
 ```vue
 <UiFileUpload v-model="files" accept="image/*,.pdf" :max-size-mb="5" multiple @error="toast.error" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `v-model` | `(File \| string)[]` — string = URL file yang sudah ada | `[]` |
+| `v-model` | `(File \| string)[]` — a string is the URL of an existing file | `[]` |
 | `accept` | `string` | — |
 | `maxSizeMb` | `number` | `5` |
 | `multiple` | `boolean` | `false` |
 | `hint` | `string` | `'PNG, JPG atau PDF, maks 5MB'` |
 | `label` / `browseLabel` | `string` | `'Seret file Anda ke sini atau'` / `'Telusuri'` |
 | `maxFiles` | `number` | — |
-| `progress` | `(number \| undefined)[]` — progres per file (0–100), urutan sama dengan model; 100 = ikon centang | — |
-| `fileErrors` | `(string \| undefined)[]` — error per file, baris jadi merah | — |
+| `progress` | `(number \| undefined)[]` — progress per file (0–100), in model order; 100 = check icon | — |
+| `fileErrors` | `(string \| undefined)[]` — an error per file; the row turns red | — |
 | `invalid` / `disabled` | `boolean` | `false` |
 
-Emit `error(message)` saat file ditolak.
+Emits `error(message)` when a file is rejected.
 
-## Progres unggah
+## Upload progress
 
 ```vue
 <UiFileUpload v-model="files" multiple :progress="progress" :file-errors="errors" />
 ```
 
-`progress` dan `fileErrors` diisi dari proses unggah Anda (mis. `onUploadProgress` axios).
+Fill `progress` and `fileErrors` from your upload code (e.g. axios `onUploadProgress`).
 
 ---
 
@@ -326,7 +326,7 @@ Emit `error(message)` saat file ditolak.
 
 # Form
 
-Integrasi vee-validate + zod: `FormField` dari vee-validate, sisanya komponen ini. Untuk form berbasis konfigurasi pakai [`DynamicForm`](./dynamic-form).
+vee-validate + zod integration: `FormField` comes from vee-validate, the rest from this component. For config-driven forms use [`DynamicForm`](./dynamic-form).
 
 ```vue
 
@@ -352,15 +352,15 @@ pnpm add vee-validate @vee-validate/zod zod@3
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { FormControl, FormDescription, FormItem, FormLabel, FormMessage } from '@unuy/vue/form'
 ```
 
-Komponen: `UiFormControl`, `UiFormDescription`, `UiFormItem`, `UiFormLabel`, `UiFormMessage`
+Components: `UiFormControl`, `UiFormDescription`, `UiFormItem`, `UiFormLabel`, `UiFormMessage`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Form](https://www.shadcn-vue.com/docs/components/form); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Form](https://www.shadcn-vue.com/docs/components/form); styles already use the UNU tokens.
 
 ---
 
@@ -368,7 +368,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Form](https://www.sha
 
 # Input
 
-Input teks. Mendukung `v-model`, semua atribut `<input>`, dan `aria-invalid` untuk state error.
+A text input. Supports `v-model`, every `<input>` attribute and `aria-invalid` for the error state.
 
 ```vue
 <div class="grid w-full max-w-sm gap-3">
@@ -380,19 +380,19 @@ Input teks. Mendukung `v-model`, semua atribut `<input>`, dan `aria-invalid` unt
 </div>
 ```
 
-Pencarian dengan debounce: [`SearchInput`](./search-input). Prefix/suffix: [`InputGroup`](./input-group).
+Debounced search: [`SearchInput`](./search-input). Prefix/suffix: [`InputGroup`](./input-group).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Input } from '@unuy/vue/input'
 ```
 
-Komponen: `UiInput`
+Components: `UiInput`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Input](https://www.shadcn-vue.com/docs/components/input); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Input](https://www.shadcn-vue.com/docs/components/input); styles already use the UNU tokens.
 
 ---
 
@@ -400,7 +400,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Input](https://www.sh
 
 # Input Group
 
-Input dengan ikon, teks, atau tombol di depan/belakang.
+An input with an icon, text or button before or after it.
 
 ```vue
 
@@ -425,15 +425,15 @@ Input dengan ikon, teks, atau tombol di depan/belakang.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@unuy/vue/input-group'
 ```
 
-Komponen: `UiInputGroup`, `UiInputGroupAddon`, `UiInputGroupButton`, `UiInputGroupInput`, `UiInputGroupText`, `UiInputGroupTextarea`
+Components: `UiInputGroup`, `UiInputGroupAddon`, `UiInputGroupButton`, `UiInputGroupInput`, `UiInputGroupText`, `UiInputGroupTextarea`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Input Group](https://www.shadcn-vue.com/docs/components/input-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Input Group](https://www.shadcn-vue.com/docs/components/input-group); styles already use the UNU tokens.
 
 ---
 
@@ -441,7 +441,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Input Group](https://
 
 # Input Otp
 
-Input kode OTP (vue-input-otp). Untuk angka per kotak tanpa paste-handling khusus ada juga [`PinInput`](./pin-input).
+A one-time code input (vue-input-otp). For one digit per box without special paste handling there is also [`PinInput`](./pin-input).
 
 ```vue
 
@@ -460,15 +460,15 @@ Input kode OTP (vue-input-otp). Untuk angka per kotak tanpa paste-handling khusu
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@unuy/vue/input-otp'
 ```
 
-Komponen: `UiInputOTP`, `UiInputOTPGroup`, `UiInputOTPSeparator`, `UiInputOTPSlot`
+Components: `UiInputOTP`, `UiInputOTPGroup`, `UiInputOTPSeparator`, `UiInputOTPSlot`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Input Otp](https://www.shadcn-vue.com/docs/components/input-otp); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Input Otp](https://www.shadcn-vue.com/docs/components/input-otp); styles already use the UNU tokens.
 
 ---
 
@@ -476,7 +476,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Input Otp](https://ww
 
 # Label
 
-Label form yang terhubung ke input lewat `for`.
+A form label tied to its input through `for`.
 
 ```vue
 <div class="grid gap-2"><UiLabel for="lbl">Alamat email</UiLabel><UiInput id="lbl" class="w-72" /></div>
@@ -484,57 +484,57 @@ Label form yang terhubung ke input lewat `for`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Label } from '@unuy/vue/label'
 ```
 
-Komponen: `UiLabel`
+Components: `UiLabel`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Label](https://www.shadcn-vue.com/docs/components/label); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Label](https://www.shadcn-vue.com/docs/components/label); styles already use the UNU tokens.
 
 ---
 
 ## List Editor
 
-Input + tombol Tambah + daftar dengan hapus. Untuk kategori, persyaratan, tag sederhana (pola dialog "Kategori" dan field "Persyaratan" di Website Builder).
+An input, an Add button and a list with delete. For categories, requirements and simple tags (the "Kategori" dialog and "Persyaratan" field pattern from the Website Builder). An empty list shows the standard illustration.
 
 ```vue
 <UiListEditor v-model="kategori" placeholder="Nama kategori" @add="simpan" @remove="hapus" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string[]` | `[]` |
 | `placeholder` / `addLabel` | `string` | `'Tulis lalu tekan Enter'` / `'Tambah'` |
-| `emptyTitle` / `emptyDescription` | `string` | teks bawaan |
-| `searchAfter` | `number \| false` — kotak cari muncul jika item lebih dari ini | `5` |
+| `emptyTitle` / `emptyDescription` | `string` | built-in text |
+| `searchAfter` | `number \| false` — a search box shows when there are more items than this | `5` |
 | `max` | `number` | — |
-| `allowDuplicates` | `boolean` (cek tanpa beda huruf besar/kecil) | `false` |
+| `allowDuplicates` | `boolean` (case-insensitive check) | `false` |
 | `numbered` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 
-Emit `add(value)`, `remove(value, index)`. Slot `item` (`{ value, index }`).
+Emits `add(value)`, `remove(value, index)`. Slot `item` (`{ value, index }`).
 
 ---
 
 ## Multi Select
 
-Pilihan banyak dengan pencarian; juga dipakai sebagai filter.
+Several picks with search; also used as a filter.
 
 ```vue
 <UiMultiSelect v-model="prodi" :options="options" placeholder="Semua Program Studi" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string[]` | — |
 | `options` | `{ value: string, label: string }[]` | — |
 | `placeholder` / `searchPlaceholder` / `emptyText` | `string` | `'Pilih...'` / `'Cari...'` / `'Tidak ada data'` |
 | `disabled` | `boolean` | `false` |
 
-Satu pilihan dengan pencarian: `Combobox`. Tanpa pencarian: `Select`.
+One pick with search: `Combobox`. Without search: `Select`.
 
 ---
 
@@ -542,7 +542,7 @@ Satu pilihan dengan pencarian: `Combobox`. Tanpa pencarian: `Select`.
 
 # Native Select
 
-`<select>` bawaan browser dengan gaya UNU.
+The browser's own `<select>` with UNU styling.
 
 ```vue
 <UiNativeSelect class="w-64">
@@ -554,21 +554,21 @@ Satu pilihan dengan pencarian: `Combobox`. Tanpa pencarian: `Select`.
 </UiNativeSelect>
 ```
 
-::: warning Tidak dipakai di UNUY
-Dropdown bawaan browser tidak bisa mengikuti token (daftar opsinya digambar browser). Pakai [`Select`](./select) untuk pilihan biasa, [`Combobox`](./combobox) kalau opsinya banyak dan perlu dicari. Komponen ini hanya disimpan supaya kode lama tetap jalan.
+::: warning Not used in UNUY
+The browser draws its own option list, so it cannot follow the tokens. Use [`Select`](./select) for a normal choice and [`Combobox`](./combobox) when there are many options to search. This component is kept only so old code keeps working.
 :::
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@unuy/vue/native-select'
 ```
 
-Komponen: `UiNativeSelect`, `UiNativeSelectOptGroup`, `UiNativeSelectOption`
+Components: `UiNativeSelect`, `UiNativeSelectOptGroup`, `UiNativeSelectOption`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Native Select](https://www.shadcn-vue.com/docs/components/native-select); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Native Select](https://www.shadcn-vue.com/docs/components/native-select); styles already use the UNU tokens.
 
 ---
 
@@ -576,7 +576,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Native Select](https:
 
 # Number Field
 
-Input angka dengan tombol tambah/kurang dan format lokal.
+A number input with plus/minus buttons and locale formatting.
 
 ```vue
 
@@ -594,39 +594,39 @@ Input angka dengan tombol tambah/kurang dan format lokal.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { NumberField, NumberFieldContent, NumberFieldDecrement, NumberFieldIncrement, NumberFieldInput } from '@unuy/vue/number-field'
 ```
 
-Komponen: `UiNumberField`, `UiNumberFieldContent`, `UiNumberFieldDecrement`, `UiNumberFieldIncrement`, `UiNumberFieldInput`
+Components: `UiNumberField`, `UiNumberFieldContent`, `UiNumberFieldDecrement`, `UiNumberFieldIncrement`, `UiNumberFieldInput`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Number Field](https://www.shadcn-vue.com/docs/components/number-field); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Number Field](https://www.shadcn-vue.com/docs/components/number-field); styles already use the UNU tokens.
 
 ---
 
 ## Password Input
 
-Field password dengan tombol tampilkan, bar kekuatan, dan checklist syarat (pola "Strong Password" di Figma).
+A password field with a show button, a strength bar and a requirements checklist (the "Strong Password" pattern in Figma).
 
 ```vue
 <UiPasswordInput v-model="password" show-strength show-hints />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string` | `''` |
-| `showStrength` | `boolean` — bar bersegmen | `false` |
+| `showStrength` | `boolean` — segmented bar | `false` |
 | `showHints` | `boolean` — level + checklist | `false` |
-| `minLength` | `number` — untuk aturan bawaan | `8` |
-| `rules` | `{ label, test(value) }[]` — ganti aturan bawaan | panjang, huruf kecil, huruf besar, angka, simbol |
-| `toggleable` | `boolean` — tombol mata | `true` |
+| `minLength` | `number` — for the built-in rules | `8` |
+| `rules` | `{ label, test(value) }[]` — replaces the built-in rules | length, lowercase, uppercase, number, symbol |
+| `toggleable` | `boolean` — eye button | `true` |
 | `id` / `name` / `placeholder` / `autocomplete` | `string` | `autocomplete: 'new-password'` |
 | `disabled` / `required` / `invalid` | `boolean` | `false` |
 | `inputClass` | `string` | — |
 
-Ref terekspos: `score`, `level` (`'Kosong' \| 'Lemah' \| 'Sedang' \| 'Kuat'`), `valid` — mis. untuk menonaktifkan tombol simpan.
+Exposed refs: `score`, `level` (`'Kosong' \| 'Lemah' \| 'Sedang' \| 'Kuat'`, i.e. empty/weak/medium/strong), `valid` — e.g. to disable the save button.
 
 ---
 
@@ -634,7 +634,7 @@ Ref terekspos: `score`, `level` (`'Kosong' \| 'Lemah' \| 'Sedang' \| 'Kuat'`), `
 
 # Pin Input
 
-Kotak PIN per digit (nilai `number[]` jika `type="number"`). Dipakai di [`OtpForm`](/blocks/auth).
+One box per PIN digit (the value is `number[]` with `type="number"`). Used in [`OtpForm`](/blocks/auth).
 
 ```vue
 <UiPinInput id="pin" placeholder="○" type="number">
@@ -646,15 +646,15 @@ Kotak PIN per digit (nilai `number[]` jika `type="number"`). Dipakai di [`OtpFor
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { PinInput, PinInputGroup, PinInputSlot } from '@unuy/vue/pin-input'
 ```
 
-Komponen: `UiPinInput`, `UiPinInputGroup`, `UiPinInputSeparator`, `UiPinInputSlot`
+Components: `UiPinInput`, `UiPinInputGroup`, `UiPinInputSeparator`, `UiPinInputSlot`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Pin Input](https://www.shadcn-vue.com/docs/components/pin-input); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Pin Input](https://www.shadcn-vue.com/docs/components/pin-input); styles already use the UNU tokens.
 
 ---
 
@@ -662,7 +662,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Pin Input](https://ww
 
 # Questionnaire
 
-Kuesioner bertahap (satu pertanyaan per langkah) dengan validasi, pilihan, dan navigasi. Cocok untuk survei kepuasan atau EDOM.
+A step-by-step questionnaire (one question per step) with validation, choices and navigation. Good for satisfaction surveys or lecturer evaluations (EDOM).
 
 ```vue
 
@@ -692,19 +692,19 @@ Kuesioner bertahap (satu pertanyaan per langkah) dengan validasi, pilihan, dan n
 </template>
 ```
 
-Untuk form biasa (semua field sekaligus) pakai [`DynamicForm`](./dynamic-form).
+For a normal form (every field at once) use [`DynamicForm`](./dynamic-form).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSubmit, QuestionnaireTitle } from '@unuy/vue/questionnaire'
 ```
 
-Komponen: `UiQuestionnaire`, `UiQuestionnaireActions`, `UiQuestionnaireChoice`, `UiQuestionnaireChoiceDescription`, `UiQuestionnaireChoices`, `UiQuestionnaireDescription`, `UiQuestionnaireError`, `UiQuestionnaireInput`, `UiQuestionnaireItem`, `UiQuestionnaireNext`, `UiQuestionnairePrevious`, `UiQuestionnaireProgress`, `UiQuestionnaireSkip`, `UiQuestionnaireSubmit`, `UiQuestionnaireTitle`
+Components: `UiQuestionnaire`, `UiQuestionnaireActions`, `UiQuestionnaireChoice`, `UiQuestionnaireChoiceDescription`, `UiQuestionnaireChoices`, `UiQuestionnaireDescription`, `UiQuestionnaireError`, `UiQuestionnaireInput`, `UiQuestionnaireItem`, `UiQuestionnaireNext`, `UiQuestionnairePrevious`, `UiQuestionnaireProgress`, `UiQuestionnaireSkip`, `UiQuestionnaireSubmit`, `UiQuestionnaireTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Questionnaire](https://www.shadcn-vue.com/docs/components/questionnaire); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Questionnaire](https://www.shadcn-vue.com/docs/components/questionnaire); styles already use the UNU tokens.
 
 ---
 
@@ -712,7 +712,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Questionnaire](https:
 
 # Radio Group
 
-Pilih satu dari sedikit opsi yang semuanya terlihat.
+Pick one of a few options that are all visible.
 
 ```vue
 <UiRadioGroup default-value="reguler" class="gap-3">
@@ -724,15 +724,15 @@ Pilih satu dari sedikit opsi yang semuanya terlihat.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { RadioGroup, RadioGroupItem } from '@unuy/vue/radio-group'
 ```
 
-Komponen: `UiRadioGroup`, `UiRadioGroupItem`
+Components: `UiRadioGroup`, `UiRadioGroupItem`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Radio Group](https://www.shadcn-vue.com/docs/components/radio-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Radio Group](https://www.shadcn-vue.com/docs/components/radio-group); styles already use the UNU tokens.
 
 ---
 
@@ -740,7 +740,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Radio Group](https://
 
 # Range Calendar
 
-Kalender untuk memilih rentang tanggal (mis. periode KRS).
+A calendar for picking a date range (e.g. the course registration period).
 
 ```vue
 <UiRangeCalendar locale="id-ID" class="rounded-lg border" />
@@ -748,43 +748,43 @@ Kalender untuk memilih rentang tanggal (mis. periode KRS).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { RangeCalendar } from '@unuy/vue/range-calendar'
 ```
 
-Komponen: `UiRangeCalendar`, `UiRangeCalendarCell`, `UiRangeCalendarCellTrigger`, `UiRangeCalendarGrid`, `UiRangeCalendarGridBody`, `UiRangeCalendarGridHead`, `UiRangeCalendarGridRow`, `UiRangeCalendarHeadCell`, `UiRangeCalendarHeader`, `UiRangeCalendarHeading`, `UiRangeCalendarNextButton`, `UiRangeCalendarPrevButton`
+Components: `UiRangeCalendar`, `UiRangeCalendarCell`, `UiRangeCalendarCellTrigger`, `UiRangeCalendarGrid`, `UiRangeCalendarGridBody`, `UiRangeCalendarGridHead`, `UiRangeCalendarGridRow`, `UiRangeCalendarHeadCell`, `UiRangeCalendarHeader`, `UiRangeCalendarHeading`, `UiRangeCalendarNextButton`, `UiRangeCalendarPrevButton`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Range Calendar](https://www.shadcn-vue.com/docs/components/range-calendar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Range Calendar](https://www.shadcn-vue.com/docs/components/range-calendar); styles already use the UNU tokens.
 
 ---
 
 ## Rating
 
-Penilaian bintang atau hati. Memakai radio native, jadi bisa dipakai di form dan dengan keyboard (panah kiri/kanan).
+A star or heart rating. It uses native radios, so it works in forms and with the keyboard (left/right arrows).
 
 ```vue
 <UiRating v-model="nilai" clearable />
 <UiRating :model-value="4.0" readonly size="sm" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `v-model` | `number` (0 = belum dinilai) | `0` |
+| `v-model` | `number` (0 = not rated yet) | `0` |
 | `max` | `number` | `5` |
 | `icon` | `'star' \| 'heart' \| Component` | `'star'` |
 | `size` | `'sm' \| 'default' \| 'lg'` | `'default'` |
 | `readonly` / `disabled` | `boolean` | `false` |
-| `clearable` | `boolean` — klik nilai yang sama untuk reset ke 0 | `false` |
-| `name` | `string` — nama field form | otomatis |
-| `label` | `string` — label aksesibel grup | `'Rating'` |
+| `clearable` | `boolean` — click the same value to reset to 0 | `false` |
+| `name` | `string` — form field name | automatic |
+| `label` | `string` — accessible group label | `'Rating'` |
 
 ---
 
 ## Rich Text Editor
 
-Editor berbasis Tiptap. Butuh dependensi opsional:
+A Tiptap-based editor. It needs optional dependencies:
 
 ::: code-group
 
@@ -810,21 +810,21 @@ bun add @tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/
 <UiRichTextEditor v-model="description" placeholder="Tulis deskripsi..." />
 ```
 
-`v-model` berupa HTML (string kosong bila editor kosong). Props: `placeholder`, `disabled`.
+`v-model` is HTML (an empty string when the editor is empty). Props: `placeholder`, `disabled`.
 
 ---
 
 ## Search Input
 
-Input pencarian dengan ikon dan tombol hapus.
+A search input with an icon and a clear button.
 
 ```vue
 <UiSearchInput v-model="search" placeholder="Cari mahasiswa..." />
 ```
 
-Pakai `:debounce="300"` agar model baru berubah setelah pengguna berhenti mengetik.
+Use `:debounce="300"` so the model only changes once the user stops typing.
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `v-model` | `string` | `''` |
 | `placeholder` | `string` | `'Cari...'` |
@@ -838,7 +838,7 @@ Pakai `:debounce="300"` agar model baru berubah setelah pengguna berhenti menget
 
 # Select
 
-Dropdown pilihan tunggal. Dengan pencarian: [`Combobox`](./combobox); banyak pilihan: [`MultiSelect`](./multi-select).
+A single-choice dropdown. With search: [`Combobox`](./combobox); several picks: [`MultiSelect`](./multi-select).
 
 ```vue
 <UiSelect>
@@ -856,15 +856,15 @@ Dropdown pilihan tunggal. Dengan pencarian: [`Combobox`](./combobox); banyak pil
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@unuy/vue/select'
 ```
 
-Komponen: `UiSelect`, `UiSelectContent`, `UiSelectGroup`, `UiSelectItem`, `UiSelectItemText`, `UiSelectLabel`, `UiSelectScrollDownButton`, `UiSelectScrollUpButton`, `UiSelectSeparator`, `UiSelectTrigger`, `UiSelectValue`
+Components: `UiSelect`, `UiSelectContent`, `UiSelectGroup`, `UiSelectItem`, `UiSelectItemText`, `UiSelectLabel`, `UiSelectScrollDownButton`, `UiSelectScrollUpButton`, `UiSelectSeparator`, `UiSelectTrigger`, `UiSelectValue`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Select](https://www.shadcn-vue.com/docs/components/select); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Select](https://www.shadcn-vue.com/docs/components/select); styles already use the UNU tokens.
 
 ---
 
@@ -872,7 +872,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Select](https://www.s
 
 # Slider
 
-Penggeser nilai atau rentang.
+Drag to pick a value or a range.
 
 ```vue
 
@@ -886,15 +886,15 @@ Penggeser nilai atau rentang.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Slider } from '@unuy/vue/slider'
 ```
 
-Komponen: `UiSlider`
+Components: `UiSlider`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Slider](https://www.shadcn-vue.com/docs/components/slider); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Slider](https://www.shadcn-vue.com/docs/components/slider); styles already use the UNU tokens.
 
 ---
 
@@ -902,7 +902,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Slider](https://www.s
 
 # Switch
 
-Saklar on/off untuk pengaturan yang langsung berlaku. Ukuran default 44×24 (Preline); `size="sm"` untuk versi kecil; `icons` menampilkan ✕/✓ di dalam saklar.
+An on/off switch for settings that apply at once. The default size is 44×24 (Preline); `size="sm"` is the small one; `icons` shows ✕/✓ inside the switch.
 
 ```vue
 <div class="grid gap-4">
@@ -912,19 +912,19 @@ Saklar on/off untuk pengaturan yang langsung berlaku. Ukuran default 44×24 (Pre
 </div>
 ```
 
-Untuk halaman pengaturan berisi banyak saklar pakai block [Settings](/blocks/settings).
+For a settings page full of switches use the [Settings](/blocks/settings) block.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Switch } from '@unuy/vue/switch'
 ```
 
-Komponen: `UiSwitch`
+Components: `UiSwitch`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Switch](https://www.shadcn-vue.com/docs/components/switch); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Switch](https://www.shadcn-vue.com/docs/components/switch); styles already use the UNU tokens.
 
 ---
 
@@ -932,7 +932,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Switch](https://www.s
 
 # Tags Input
 
-Input banyak nilai bebas (tag). Untuk pilihan dari daftar pakai [`MultiSelect`](./multi-select).
+An input for several free-text values (tags). To pick from a list use [`MultiSelect`](./multi-select).
 
 ```vue
 
@@ -946,15 +946,15 @@ Input banyak nilai bebas (tag). Untuk pilihan dari daftar pakai [`MultiSelect`](
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { TagsInput, TagsInputInput, TagsInputItem, TagsInputItemDelete, TagsInputItemText } from '@unuy/vue/tags-input'
 ```
 
-Komponen: `UiTagsInput`, `UiTagsInputInput`, `UiTagsInputItem`, `UiTagsInputItemDelete`, `UiTagsInputItemText`
+Components: `UiTagsInput`, `UiTagsInputInput`, `UiTagsInputItem`, `UiTagsInputItemDelete`, `UiTagsInputItemText`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Tags Input](https://www.shadcn-vue.com/docs/components/tags-input); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Tags Input](https://www.shadcn-vue.com/docs/components/tags-input); styles already use the UNU tokens.
 
 ---
 
@@ -962,25 +962,25 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Tags Input](https://w
 
 # Textarea
 
-Input teks multi-baris. Tinggi mengikuti isi (`field-sizing: content`).
+A multi-line text input. Its height follows the content (`field-sizing: content`).
 
 ```vue
 <div class="grid w-full max-w-md gap-2"><UiLabel for="ta">Catatan</UiLabel><UiTextarea id="ta" placeholder="Tulis catatan untuk dosen wali..." /></div>
 ```
 
-Teks berformat: [`RichTextEditor`](./rich-text-editor).
+Formatted text: [`RichTextEditor`](./rich-text-editor).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Textarea } from '@unuy/vue/textarea'
 ```
 
-Komponen: `UiTextarea`
+Components: `UiTextarea`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Textarea](https://www.shadcn-vue.com/docs/components/textarea); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Textarea](https://www.shadcn-vue.com/docs/components/textarea); styles already use the UNU tokens.
 
 ---
 
@@ -988,7 +988,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Textarea](https://www
 
 # Toggle
 
-Tombol dua keadaan (on/off).
+A two-state (on/off) button.
 
 ```vue
 
@@ -1000,15 +1000,15 @@ Tombol dua keadaan (on/off).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Toggle } from '@unuy/vue/toggle'
 ```
 
-Komponen: `UiToggle`
+Components: `UiToggle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Toggle](https://www.shadcn-vue.com/docs/components/toggle); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Toggle](https://www.shadcn-vue.com/docs/components/toggle); styles already use the UNU tokens.
 
 ---
 
@@ -1016,7 +1016,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Toggle](https://www.s
 
 # Toggle Group
 
-Sekumpulan toggle; `type="single"` untuk pilih satu (mis. tampilan tabel/kartu).
+A set of toggles; `type="single"` picks one (e.g. table/card view).
 
 ```vue
 
@@ -1030,12 +1030,12 @@ Sekumpulan toggle; `type="single"` untuk pilih satu (mis. tampilan tabel/kartu).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ToggleGroup, ToggleGroupItem } from '@unuy/vue/toggle-group'
 ```
 
-Komponen: `UiToggleGroup`, `UiToggleGroupItem`
+Components: `UiToggleGroup`, `UiToggleGroupItem`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Toggle Group](https://www.shadcn-vue.com/docs/components/toggle-group); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Toggle Group](https://www.shadcn-vue.com/docs/components/toggle-group); styles already use the UNU tokens.

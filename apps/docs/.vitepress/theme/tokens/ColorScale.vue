@@ -2,6 +2,8 @@
 // One row of swatches: a numbered scale (unu-50 … unu-950) or a list of named tokens.
 import { onMounted, ref } from 'vue'
 import { contrast, hex, light, resolve, rgb } from './tokens'
+import { useT } from '../i18n'
+const t = useT()
 
 const props = defineProps<{ tokens: { name: string, note?: string }[], compact?: boolean }>()
 const info = ref<Record<string, { hex: string, onWhite: number, onBlack: number }>>({})
@@ -28,7 +30,7 @@ async function copy(name: string) {
           Aa {{ Math.max(info[t.name].onWhite, info[t.name].onBlack).toFixed(1) }}
         </span>
       </span>
-      <span class="tk-name">{{ copied === t.name ? 'Tersalin' : t.name.replace(/^unu-/, '') }}</span>
+      <span class="tk-name">{{ copied === t.name ? t('Copied', 'Tersalin') : t.name.replace(/^unu-/, '') }}</span>
       <span class="tk-val">{{ info[t.name]?.hex ?? resolve(light, t.name) }}</span>
       <span v-if="t.note" class="tk-note">{{ t.note }}</span>
     </button>

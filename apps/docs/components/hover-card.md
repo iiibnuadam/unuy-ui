@@ -2,7 +2,7 @@
 
 # Hover Card
 
-Pratinjau saat kursor diarahkan ke tautan.
+A preview shown when the pointer rests on a link.
 
 <Demo center>
 <UiHoverCard>
@@ -30,12 +30,12 @@ Pratinjau saat kursor diarahkan ke tautan.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@unuy/vue/hover-card'
 ```
 
-Komponen: `UiHoverCard`, `UiHoverCardContent`, `UiHoverCardTrigger`
+Components: `UiHoverCard`, `UiHoverCardContent`, `UiHoverCardTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Hover Card](https://www.shadcn-vue.com/docs/components/hover-card); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Hover Card](https://www.shadcn-vue.com/docs/components/hover-card); styles already use the UNU tokens.

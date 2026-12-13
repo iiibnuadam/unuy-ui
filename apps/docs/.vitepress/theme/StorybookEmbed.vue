@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { useStories } from './stories'
+import { useT } from './i18n'
+const t = useT()
 
 /** canvas: only the rendered story (auto height); otherwise the Storybook UI with the Controls panel. */
 const props = defineProps<{ story: string, height?: number, canvas?: boolean }>()
@@ -27,8 +29,8 @@ function fit(e: Event) {
 
 <template>
   <div v-if="sb.has(story)" class="my-4 overflow-hidden rounded-xl border">
-    <iframe :src="src" :style="{ height: `${canvas ? (auto ?? 240) : (height ?? 760)}px` }" class="block w-full border-0 bg-white" loading="lazy" :title="canvas ? 'Semua varian' : 'Storybook playground'" @load="fit" />
-    <div class="unu-demo-foot"><a :href="sb.url(story)" target="_blank" rel="noopener">Buka di Storybook</a></div>
+    <iframe :src="src" :style="{ height: `${canvas ? (auto ?? 240) : (height ?? 760)}px` }" class="block w-full border-0 bg-white" loading="lazy" :title="canvas ? t('All variants', 'Semua varian') : 'Storybook playground'" @load="fit" />
+    <div class="unu-demo-foot"><a :href="sb.url(story)" target="_blank" rel="noopener">{{ t('Open in Storybook', 'Buka di Storybook') }}</a></div>
   </div>
   <p v-else class="text-sm opacity-70">Muncul setelah Storybook dibangun: <code>pnpm --filter storybook build</code>.</p>
 </template>

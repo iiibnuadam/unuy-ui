@@ -6,7 +6,7 @@
 
 # Breadcrumb
 
-Jejak halaman. Di dalam `AppShell` cukup isi prop `breadcrumbs`.
+The page trail. Inside `AppShell`, just fill the `breadcrumbs` prop.
 
 ```vue
 <UiBreadcrumb>
@@ -22,15 +22,15 @@ Jejak halaman. Di dalam `AppShell` cukup isi prop `breadcrumbs`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@unuy/vue/breadcrumb'
 ```
 
-Komponen: `UiBreadcrumb`, `UiBreadcrumbEllipsis`, `UiBreadcrumbItem`, `UiBreadcrumbLink`, `UiBreadcrumbList`, `UiBreadcrumbPage`, `UiBreadcrumbSeparator`
+Components: `UiBreadcrumb`, `UiBreadcrumbEllipsis`, `UiBreadcrumbItem`, `UiBreadcrumbLink`, `UiBreadcrumbList`, `UiBreadcrumbPage`, `UiBreadcrumbSeparator`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Breadcrumb](https://www.shadcn-vue.com/docs/components/breadcrumb); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Breadcrumb](https://www.shadcn-vue.com/docs/components/breadcrumb); styles already use the UNU tokens.
 
 ---
 
@@ -38,7 +38,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Breadcrumb](https://w
 
 # Command
 
-Daftar perintah yang bisa dicari. Palet ⌘K siap pakai: [`CommandPalette`](./command-palette).
+A searchable list of commands. A ready-made ⌘K palette: [`CommandPalette`](./command-palette).
 
 ```vue
 <UiCommand class="w-full max-w-md rounded-lg border shadow-xs">
@@ -59,27 +59,27 @@ Daftar perintah yang bisa dicari. Palet ⌘K siap pakai: [`CommandPalette`](./co
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from '@unuy/vue/command'
 ```
 
-Komponen: `UiCommand`, `UiCommandDialog`, `UiCommandEmpty`, `UiCommandGroup`, `UiCommandInput`, `UiCommandItem`, `UiCommandList`, `UiCommandSeparator`, `UiCommandShortcut`
+Components: `UiCommand`, `UiCommandDialog`, `UiCommandEmpty`, `UiCommandGroup`, `UiCommandInput`, `UiCommandItem`, `UiCommandList`, `UiCommandSeparator`, `UiCommandShortcut`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Command](https://www.shadcn-vue.com/docs/components/command); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Command](https://www.shadcn-vue.com/docs/components/command); styles already use the UNU tokens.
 
 ---
 
 ## Command Palette
 
-Pencarian menu & aksi cepat dengan ⌘K / Ctrl+K. `AppShell` sudah memasangnya (menu sidebar otomatis masuk); pakai langsung bila butuh di luar shell.
+Search menus and quick actions with ⌘K / Ctrl+K. `AppShell` already mounts it (the sidebar menu is added automatically); use it directly when you need it outside the shell.
 
 ```vue
 <UiCommandPalette v-model:open="open" :groups="[{ heading: 'Aksi Cepat', items: [{ label: 'Tambah Mahasiswa', icon: Plus, onSelect: add }] }]" />
 ```
 
-Di `AppShell`: prop `commands` menambah grup, misalnya "Aksi Cepat".
+In `AppShell`: the `commands` prop adds groups, e.g. "Aksi Cepat" (quick actions).
 
 ---
 
@@ -87,7 +87,7 @@ Di `AppShell`: prop `commands` menambah grup, misalnya "Aksi Cepat".
 
 # Menubar
 
-Bilah menu ala aplikasi desktop.
+A desktop-app style menu bar.
 
 ```vue
 <UiMenubar>
@@ -112,15 +112,15 @@ Bilah menu ala aplikasi desktop.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Menubar, MenubarCheckboxItem, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@unuy/vue/menubar'
 ```
 
-Komponen: `UiMenubar`, `UiMenubarCheckboxItem`, `UiMenubarContent`, `UiMenubarGroup`, `UiMenubarItem`, `UiMenubarLabel`, `UiMenubarMenu`, `UiMenubarRadioGroup`, `UiMenubarRadioItem`, `UiMenubarSeparator`, `UiMenubarShortcut`, `UiMenubarSub`, `UiMenubarSubContent`, `UiMenubarSubTrigger`, `UiMenubarTrigger`
+Components: `UiMenubar`, `UiMenubarCheckboxItem`, `UiMenubarContent`, `UiMenubarGroup`, `UiMenubarItem`, `UiMenubarLabel`, `UiMenubarMenu`, `UiMenubarRadioGroup`, `UiMenubarRadioItem`, `UiMenubarSeparator`, `UiMenubarShortcut`, `UiMenubarSub`, `UiMenubarSubContent`, `UiMenubarSubTrigger`, `UiMenubarTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Menubar](https://www.shadcn-vue.com/docs/components/menubar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Menubar](https://www.shadcn-vue.com/docs/components/menubar); styles already use the UNU tokens.
 
 ---
 
@@ -128,7 +128,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Menubar](https://www.
 
 # Navigation Menu
 
-Navigasi situs dengan submenu (mega menu).
+Site navigation with submenus (mega menu).
 
 ```vue
 <UiNavigationMenu>
@@ -149,15 +149,15 @@ Navigasi situs dengan submenu (mega menu).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@unuy/vue/navigation-menu'
 ```
 
-Komponen: `UiNavigationMenu`, `UiNavigationMenuContent`, `UiNavigationMenuIndicator`, `UiNavigationMenuItem`, `UiNavigationMenuLink`, `UiNavigationMenuList`, `UiNavigationMenuTrigger`, `UiNavigationMenuViewport`
+Components: `UiNavigationMenu`, `UiNavigationMenuContent`, `UiNavigationMenuIndicator`, `UiNavigationMenuItem`, `UiNavigationMenuLink`, `UiNavigationMenuList`, `UiNavigationMenuTrigger`, `UiNavigationMenuViewport`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Navigation Menu](https://www.shadcn-vue.com/docs/components/navigation-menu); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Navigation Menu](https://www.shadcn-vue.com/docs/components/navigation-menu); styles already use the UNU tokens.
 
 ---
 
@@ -165,7 +165,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Navigation Menu](http
 
 # Pagination
 
-Navigasi halaman. `DataTable` sudah memakainya; pakai langsung hanya untuk daftar non-tabel.
+Page navigation. `DataTable` already uses it; use it directly only for lists that are not tables.
 
 ```vue
 
@@ -185,15 +185,15 @@ Navigasi halaman. `DataTable` sudah memakainya; pakai langsung hanya untuk dafta
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationNext, PaginationPrevious } from '@unuy/vue/pagination'
 ```
 
-Komponen: `UiPagination`, `UiPaginationContent`, `UiPaginationEllipsis`, `UiPaginationFirst`, `UiPaginationItem`, `UiPaginationLast`, `UiPaginationNext`, `UiPaginationPrevious`
+Components: `UiPagination`, `UiPaginationContent`, `UiPaginationEllipsis`, `UiPaginationFirst`, `UiPaginationItem`, `UiPaginationLast`, `UiPaginationNext`, `UiPaginationPrevious`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Pagination](https://www.shadcn-vue.com/docs/components/pagination); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Pagination](https://www.shadcn-vue.com/docs/components/pagination); styles already use the UNU tokens.
 
 ---
 
@@ -201,7 +201,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Pagination](https://w
 
 # Sidebar
 
-Primitif sidebar (collapsible, mobile sheet, rail). Untuk layout aplikasi lengkap pakai block [`AppShell`](/blocks/app-shell) yang sudah menyusunnya.
+Sidebar primitives (collapsible, mobile sheet, rail). For a full app layout use the [`AppShell`](/blocks/app-shell) block, which already puts them together.
 
 ```vue
 
@@ -227,19 +227,19 @@ Primitif sidebar (collapsible, mobile sheet, rail). Untuk layout aplikasi lengka
 </template>
 ```
 
-Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.
+The demo uses `collapsible="none"` so it fits the box. In an app use `collapsible="icon"` (collapses to icons, `<UiSidebarRail />` to drag) or `"offcanvas"`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@unuy/vue/sidebar'
 ```
 
-Komponen: `UiSidebar`, `UiSidebarContent`, `UiSidebarFooter`, `UiSidebarGroup`, `UiSidebarGroupAction`, `UiSidebarGroupContent`, `UiSidebarGroupLabel`, `UiSidebarHeader`, `UiSidebarInput`, `UiSidebarInset`, `UiSidebarMenu`, `UiSidebarMenuAction`, `UiSidebarMenuBadge`, `UiSidebarMenuButton`, `UiSidebarMenuItem`, `UiSidebarMenuSkeleton`, `UiSidebarMenuSub`, `UiSidebarMenuSubButton`, `UiSidebarMenuSubItem`, `UiSidebarProvider`, `UiSidebarRail`, `UiSidebarSeparator`, `UiSidebarTrigger` · composable: `useSidebar`
+Components: `UiSidebar`, `UiSidebarContent`, `UiSidebarFooter`, `UiSidebarGroup`, `UiSidebarGroupAction`, `UiSidebarGroupContent`, `UiSidebarGroupLabel`, `UiSidebarHeader`, `UiSidebarInput`, `UiSidebarInset`, `UiSidebarMenu`, `UiSidebarMenuAction`, `UiSidebarMenuBadge`, `UiSidebarMenuButton`, `UiSidebarMenuItem`, `UiSidebarMenuSkeleton`, `UiSidebarMenuSub`, `UiSidebarMenuSubButton`, `UiSidebarMenuSubItem`, `UiSidebarProvider`, `UiSidebarRail`, `UiSidebarSeparator`, `UiSidebarTrigger` · composable: `useSidebar`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Sidebar](https://www.shadcn-vue.com/docs/components/sidebar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Sidebar](https://www.shadcn-vue.com/docs/components/sidebar); styles already use the UNU tokens.
 
 ---
 
@@ -247,7 +247,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Sidebar](https://www.
 
 # Stepper
 
-Langkah-langkah proses (mis. pendaftaran PMB).
+The steps of a process (e.g. PMB admission).
 
 ```vue
 
@@ -266,21 +266,21 @@ Langkah-langkah proses (mis. pendaftaran PMB).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Stepper, StepperIndicator, StepperItem, StepperSeparator, StepperTitle, StepperTrigger } from '@unuy/vue/stepper'
 ```
 
-Komponen: `UiStepper`, `UiStepperDescription`, `UiStepperIndicator`, `UiStepperItem`, `UiStepperSeparator`, `UiStepperTitle`, `UiStepperTrigger`
+Components: `UiStepper`, `UiStepperDescription`, `UiStepperIndicator`, `UiStepperItem`, `UiStepperSeparator`, `UiStepperTitle`, `UiStepperTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Stepper](https://www.shadcn-vue.com/docs/components/stepper); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Stepper](https://www.shadcn-vue.com/docs/components/stepper); styles already use the UNU tokens.
 
 ---
 
 ## Tabs
 
-Tab untuk memisahkan konten satu halaman. Lima gaya dari Figma (Navs/Tabs), horizontal atau vertikal, dengan badge jumlah.
+Tabs split the content of one page. Five styles from Figma (Navs/Tabs), horizontal or vertical, with count badges.
 
 ```vue
 <UiTabs default-value="biodata">
@@ -293,13 +293,13 @@ Tab untuk memisahkan konten satu halaman. Lima gaya dari Figma (Navs/Tabs), hori
 </UiTabs>
 ```
 
-## Vertikal dan penuh lebar
+## Vertical and full width
 
-| Komponen | Prop | Nilai |
+| Component | Prop | Values |
 |---|---|---|
 | `TabsList` | `variant` | `'segment'` (default) \| `'underline'` \| `'pills'` \| `'pills-gray'` \| `'text'` |
-| `TabsList` | `fill` | `boolean` — tombol membagi lebar penuh |
-| `TabsTrigger` | `count` | `number \| string` — badge kecil |
+| `TabsList` | `fill` | `boolean` — triggers share the full width |
+| `TabsTrigger` | `count` | `number \| string` — small badge |
 | `Tabs` | `orientation` | `'horizontal' \| 'vertical'` (reka-ui) |
 
-Props lain sama dengan [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs).
+Other props are the same as [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs).

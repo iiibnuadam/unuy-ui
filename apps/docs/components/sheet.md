@@ -2,7 +2,7 @@
 
 # Sheet
 
-Panel samping. Standar untuk form tambah/ubah data yang panjang.
+A side panel. The standard for long add/edit forms.
 
 <Demo center>
 <UiSheet>
@@ -36,12 +36,12 @@ Panel samping. Standar untuk form tambah/ubah data yang panjang.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@unuy/vue/sheet'
 ```
 
-Komponen: `UiSheet`, `UiSheetClose`, `UiSheetContent`, `UiSheetDescription`, `UiSheetFooter`, `UiSheetHeader`, `UiSheetTitle`, `UiSheetTrigger`
+Components: `UiSheet`, `UiSheetClose`, `UiSheetContent`, `UiSheetDescription`, `UiSheetFooter`, `UiSheetHeader`, `UiSheetTitle`, `UiSheetTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Sheet](https://www.shadcn-vue.com/docs/components/sheet); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Sheet](https://www.shadcn-vue.com/docs/components/sheet); styles already use the UNU tokens.

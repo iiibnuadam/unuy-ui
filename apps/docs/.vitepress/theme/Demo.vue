@@ -2,6 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, useSlots } from 'vue'
 import { withBase } from 'vitepress'
 import { useStories } from './stories'
+import { useT } from './i18n'
+const t = useT()
 
 const props = defineProps<{
   /** Render a standalone page in an iframe (full-page blocks: real breakpoints per viewport). */
@@ -72,7 +74,7 @@ const frameHeight = computed(() => props.height ?? 640)
       <slot name="code" />
     </div>
     <div v-if="storyUrl" class="unu-demo-foot">
-      <a :href="storyUrl" target="_blank" rel="noopener">Buka di Storybook</a>
+      <a :href="storyUrl" target="_blank" rel="noopener">{{ t('Open in Storybook', 'Buka di Storybook') }}</a>
     </div>
   </div>
 </template>

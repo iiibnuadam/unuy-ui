@@ -1,6 +1,6 @@
 # Tabs
 
-Tab untuk memisahkan konten satu halaman. Lima gaya dari Figma (Navs/Tabs), horizontal atau vertikal, dengan badge jumlah.
+Tabs split the content of one page. Five styles from Figma (Navs/Tabs), horizontal or vertical, with count badges.
 
 <script setup>
 import { User, Users, FolderKanban } from '@lucide/vue'
@@ -31,7 +31,7 @@ import { User, Users, FolderKanban } from '@lucide/vue'
 </UiTabs>
 ```
 
-## Vertikal dan penuh lebar
+## Vertical and full width
 
 <Demo>
   <div class="grid w-full gap-8 md:grid-cols-2">
@@ -55,11 +55,11 @@ import { User, Users, FolderKanban } from '@lucide/vue'
   </div>
 </Demo>
 
-| Komponen | Prop | Nilai |
+| Component | Prop | Values |
 |---|---|---|
 | `TabsList` | `variant` | `'segment'` (default) \| `'underline'` \| `'pills'` \| `'pills-gray'` \| `'text'` |
-| `TabsList` | `fill` | `boolean` — tombol membagi lebar penuh |
-| `TabsTrigger` | `count` | `number \| string` — badge kecil |
+| `TabsList` | `fill` | `boolean` — triggers share the full width |
+| `TabsTrigger` | `count` | `number \| string` — small badge |
 | `Tabs` | `orientation` | `'horizontal' \| 'vertical'` (reka-ui) |
 
-Props lain sama dengan [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs).
+Other props are the same as [shadcn-vue Tabs](https://www.shadcn-vue.com/docs/components/tabs).

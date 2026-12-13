@@ -2,7 +2,7 @@
 
 # Carousel
 
-Slider berbasis Embla. Prop `opts` dan `plugins` diteruskan ke Embla.
+An Embla-based slider. The `opts` and `plugins` props are passed to Embla.
 
 <Demo>
 <UiCarousel class="mx-12 w-full max-w-xs" :opts="{ loop: true }">
@@ -28,16 +28,16 @@ Slider berbasis Embla. Prop `opts` dan `plugins` diteruskan ke Embla.
 </UiCarousel>
 ```
 
-Untuk landing kampus ada [`GalleryCarousel` dan `QuoteCarousel`](/blocks/campus).
+For the campus landing page there are [`GalleryCarousel` and `QuoteCarousel`](/blocks/campus).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@unuy/vue/carousel'
 ```
 
-Komponen: `UiCarousel`, `UiCarouselContent`, `UiCarouselItem`, `UiCarouselNext`, `UiCarouselPrevious` · composable: `useCarousel`
+Components: `UiCarousel`, `UiCarouselContent`, `UiCarouselItem`, `UiCarouselNext`, `UiCarouselPrevious` · composable: `useCarousel`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Carousel](https://www.shadcn-vue.com/docs/components/carousel); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Carousel](https://www.shadcn-vue.com/docs/components/carousel); styles already use the UNU tokens.

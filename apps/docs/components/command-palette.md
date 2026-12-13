@@ -1,6 +1,6 @@
 # Command Palette
 
-Pencarian menu & aksi cepat dengan ⌘K / Ctrl+K. `AppShell` sudah memasangnya (menu sidebar otomatis masuk); pakai langsung bila butuh di luar shell.
+Search menus and quick actions with ⌘K / Ctrl+K. `AppShell` already mounts it (the sidebar menu is added automatically); use it directly when you need it outside the shell.
 
 <script setup>
 import { ref } from 'vue'
@@ -23,4 +23,4 @@ const groups = [{ heading: 'Aksi Cepat', items: [
 <UiCommandPalette v-model:open="open" :groups="[{ heading: 'Aksi Cepat', items: [{ label: 'Tambah Mahasiswa', icon: Plus, onSelect: add }] }]" />
 ```
 
-Di `AppShell`: prop `commands` menambah grup, misalnya "Aksi Cepat".
+In `AppShell`: the `commands` prop adds groups, e.g. "Aksi Cepat" (quick actions).

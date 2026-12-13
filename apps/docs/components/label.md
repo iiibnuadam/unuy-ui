@@ -2,7 +2,7 @@
 
 # Label
 
-Label form yang terhubung ke input lewat `for`.
+A form label tied to its input through `for`.
 
 <Demo>
 <div class="grid gap-2"><UiLabel for="lbl">Alamat email</UiLabel><UiInput id="lbl" class="w-72" /></div>
@@ -14,12 +14,12 @@ Label form yang terhubung ke input lewat `for`.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Label } from '@unuy/vue/label'
 ```
 
-Komponen: `UiLabel`
+Components: `UiLabel`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Label](https://www.shadcn-vue.com/docs/components/label); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Label](https://www.shadcn-vue.com/docs/components/label); styles already use the UNU tokens.

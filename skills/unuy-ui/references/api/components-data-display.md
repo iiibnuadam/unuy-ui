@@ -4,7 +4,7 @@
 
 ## App Logo
 
-Logo UNU + nama aplikasi yang bisa diganti.
+The UNU emblem plus the app name. The emblem is bundled in the package.
 
 ```vue
 <UiAppLogo name="Outcome Based Assessment" />
@@ -12,9 +12,9 @@ Logo UNU + nama aplikasi yang bisa diganti.
 
 | Prop | Default |
 |---|---|
-| `name` | — (wajib) |
+| `name` | — (required) |
 | `subtitle` | `'Universitas Nahdlatul Ulama Yogyakarta'` |
-| `src` | logo UNU |
+| `src` | UNU emblem |
 | `icon-only` | `false` |
 
 ---
@@ -23,7 +23,7 @@ Logo UNU + nama aplikasi yang bisa diganti.
 
 # Attachment
 
-Kartu lampiran file dengan status unggah (`idle`, `uploading`, `processing`, `error`, `done`).
+A file attachment card with an upload status (`idle`, `uploading`, `processing`, `error`, `done`).
 
 ```vue
 
@@ -48,19 +48,19 @@ Kartu lampiran file dengan status unggah (`idle`, `uploading`, `processing`, `er
 </template>
 ```
 
-Untuk area drag & drop pakai [`FileUpload`](./file-upload).
+For a drag & drop area use [`FileUpload`](./file-upload).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from '@unuy/vue/attachment'
 ```
 
-Komponen: `UiAttachment`, `UiAttachmentAction`, `UiAttachmentActions`, `UiAttachmentContent`, `UiAttachmentDescription`, `UiAttachmentGroup`, `UiAttachmentMedia`, `UiAttachmentTitle`, `UiAttachmentTrigger`
+Components: `UiAttachment`, `UiAttachmentAction`, `UiAttachmentActions`, `UiAttachmentContent`, `UiAttachmentDescription`, `UiAttachmentGroup`, `UiAttachmentMedia`, `UiAttachmentTitle`, `UiAttachmentTrigger`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Attachment](https://www.shadcn-vue.com/docs/components/attachment); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Attachment](https://www.shadcn-vue.com/docs/components/attachment); styles already use the UNU tokens.
 
 ---
 
@@ -68,7 +68,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Attachment](https://w
 
 # Avatar
 
-Foto profil dengan inisial sebagai cadangan.
+A profile photo with initials as the fallback.
 
 ```vue
 <UiAvatar><UiAvatarImage src="https://i.pravatar.cc/80?img=12" alt="Ahmad" /><UiAvatarFallback>AF</UiAvatarFallback></UiAvatar>
@@ -76,19 +76,19 @@ Foto profil dengan inisial sebagai cadangan.
 <UiAvatar class="size-12 rounded-lg"><UiAvatarFallback class="rounded-lg">RP</UiAvatarFallback></UiAvatar>
 ```
 
-Beberapa avatar bertumpuk: [`AvatarGroup`](./avatar-group).
+Stacked avatars: [`AvatarGroup`](./avatar-group).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Avatar, AvatarFallback, AvatarImage } from '@unuy/vue/avatar'
 ```
 
-Komponen: `UiAvatar`, `UiAvatarFallback`, `UiAvatarImage`
+Components: `UiAvatar`, `UiAvatarFallback`, `UiAvatarImage`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Avatar](https://www.shadcn-vue.com/docs/components/avatar); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Avatar](https://www.shadcn-vue.com/docs/components/avatar); styles already use the UNU tokens.
 
 ---
 
@@ -104,25 +104,25 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Avatar](https://www.s
 
 ## Badge
 
-Label status. Ukuran dan bentuk mengikuti Figma UNU DS: tinggi 18 / 28 / 38px, sudut `rounded-md` atau `pill`.
+A status label. Size and shape follow the UNU DS Figma: 18 / 28 / 38px tall, `rounded-md` or `pill` corners.
 
 ```vue
 <UiBadge variant="success">Aktif</UiBadge>
 ```
 
-## Ukuran dan bentuk
+## Size and shape
 
 ```vue
 <UiBadge size="sm" shape="pill" variant="soft">Baru</UiBadge>
 ```
 
-| Prop | Nilai | Default |
+| Prop | Values | Default |
 |---|---|---|
 | `variant` | `'default' \| 'soft' \| 'secondary' \| 'success' \| 'warning' \| 'info' \| 'destructive' \| 'outline'` | `'default'` |
 | `size` | `'sm' \| 'default' \| 'lg'` (18 / 28 / 38px) | `'default'` |
 | `shape` | `'rounded' \| 'pill'` | `'rounded'` |
 
-Di dalam tabel padat pakai `size="sm"`.
+In dense tables use `size="sm"`.
 
 ---
 
@@ -140,7 +140,7 @@ Di dalam tabel padat pakai `size="sm"`.
 
 # Card
 
-Wadah konten dengan header, isi, dan footer.
+A content container with a header, body and footer.
 
 ```vue
 <UiCard class="w-full max-w-sm">
@@ -153,19 +153,19 @@ Wadah konten dengan header, isi, dan footer.
 </UiCard>
 ```
 
-Angka ringkas di dashboard: [`StatCard`](./stat-card).
+Key numbers on a dashboard: [`StatCard`](./stat-card).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@unuy/vue/card'
 ```
 
-Komponen: `UiCard`, `UiCardAction`, `UiCardContent`, `UiCardDescription`, `UiCardFooter`, `UiCardHeader`, `UiCardTitle`
+Components: `UiCard`, `UiCardAction`, `UiCardContent`, `UiCardDescription`, `UiCardFooter`, `UiCardHeader`, `UiCardTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Card](https://www.shadcn-vue.com/docs/components/card); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Card](https://www.shadcn-vue.com/docs/components/card); styles already use the UNU tokens.
 
 ---
 
@@ -173,7 +173,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Card](https://www.sha
 
 # Carousel
 
-Slider berbasis Embla. Prop `opts` dan `plugins` diteruskan ke Embla.
+An Embla-based slider. The `opts` and `plugins` props are passed to Embla.
 
 ```vue
 <UiCarousel class="mx-12 w-full max-w-xs" :opts="{ loop: true }">
@@ -187,35 +187,35 @@ Slider berbasis Embla. Prop `opts` dan `plugins` diteruskan ke Embla.
 </UiCarousel>
 ```
 
-Untuk landing kampus ada [`GalleryCarousel` dan `QuoteCarousel`](/blocks/campus).
+For the campus landing page there are [`GalleryCarousel` and `QuoteCarousel`](/blocks/campus).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@unuy/vue/carousel'
 ```
 
-Komponen: `UiCarousel`, `UiCarouselContent`, `UiCarouselItem`, `UiCarouselNext`, `UiCarouselPrevious` · composable: `useCarousel`
+Components: `UiCarousel`, `UiCarouselContent`, `UiCarouselItem`, `UiCarouselNext`, `UiCarouselPrevious` · composable: `useCarousel`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Carousel](https://www.shadcn-vue.com/docs/components/carousel); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Carousel](https://www.shadcn-vue.com/docs/components/carousel); styles already use the UNU tokens.
 
 ---
 
 ## Change Diff
 
-Perbandingan nilai sebelum dan sesudah per field, untuk detail log aktivitas atau riwayat perubahan.
+Before and after values per field, for an activity log entry or change history.
 
 ```vue
 <UiChangeDiff :changes="[{ field: 'Status', before: 'Draf', after: 'Dipublikasikan' }]" />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `changes` | `{ field, before?, after? }[]` | — |
 | `beforeLabel` / `afterLabel` | `string` | `'Sebelum'` / `'Sesudah'` |
-| `emptyText` | `string` — untuk nilai kosong | `'—'` |
+| `emptyText` | `string` — for empty values | `'—'` |
 
 ---
 
@@ -223,7 +223,7 @@ Perbandingan nilai sebelum dan sesudah per field, untuk detail log aktivitas ata
 
 # Chart
 
-Wadah grafik (unovis) yang membaca warna dari token `--chart-1` … `--chart-5`. Butuh peer `@unovis/ts` dan `@unovis/vue`.
+A chart container (unovis) that reads its colors from the `--chart-1` … `--chart-5` tokens. Needs the `@unovis/ts` and `@unovis/vue` peers.
 
 ```vue
 
@@ -240,7 +240,7 @@ Wadah grafik (unovis) yang membaca warna dari token `--chart-1` … `--chart-5`.
 </template>
 ```
 
-Di Nuxt/SSR bungkus grafik dengan `<ClientOnly>` (unovis butuh `window`).
+In Nuxt/SSR wrap charts in `<ClientOnly>` (unovis needs `window`).
 
 ```sh
 pnpm add @unovis/ts @unovis/vue
@@ -248,15 +248,15 @@ pnpm add @unovis/ts @unovis/vue
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { ChartContainer } from '@unuy/vue/chart'
 ```
 
-Komponen: `UiChartContainer`, `UiChartLegendContent`, `UiChartTooltipContent`
+Components: `UiChartContainer`, `UiChartLegendContent`, `UiChartTooltipContent`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Chart](https://www.shadcn-vue.com/docs/components/chart); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Chart](https://www.shadcn-vue.com/docs/components/chart); styles already use the UNU tokens.
 
 ---
 
@@ -264,7 +264,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Chart](https://www.sh
 
 # Code Block
 
-Blok kode dengan header, tombol salin, dan nomor baris. Highlight sintaks lewat `useHighlightedCode` (peer `shiki`).
+A code block with a header, copy button and line numbers. Syntax highlighting comes from `useHighlightedCode` (peer `shiki`).
 
 ```vue
 
@@ -281,25 +281,25 @@ Blok kode dengan header, tombol salin, dan nomor baris. Highlight sintaks lewat 
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@unuy/vue/code-block'
 ```
 
-Komponen: `UiCodeBlock`, `UiCodeBlockActions`, `UiCodeBlockContent`, `UiCodeBlockCopyButton`, `UiCodeBlockFooter`, `UiCodeBlockHeader`, `UiCodeBlockLine`, `UiCodeBlockTitle`, `UiCodeBlockToken` · composable: `useHighlightedCode`
+Components: `UiCodeBlock`, `UiCodeBlockActions`, `UiCodeBlockContent`, `UiCodeBlockCopyButton`, `UiCodeBlockFooter`, `UiCodeBlockHeader`, `UiCodeBlockLine`, `UiCodeBlockTitle`, `UiCodeBlockToken` · composable: `useHighlightedCode`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Code Block](https://www.shadcn-vue.com/docs/components/code-block); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Code Block](https://www.shadcn-vue.com/docs/components/code-block); styles already use the UNU tokens.
 
 ---
 
 ## Data Table
 
-Tabel TanStack dengan semua state halaman data: skeleton saat loading, error + "Coba lagi", empty state vs pencarian tidak ditemukan, total data, pagination, dan sorting.
+A TanStack table with every state a data page needs: a skeleton while loading, an error + "Try again", empty state vs nothing found for a search, the record count, pagination and sorting. Empty states show the standard illustrations.
 
-## Freeze kolom, pilih baris, tinggi tetap
+## Frozen columns, row selection, fixed height
 
-Geser tabel ke samping: kolom NIM dan Nama tetap di kiri, kolom aksi tetap di kanan. Header tetap terlihat saat scroll ke bawah (`max-height`).
+Scroll the table sideways: the NIM and Name columns stay on the left and the action column stays on the right. The header stays visible while scrolling down (`max-height`).
 
 ```vue
 <UiDataTable
@@ -315,11 +315,11 @@ Geser tabel ke samping: kolom NIM dan Nama tetap di kiri, kolom aksi tetap di ka
 />
 ```
 
-- `pin.left` / `pin.right`: id kolom (`accessorKey` atau `id`). Beri `size` di kolom yang di-freeze agar posisinya pas: `{ accessorKey: 'nim', header: 'NIM', size: 110 }`.
-- `selectable` menambah kolom checkbox di paling kiri (otomatis ikut freeze). Ambil baris terpilih: `rows.filter(r => selection.value[r.nim])`.
-- `dense` untuk baris rapat, `striped` untuk baris belang.
+- `pin.left` / `pin.right`: column ids (`accessorKey` or `id`). Give frozen columns a `size` so they line up: `{ accessorKey: 'nim', header: 'NIM', size: 110 }`.
+- `selectable` adds a checkbox column on the far left (frozen automatically). Get the selected rows with `rows.filter(r => selection.value[r.nim])`.
+- `dense` for tight rows, `striped` for zebra rows.
 
-## Client-side (data kecil)
+## Client-side (small data)
 
 ```vue
 
@@ -328,7 +328,7 @@ Geser tabel ke samping: kolom NIM dan Nama tetap di kiri, kolom aksi tetap di ka
 </template>
 ```
 
-## Server-side (paginasi dari API)
+## Server-side (pagination from the API)
 
 ```vue
 
@@ -351,33 +351,33 @@ Geser tabel ke samping: kolom NIM dan Nama tetap di kiri, kolom aksi tetap di ka
 
 ## Props
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `columns` | `ColumnDef<T>[]` (TanStack) | — |
 | `data` | `T[]` | — |
 | `loading` | `boolean` | `false` |
-| `error` | `string \| null` — tampilkan error + tombol retry (emit `retry`) | — |
-| `manual` | `boolean` — paginasi & sorting di server | `false` |
-| `total` | `number` — wajib saat `manual` | — |
+| `error` | `string \| null` — shows the error + a retry button (emits `retry`) | — |
+| `manual` | `boolean` — pagination & sorting on the server | `false` |
+| `total` | `number` — required with `manual` | — |
 | `v-model:page-size` | `number` | `10` |
-| `pageSizeOptions` | `number[]` — select baris per halaman di footer, mis. `[10, 25, 50]` | — |
-| `v-model:page` | `number` (mulai 1) | `1` |
+| `pageSizeOptions` | `number[]` — rows-per-page select in the footer, e.g. `[10, 25, 50]` | — |
+| `v-model:page` | `number` (starts at 1) | `1` |
 | `v-model:sorting` | `SortingState` | `[]` |
-| `searchActive` | `boolean` — hasil kosong = "tidak ditemukan" | `false` |
-| `emptyTitle` / `emptyDescription` | `string` | teks bawaan |
-| `hideFooter` | `boolean` — sembunyikan total & pagination | `false` |
-| `pin` | `{ left?: string[], right?: string[] }` — freeze kolom | — |
-| `selectable` | `boolean` — kolom checkbox | `false` |
-| `rowKey` | `keyof T` — id baris untuk `selection` | index |
+| `searchActive` | `boolean` — an empty result means "not found" | `false` |
+| `emptyTitle` / `emptyDescription` | `string` | built-in text |
+| `hideFooter` | `boolean` — hides the count & pagination | `false` |
+| `pin` | `{ left?: string[], right?: string[] }` — frozen columns | — |
+| `selectable` | `boolean` — checkbox column | `false` |
+| `rowKey` | `keyof T` — row id for `selection` | index |
 | `v-model:selection` | `Record<string, boolean>` | `{}` |
-| `v-model:column-visibility` | `Record<string, boolean>` (`false` = sembunyi) | `{}` |
-| `maxHeight` | `string` — area scroll, header sticky | — |
+| `v-model:column-visibility` | `Record<string, boolean>` (`false` = hidden) | `{}` |
+| `maxHeight` | `string` — scroll area, sticky header | — |
 | `dense` / `striped` | `boolean` | `false` |
-| `rowClass` | `(row) => class` — kelas per baris, mis. sorot baris error saat review import | — |
+| `rowClass` | `(row) => class` — a class per row, e.g. to highlight rows with errors when reviewing an import | — |
 
-Emit `row-click(row)`: klik baris (tidak terpicu dari tombol/link di dalamnya). Footer: "Menampilkan 1–10 dari N data".
+Emits `row-click(row)`: a row click (not fired by buttons/links inside it). Footer: "Menampilkan 1–10 dari N data" (showing 1–10 of N).
 
-Slot `empty`: tombol di empty state. Kolom tanpa sorting: `enableSorting: false`. Lebar kolom: `size: 80`.
+Slot `empty`: buttons in the empty state. Columns without sorting: `enableSorting: false`. Column width: `size: 80`.
 
 ---
 
@@ -385,7 +385,7 @@ Slot `empty`: tombol di empty state. Kolom tanpa sorting: `enableSorting: false`
 
 # Empty
 
-Primitif untuk keadaan kosong yang bisa disusun bebas. Versi siap pakai: [`EmptyState`](./empty-state).
+Primitives for an empty state you compose yourself. The ready-made version: [`EmptyState`](./empty-state).
 
 ```vue
 
@@ -403,21 +403,21 @@ Primitif untuk keadaan kosong yang bisa disusun bebas. Versi siap pakai: [`Empty
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@unuy/vue/empty'
 ```
 
-Komponen: `UiEmpty`, `UiEmptyContent`, `UiEmptyDescription`, `UiEmptyHeader`, `UiEmptyMedia`, `UiEmptyTitle`
+Components: `UiEmpty`, `UiEmptyContent`, `UiEmptyDescription`, `UiEmptyHeader`, `UiEmptyMedia`, `UiEmptyTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Empty](https://www.shadcn-vue.com/docs/components/empty); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Empty](https://www.shadcn-vue.com/docs/components/empty); styles already use the UNU tokens.
 
 ---
 
 ## Empty State
 
-Dua kondisi wajib dibedakan: **belum ada data** dan **pencarian tidak ditemukan**. `DataTable` memilih otomatis lewat prop `searchActive`. Gambarnya memakai [ilustrasi standar](/components/illustration) `empty` dan `search`.
+Always tell two cases apart: **no data yet** and **nothing found for a search**. `DataTable` picks the right one through its `searchActive` prop. The pictures are the `empty` and `search` [standard illustrations](/components/illustration).
 
 ```vue
 <UiEmptyState title="Belum Ada Data Mahasiswa" description='Klik "Tambah Mahasiswa" untuk membuat data baru.'>
@@ -427,53 +427,53 @@ Dua kondisi wajib dibedakan: **belum ada data** dan **pencarian tidak ditemukan*
 <UiEmptyState illustration="documents" title="Pilih filter terlebih dahulu" description="Pilih tahun akademik dan program studi untuk melihat data." />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `variant` | `'empty' \| 'search'` | `'empty'` |
-| `title`, `description` | `string` | teks bawaan per varian |
-| `illustration` | nama [ilustrasi](/components/illustration), atau `false` untuk ikon | `'empty'` / `'search'` |
-| `icon` | `Component` — tampilkan ikon (dalam lingkaran) alih-alih ilustrasi | — |
-| `image` | `string` — URL gambar sendiri | — |
-| slot default | tombol aksi | — |
+| `title`, `description` | `string` | built-in text per variant |
+| `illustration` | an [illustration](/components/illustration) name, or `false` for an icon | `'empty'` / `'search'` |
+| `icon` | `Component` — show an icon (in a circle) instead of the illustration | — |
+| `image` | `string` — URL of your own picture | — |
+| default slot | action buttons | — |
 
 ---
 
 ## Illustration
 
-Ilustrasi standar UNU (gaya "UNU line": garis hijau dengan latar lembut, merah/kuning untuk gagal/peringatan). Gambarnya ikut di paket, jadi tidak perlu menyalin PNG ke `public/` lagi. Setiap gambar dimuat terpisah, hanya saat dipakai.
+The standard UNU illustrations (the "UNU line" style: green line art on a soft background, red/yellow for failure/warning). They ship in the package, so there is no need to copy PNGs into `public/` anymore. Each picture loads separately, only when used.
 
 ```vue
 <UiIllustration name="documents" />
 <UiIllustration name="success" class="w-36" />
 ```
 
-## Kapan dipakai
+## When to use
 
-| Nama | Untuk | Sudah dipakai otomatis oleh |
+| Name | For | Already used by |
 |---|---|---|
-| `empty` | belum ada data di tabel/daftar | `EmptyState`, `DataTable` |
-| `search` | pencarian atau filter tidak menemukan apa pun | `EmptyState variant="search"`, `DataTable :search-active` |
-| `documents` | pilih filter dulu, belum ada dokumen, impor | — |
-| `tasks` | tidak ada tugas, mohon tunggu | `Loader variant="illustration"` |
-| `locked` | fitur dikunci, tidak punya akses | — (`ErrorPage :code="403" illustration="locked"`) |
-| `success` | berhasil disimpan / dikirim | — (`useConfirm({ illustration: 'success' })`) |
-| `error` | gagal | — |
-| `warning` | periksa dulu sebelum lanjut | — |
-| `danger` | aksi berbahaya atau diblokir | — |
-| `document-warning` | dokumen bermasalah (hasil impor, validasi) | — |
-| `document-parse` | dokumen sedang dibaca / diproses AI | — |
-| `connection-error` | login atau koneksi gagal (callback SSO) | — |
+| `empty` | no data in a table/list yet | `EmptyState`, `DataTable` |
+| `search` | a search or filter found nothing | `EmptyState variant="search"`, `DataTable :search-active` |
+| `documents` | pick a filter first, no documents yet, import | — |
+| `tasks` | no tasks, please wait | `Loader variant="illustration"` |
+| `locked` | feature locked, no access | — (`ErrorPage :code="403" illustration="locked"`) |
+| `success` | saved / sent successfully | — (`useConfirm({ illustration: 'success' })`) |
+| `error` | failed | — |
+| `warning` | check before going on | — |
+| `danger` | dangerous or blocked action | — |
+| `document-warning` | a document with problems (import result, validation) | — |
+| `document-parse` | a document being read / processed by AI | — |
+| `connection-error` | login or connection failed (SSO callback) | — |
 
 ## Props
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
-| `name` | salah satu `illustrationNames` | — |
-| `alt` | `string` — isi hanya kalau teks di sebelahnya tidak menjelaskan gambar | `''` (dekoratif) |
-| `class` | ukuran: lebar menentukan, rasio tetap 5:4 | `w-50` |
+| `name` | one of `illustrationNames` | — |
+| `alt` | `string` — fill it only when the text next to it does not explain the picture | `''` (decorative) |
+| `class` | size: the width decides, the ratio stays 5:4 | `w-50` |
 
-::: tip Jangan salin gambar lama
-Repo lama menyimpan salinan sendiri (`NotFound.png`, `EmptyInbox.png`, `NoDocuments.svg`, `Done.png`, …). Ganti dengan `<UiIllustration>` atau `<UiEmptyState>`. Gaya lama (Storyset abu-abu, ikon flat) tidak dipakai lagi.
+::: tip Don't copy the old images
+Older repos keep their own copies (`NotFound.png`, `EmptyInbox.png`, `NoDocuments.svg`, `Done.png`, …). Replace them with `<UiIllustration>` or `<UiEmptyState>`. The old styles (gray Storyset, flat icons) are no longer used.
 :::
 
 ## Import
@@ -488,7 +488,7 @@ import { Illustration, illustrationNames, type IllustrationName } from '@unuy/vu
 
 # Item
 
-Baris daftar dengan media, judul, deskripsi, dan aksi. Cocok untuk daftar notifikasi, file, atau pengaturan.
+A list row with media, title, description and actions. Good for notification, file or settings lists.
 
 ```vue
 
@@ -512,15 +512,15 @@ Baris daftar dengan media, judul, deskripsi, dan aksi. Cocok untuk daftar notifi
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@unuy/vue/item'
 ```
 
-Komponen: `UiItem`, `UiItemActions`, `UiItemContent`, `UiItemDescription`, `UiItemFooter`, `UiItemGroup`, `UiItemHeader`, `UiItemMedia`, `UiItemSeparator`, `UiItemTitle`
+Components: `UiItem`, `UiItemActions`, `UiItemContent`, `UiItemDescription`, `UiItemFooter`, `UiItemGroup`, `UiItemHeader`, `UiItemMedia`, `UiItemSeparator`, `UiItemTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Item](https://www.shadcn-vue.com/docs/components/item); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Item](https://www.shadcn-vue.com/docs/components/item); styles already use the UNU tokens.
 
 ---
 
@@ -528,7 +528,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Item](https://www.sha
 
 # Kbd
 
-Tampilan tombol keyboard.
+Shows a keyboard key.
 
 ```vue
 <UiKbdGroup><UiKbd>⌘</UiKbd><UiKbd>K</UiKbd></UiKbdGroup>
@@ -537,15 +537,15 @@ Tampilan tombol keyboard.
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Kbd, KbdGroup } from '@unuy/vue/kbd'
 ```
 
-Komponen: `UiKbd`, `UiKbdGroup`
+Components: `UiKbd`, `UiKbdGroup`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Kbd](https://www.shadcn-vue.com/docs/components/kbd); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Kbd](https://www.shadcn-vue.com/docs/components/kbd); styles already use the UNU tokens.
 
 ---
 
@@ -553,7 +553,7 @@ API lengkap (props, events, slots) sama dengan [shadcn-vue Kbd](https://www.shad
 
 # Marker
 
-Penanda di tengah aliran konten, misalnya pemisah tanggal di chat atau label "Pesan baru".
+A marker inside a content flow, such as a date divider in a chat or a "New messages" label.
 
 ```vue
 
@@ -568,21 +568,21 @@ Penanda di tengah aliran konten, misalnya pemisah tanggal di chat atau label "Pe
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Marker, MarkerContent, MarkerIcon } from '@unuy/vue/marker'
 ```
 
-Komponen: `UiMarker`, `UiMarkerContent`, `UiMarkerIcon`
+Components: `UiMarker`, `UiMarkerContent`, `UiMarkerIcon`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Marker](https://www.shadcn-vue.com/docs/components/marker); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Marker](https://www.shadcn-vue.com/docs/components/marker); styles already use the UNU tokens.
 
 ---
 
 ## Row Actions
 
-Menu ⋯ per baris tabel. Aksi `destructive` otomatis dipisah dan berwarna merah.
+The ⋯ menu on each table row. `destructive` actions are separated and red.
 
 ```vue
 
@@ -591,7 +591,7 @@ Menu ⋯ per baris tabel. Aksi `destructive` otomatis dipisah dan berwarna merah
 </template>
 ```
 
-Di kolom `DataTable`: `cell: ({ row }) => h(RowActions, { actions: actions(row.original) })`.
+In a `DataTable` column: `cell: ({ row }) => h(RowActions, { actions: actions(row.original) })`.
 
 ---
 
@@ -601,7 +601,7 @@ Di kolom `DataTable`: `cell: ({ row }) => h(RowActions, { actions: actions(row.o
 <UiStatCard label="Mahasiswa aktif" value="4.218" :icon="Users" :change="5.2" hint="dari semester lalu" />
 ```
 
-Props: `label`, `value`, `icon`, `change` (persen; positif hijau, negatif merah), `hint`, `loading` (skeleton), `href` (seluruh kartu jadi link). Slot default untuk isi tambahan (mis. sparkline).
+Props: `label`, `value`, `icon`, `change` (percent; positive is green, negative red), `hint`, `loading` (skeleton), `href` (the whole card becomes a link). The default slot takes extra content (e.g. a sparkline).
 
 ---
 
@@ -609,7 +609,7 @@ Props: `label`, `value`, `icon`, `change` (persen; positif hijau, negatif merah)
 
 # Table
 
-Tabel HTML bergaya. Untuk data dengan sorting, pagination, freeze kolom, dan pilih baris pakai [`DataTable`](./data-table).
+A styled HTML table. For data with sorting, pagination, frozen columns and row selection use [`DataTable`](./data-table).
 
 ```vue
 <UiTable class="max-w-lg">
@@ -629,21 +629,21 @@ Tabel HTML bergaya. Untuk data dengan sorting, pagination, freeze kolom, dan pil
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@unuy/vue/table'
 ```
 
-Komponen: `UiTable`, `UiTableBody`, `UiTableCaption`, `UiTableCell`, `UiTableEmpty`, `UiTableFooter`, `UiTableHead`, `UiTableHeader`, `UiTableRow`
+Components: `UiTable`, `UiTableBody`, `UiTableCaption`, `UiTableCell`, `UiTableEmpty`, `UiTableFooter`, `UiTableHead`, `UiTableHeader`, `UiTableRow`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Table](https://www.shadcn-vue.com/docs/components/table); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Table](https://www.shadcn-vue.com/docs/components/table); styles already use the UNU tokens.
 
 ---
 
 ## Timeline
 
-Daftar kejadian berurutan: log aktivitas, riwayat status, jejak perubahan.
+A list of events in order: activity logs, status history, change trails.
 
 ```vue
 <UiTimeline :items="logs">
@@ -653,18 +653,18 @@ Daftar kejadian berurutan: log aktivitas, riwayat status, jejak perubahan.
 
 `TimelineItem`:
 
-| Field | Tipe | Keterangan |
+| Field | Type | Description |
 |---|---|---|
-| `title` | `string` | wajib |
+| `title` | `string` | required |
 | `description` | `string` | — |
-| `date` | `string` | judul grup; item berurutan dengan tanggal sama berbagi satu judul |
-| `time` | `string` | kolom waktu di kiri (layout "with time") |
-| `icon` | `Component` | ikon penanda |
-| `marker` | `string` | huruf di lingkaran, jika tanpa ikon |
-| `user` | `{ name, avatar? }` | pelaku |
-| `tone` | `'default' \| 'primary' \| 'success' \| 'warning' \| 'destructive'` | warna titik |
+| `date` | `string` | group heading; consecutive items with the same date share one heading |
+| `time` | `string` | time column on the left (the "with time" layout) |
+| `icon` | `Component` | marker icon |
+| `marker` | `string` | letter in the circle when there is no icon |
+| `user` | `{ name, avatar? }` | who did it |
+| `tone` | `'default' \| 'primary' \| 'success' \| 'warning' \| 'destructive'` | dot color |
 
-Slot: `item` (`{ item }`) untuk isi kustom, `marker` (`{ item }`), `footer`.
+Slots: `item` (`{ item }`) for custom content, `marker` (`{ item }`), `footer`.
 
 ---
 
@@ -672,7 +672,7 @@ Slot: `item` (`{ item }`) untuk isi kustom, `marker` (`{ item }`), `footer`.
 
 # Trace
 
-Jejak langkah proses (mis. langkah agent AI atau riwayat status pengajuan).
+A trail of process steps (e.g. an AI agent's steps or the status history of a request).
 
 ```vue
 <UiTrace class="w-full max-w-md">
@@ -692,35 +692,35 @@ Jejak langkah proses (mis. langkah agent AI atau riwayat status pengajuan).
 
 ## Import
 
-Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
+Nuxt: auto-imported, just use the `Ui*` tags. Vue:
 
 ```ts
 import { Trace, TraceDescription, TraceLine, TraceTitle } from '@unuy/vue/trace'
 ```
 
-Komponen: `UiTrace`, `UiTraceCollapsible`, `UiTraceCollapsibleContent`, `UiTraceCollapsibleTrigger`, `UiTraceDescription`, `UiTraceIcon`, `UiTraceLine`, `UiTraceTitle`
+Components: `UiTrace`, `UiTraceCollapsible`, `UiTraceCollapsibleContent`, `UiTraceCollapsibleTrigger`, `UiTraceDescription`, `UiTraceIcon`, `UiTraceLine`, `UiTraceTitle`
 
-API lengkap (props, events, slots) sama dengan [shadcn-vue Trace](https://www.shadcn-vue.com/docs/components/trace); style sudah memakai token UNU.
+The full API (props, events, slots) is the same as [shadcn-vue Trace](https://www.shadcn-vue.com/docs/components/trace); styles already use the UNU tokens.
 
 ---
 
 ## Tree View
 
-Struktur bertingkat (folder, unit organisasi, menu) di atas reka-ui `Tree`: keyboard, pilih satu/banyak, checkbox dengan status sebagian.
+A nested structure (folders, organization units, menus) on top of the reka-ui `Tree`: keyboard support, single/multiple selection, checkboxes with a partial state.
 
 ```vue
 <UiTreeView v-model="selectedId" v-model:expanded="open" :items="units" />
 <UiTreeView v-model="selectedIds" :items="units" checkable />
 ```
 
-| Prop | Tipe | Default |
+| Prop | Type | Default |
 |---|---|---|
 | `items` | `TreeNode[]` — `{ id, label, icon?, children?, disabled? }` | — |
-| `v-model` | `string` (satu) atau `string[]` (`multiple`/`checkable`) | — |
+| `v-model` | `string` (one) or `string[]` (`multiple`/`checkable`) | — |
 | `v-model:expanded` | `string[]` | `[]` |
 | `multiple` | `boolean` | `false` |
-| `checkable` | `boolean` — checkbox; memilih induk memilih anak | `false` |
-| `showIcons` | `boolean` — ikon folder/file bila node tanpa `icon` | `true` |
+| `checkable` | `boolean` — checkboxes; checking a parent checks its children | `false` |
+| `showIcons` | `boolean` — folder/file icons for nodes without an `icon` | `true` |
 | `disabled` | `boolean` | `false` |
 
-Emit `select(node)`. Slot `label` dan `icon` (`{ node }`).
+Emits `select(node)`. Slots `label` and `icon` (`{ node }`).

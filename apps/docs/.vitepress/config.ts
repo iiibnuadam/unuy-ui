@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vitepress'
 import components from '../components/sidebar.json' with { type: 'json' }
+import componentsId from '../id/components/sidebar.json' with { type: 'json' }
 import { transformPage } from '../scripts/examples.mjs'
 
 const docs = new URL('../', import.meta.url)
@@ -15,7 +16,7 @@ const demoCode: Plugin = {
   transform(code, id) {
     const m = id.match(/\/(components|blocks|templates)\/([\w-]+)\.md$/)
     if (!m) return
-    if (m[1] === 'components') return transformPage(m[2], code)
+    if (m[1] === 'components') return transformPage(m[2], code, id.includes('/id/components/') ? 'id' : 'en')
     return code.replace(/<Demo\b([^>]*?)src="([^"]+)"([^>]*?)\/>/g, (all, a, src, b) => {
       const preview = new URL(`.${src}.md`, docs)
       const file = existsSync(preview) && readFileSync(preview, 'utf8').match(/from '\.\.\/(examples\/[A-Z]\w*\.vue)'/)?.[1]
@@ -35,9 +36,7 @@ const ogImage = `${site}og.png`
 
 export default defineConfig({
   base,
-  lang: 'id-ID',
   title: 'UNUY UI',
-  description: 'UI framework UNU untuk Vue & Nuxt — shadcn-vue yang disesuaikan dengan design system UNU, siap dipakai developer dan AI agent.',
   cleanUrls: true,
   ignoreDeadLinks: [/^\/storybook\//],
   lastUpdated: true,
@@ -51,11 +50,10 @@ export default defineConfig({
     ['meta', { name: 'keywords', content: 'UNUY UI, UNU Yogyakarta, design system, Vue, Nuxt, shadcn-vue, reka-ui, Tailwind CSS, komponen UI' }],
     ['meta', { property: 'og:site_name', content: 'UNUY UI' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:locale', content: 'id_ID' }],
     ['meta', { property: 'og:image', content: ogImage }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'UNUY UI — UI framework Universitas Nahdlatul Ulama Yogyakarta' }],
+    ['meta', { property: 'og:image:alt', content: 'UNUY UI — the UI framework of Universitas Nahdlatul Ulama Yogyakarta' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: ogImage }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -66,13 +64,21 @@ export default defineConfig({
   // Per page: canonical URL + og/twitter title, description and url.
   transformPageData(page) {
     const path = page.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const isId = path === 'id' || path.startsWith('id/')
     const url = site + path
-    const title = page.frontmatter.layout === 'home' ? 'UNUY UI — UI framework UNU untuk Vue & Nuxt' : `${page.title} | UNUY UI`
-    const description = page.frontmatter.description || page.description || 'UI framework UNU untuk Vue & Nuxt.'
+    const tagline = isId ? 'UI framework UNU untuk Vue & Nuxt' : 'The UNU UI framework for Vue & Nuxt'
+    const title = page.frontmatter.layout === 'home' ? `UNUY UI — ${tagline}` : `${page.title} | UNUY UI`
+    const description = page.frontmatter.description || page.description || `${tagline}.`
+    // The same page in the other language, for hreflang.
+    const en = isId ? path.replace(/^id\/?/, '') : path
     page.frontmatter.head ??= []
     if (path.startsWith('preview/')) page.frontmatter.head.push(['meta', { name: 'robots', content: 'noindex' }])
     page.frontmatter.head.push(
       ['link', { rel: 'canonical', href: url }],
+      ['link', { rel: 'alternate', hreflang: 'en', href: site + en }],
+      ['link', { rel: 'alternate', hreflang: 'id', href: site + (en ? `id/${en}` : 'id/') }],
+      ['link', { rel: 'alternate', hreflang: 'x-default', href: site + en }],
+      ['meta', { property: 'og:locale', content: isId ? 'id_ID' : 'en_US' }],
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
@@ -85,68 +91,101 @@ export default defineConfig({
     ssr: { noExternal: ['@unuy/vue'] },
   },
   themeConfig: {
-    logo: { src: '/logo-unu.png', alt: 'Logo Universitas Nahdlatul Ulama Yogyakarta' },
+    logo: { src: '/logo-unu.png', alt: 'Universitas Nahdlatul Ulama Yogyakarta' },
     siteTitle: 'UNUY', // + the "UI" badge from theme/index.ts
-    nav: [
-      { text: 'Panduan', link: '/guide/introduction' },
-      { text: 'Foundations', link: '/foundations/design-rules' },
-      { text: 'Komponen', link: '/components/' },
-      { text: 'Blocks', link: '/blocks/app-shell' },
-      { text: 'Templates', link: '/templates/' },
-      { text: 'Storybook', link: `${base}storybook/index.html`, target: '_blank' },
-      { text: 'Skill AI', link: '/guide/ai-agents' },
-    ],
-    sidebar: {
-      '/guide/': [
-        {
-          text: 'Mulai',
-          items: [
-            { text: 'Pengenalan', link: '/guide/introduction' },
-            { text: 'Instalasi', link: '/guide/installation' },
-            { text: 'Starter / Boilerplate', link: '/guide/starters' },
-            { text: 'Theming & Token', link: '/guide/theming' },
-            { text: 'Tech Stack', link: '/guide/tech-stack' },
-          ],
-        },
-        {
-          text: 'AI & Migrasi',
-          items: [
-            { text: 'Untuk AI Agent', link: '/guide/ai-agents' },
-            { text: 'Migrasi dari unu-design-system', link: '/guide/migrate-from-layer' },
-            { text: 'Konversi dari React / vibe code', link: '/guide/convert-from-react' },
-          ],
-        },
-      ],
-      '/foundations/': [
-        { text: 'Foundations', items: [{ text: 'Aturan desain', link: '/foundations/design-rules' }] },
-      ],
-      '/components/': components,
-      '/blocks/': [
-        {
-          text: 'Blocks',
-          items: [
-            { text: 'App Shell', link: '/blocks/app-shell' },
-            { text: 'Auth', link: '/blocks/auth' },
-            { text: 'Landing', link: '/blocks/landing' },
-            { text: 'Landing Kampus', link: '/blocks/campus' },
-            { text: 'Settings', link: '/blocks/settings' },
-            { text: 'Profile', link: '/blocks/profile' },
-            { text: 'Notifications', link: '/blocks/notifications' },
-            { text: 'Schedule', link: '/blocks/schedule' },
-            { text: 'Onboarding', link: '/blocks/onboarding' },
-            { text: 'Editor', link: '/blocks/editor' },
-            { text: 'Error Page', link: '/blocks/error-page' },
-          ],
-        },
-      ],
-      '/templates/': [
-        { text: 'Templates', items: [{ text: 'Semua template', link: '/templates/' }] },
-      ],
+    search: {
+      provider: 'local',
+      options: { locales: { id: { translations: { button: { buttonText: 'Cari', buttonAriaLabel: 'Cari' }, modal: { noResultsText: 'Tidak ada hasil untuk', resetButtonTitle: 'Hapus pencarian', footer: { selectText: 'pilih', navigateText: 'navigasi', closeText: 'tutup' } } } } } },
     },
-    search: { provider: 'local' },
-    outline: { level: [2, 3], label: 'Di halaman ini' },
-    docFooter: { prev: 'Sebelumnya', next: 'Berikutnya' },
+    outline: { level: [2, 3] },
     socialLinks: [{ icon: 'github', link: 'https://github.com/iiibnuadam/unuy-ui' }],
     footer: { message: 'MIT License', copyright: '© Universitas Nahdlatul Ulama Yogyakarta' },
   },
+  locales: {
+    root: {
+      label: 'English',
+      lang: 'en-US',
+      description: 'The UNU UI framework for Vue & Nuxt: shadcn-vue tuned to the UNU design system, ready for developers and AI agents.',
+      themeConfig: theme('', {
+        guide: 'Guide', components: 'Components', aiSkill: 'AI Skill', start: 'Getting started', intro: 'Introduction', install: 'Installation',
+        starters: 'Starters / Boilerplate', theming: 'Theming & Tokens', aiMigration: 'AI & Migration', aiAgents: 'For AI agents',
+        migrate: 'Migrate from unu-design-system', convert: 'Convert from React / vibe code', rules: 'Design rules', campus: 'Campus landing', allTemplates: 'All templates',
+      }, components),
+    },
+    id: {
+      label: 'Bahasa Indonesia',
+      lang: 'id-ID',
+      link: '/id/',
+      description: 'UI framework UNU untuk Vue & Nuxt — shadcn-vue yang disesuaikan dengan design system UNU, siap dipakai developer dan AI agent.',
+      themeConfig: {
+        ...theme('/id', {
+          guide: 'Panduan', components: 'Komponen', aiSkill: 'Skill AI', start: 'Mulai', intro: 'Pengenalan', install: 'Instalasi',
+          starters: 'Starter / Boilerplate', theming: 'Theming & Token', aiMigration: 'AI & Migrasi', aiAgents: 'Untuk AI Agent',
+          migrate: 'Migrasi dari unu-design-system', convert: 'Konversi dari React / vibe code', rules: 'Aturan desain', campus: 'Landing Kampus', allTemplates: 'Semua template',
+        }, componentsId),
+        outline: { level: [2, 3], label: 'Di halaman ini' },
+        docFooter: { prev: 'Sebelumnya', next: 'Berikutnya' },
+        lastUpdated: { text: 'Terakhir diperbarui' },
+        langMenuLabel: 'Ganti bahasa',
+        returnToTopLabel: 'Kembali ke atas',
+        sidebarMenuLabel: 'Menu',
+        darkModeSwitchLabel: 'Tampilan',
+        lightModeSwitchTitle: 'Ganti ke mode terang',
+        darkModeSwitchTitle: 'Ganti ke mode gelap',
+        notFound: { title: 'HALAMAN TIDAK DITEMUKAN', quote: 'Halaman yang Anda cari tidak ada atau sudah dipindah.', linkText: 'Kembali ke beranda' },
+      },
+    },
+  },
 })
+
+type Labels = Record<'guide' | 'components' | 'aiSkill' | 'start' | 'intro' | 'install' | 'starters' | 'theming' | 'aiMigration' | 'aiAgents' | 'migrate' | 'convert' | 'rules' | 'campus' | 'allTemplates', string>
+
+/** Nav + sidebar for one locale; `p` is the path prefix ('' or '/id'). */
+function theme(p: string, t: Labels, componentSidebar: unknown[]) {
+  return {
+    nav: [
+      { text: t.guide, link: `${p}/guide/introduction` },
+      { text: 'Foundations', link: `${p}/foundations/design-rules` },
+      { text: t.components, link: `${p}/components/` },
+      { text: 'Blocks', link: `${p}/blocks/app-shell` },
+      { text: 'Templates', link: `${p}/templates/` },
+      { text: 'Storybook', link: `${base}storybook/index.html`, target: '_blank' },
+      { text: t.aiSkill, link: `${p}/guide/ai-agents` },
+    ],
+    sidebar: {
+      [`${p}/guide/`]: [
+        {
+          text: t.start,
+          items: [
+            { text: t.intro, link: `${p}/guide/introduction` },
+            { text: t.install, link: `${p}/guide/installation` },
+            { text: t.starters, link: `${p}/guide/starters` },
+            { text: t.theming, link: `${p}/guide/theming` },
+            { text: 'Tech Stack', link: `${p}/guide/tech-stack` },
+          ],
+        },
+        {
+          text: t.aiMigration,
+          items: [
+            { text: t.aiAgents, link: `${p}/guide/ai-agents` },
+            { text: t.migrate, link: `${p}/guide/migrate-from-layer` },
+            { text: t.convert, link: `${p}/guide/convert-from-react` },
+          ],
+        },
+      ],
+      [`${p}/foundations/`]: [{ text: 'Foundations', items: [{ text: t.rules, link: `${p}/foundations/design-rules` }] }],
+      [`${p}/components/`]: componentSidebar,
+      [`${p}/blocks/`]: [
+        {
+          text: 'Blocks',
+          items: [
+            ['App Shell', 'app-shell'], ['Auth', 'auth'], ['Landing', 'landing'], [t.campus, 'campus'], ['Settings', 'settings'],
+            ['Profile', 'profile'], ['Notifications', 'notifications'], ['Schedule', 'schedule'], ['Onboarding', 'onboarding'],
+            ['Editor', 'editor'], ['Error Page', 'error-page'],
+          ].map(([text, slug]) => ({ text, link: `${p}/blocks/${slug}` })),
+        },
+      ],
+      [`${p}/templates/`]: [{ text: 'Templates', items: [{ text: t.allTemplates, link: `${p}/templates/` }] }],
+    },
+  }
+}
