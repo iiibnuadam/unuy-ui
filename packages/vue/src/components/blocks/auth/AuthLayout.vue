@@ -10,11 +10,13 @@ withDefaults(defineProps<{
   appName: string
   appSubtitle?: string
   logoSrc?: string
-  /** Background image for the brand panel (split) — optional. */
+  /** Photo for the `photo` variant (e.g. the campus building), or a faint background on the `split` panel. */
   image?: string
+  /** Alt text for the photo. Empty = decorative. */
+  imageAlt?: string
   /** Headline on the brand panel (split). */
   tagline?: string
-}>(), { variant: "split" })
+}>(), { variant: "split", imageAlt: "" })
 </script>
 
 <template>
@@ -36,18 +38,20 @@ withDefaults(defineProps<{
     </main>
   </div>
 
-  <div v-else-if="variant === 'photo'" class="grid min-h-dvh lg:grid-cols-[1.4fr_1fr]">
-    <img v-if="image" :src="image" alt="" class="hidden size-full object-cover lg:block">
+  <div v-else-if="variant === 'photo'" class="grid min-h-dvh grid-cols-1 lg:grid-cols-[7fr_5fr]">
+    <img v-if="image" :src="image" :alt="imageAlt" class="hidden size-full object-cover lg:block">
     <div v-else class="from-unu-800 to-unu-600 hidden bg-gradient-to-br lg:block" />
-    <main class="flex flex-col gap-10 p-6 sm:p-10">
-      <div class="space-y-3">
+    <main class="bg-muted/40 flex min-h-dvh min-w-0 flex-col">
+      <div class="space-y-3 px-6 pt-10 sm:px-12 sm:pt-14">
         <AppLogo v-if="!$slots.intro" :name="appName" :subtitle="appSubtitle" :src="logoSrc" />
         <slot name="intro" />
       </div>
-      <div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center">
+      <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-10">
         <slot />
       </div>
-      <p class="text-muted-foreground text-center text-xs"><slot name="footer">© {{ new Date().getFullYear() }} Universitas Nahdlatul Ulama Yogyakarta</slot></p>
+      <footer class="bg-muted text-muted-foreground border-t px-6 py-4 text-center text-xs leading-relaxed">
+        <slot name="footer">© {{ new Date().getFullYear() }} Universitas Nahdlatul Ulama Yogyakarta</slot>
+      </footer>
     </main>
   </div>
 

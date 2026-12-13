@@ -102,3 +102,6 @@
 .tk-css pre { margin: 0; padding: 14px 16px; font-size: 13px; overflow-x: auto; }
 .tk-css button { position: absolute; top: 10px; right: 10px; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); }
 .tk-hint { margin: 0 !important; padding: 8px 14px; font-size: 12px; color: var(--vp-c-text-2); border-top: 1px solid var(--vp-c-divider); }
+
+/* VitePress gives every focused button a native 4px outline (unlayered, so it beats Tailwind). UNUY components draw their own focus ring. */
+[data-slot]:focus-visible, [data-sidebar]:focus-visible { outline: none; }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sidebar: menu items, sub-items and item actions are pill-shaped on hover and focus too, matching the active item (they were `rounded-md` until active).
+- `AuthLayout variant="photo"` follows the SIAKAD login: 7:5 photo / form split, muted right panel, footer bar (slot `footer`), new `imageAlt` prop. The Nuxt and Vue starters use it with the UNU building photo (`public/img/unu-building.jpg`).
 - Docs: UNUY UI wordmark with the UNU Yogyakarta emblem, Bricolage Grotesque for the wordmark and headings, favicon and apple-touch icon, SEO (canonical, Open Graph and Twitter tags with a share image, sitemap, robots.txt, `noindex` on demo frames), and a Tech Stack page listing every dependency with its version and role.
 - AI agents: `llms.txt` / `llms-full.txt` are replaced by the `unuy-ui` skill, which now carries the full API (`references/api/`, generated from the docs on every build). Install it into Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, Copilot, OpenCode and others with `npx skills add iiibnuadam/unuy-ui`; the docs list the manual folder for each agent.
 - Storybook covers every component (Chart, Device, Form, Message Scroller, Questionnaire and Sidebar were missing) and every block (fullscreen page stories). The docs pages of those six components now have live demos too.

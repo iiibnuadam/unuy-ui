@@ -59,15 +59,16 @@ Bagian-bagiannya juga diekspor terpisah: `AppSidebar`, `AppNavbar`, `AppBreadcru
 
 ## Foto kampus + pilih hak akses
 
-Varian `photo`: foto penuh di kiri, teks sambutan (slot `intro`), form, dan copyright di kanan. `RoleSelector` untuk akun dengan beberapa hak akses; tombol Masuk aktif setelah satu dipilih.
+Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `intro`), form, dan footer copyright (slot `footer`) di kanan. Starter Nuxt dan Vue sudah memakainya, dengan foto `public/img/unu-building.jpg`. `RoleSelector` untuk akun dengan beberapa hak akses; tombol Masuk aktif setelah satu dipilih.
 
 ```vue
-<UiAuthLayout variant="photo" app-name="OBA" image="/img/kampus.jpg">
+<UiAuthLayout variant="photo" app-name="SIAKAD" image="/img/unu-building.jpg" image-alt="Gedung Universitas Nahdlatul Ulama Yogyakarta">
   <template #intro>
-    <p class="text-muted-foreground text-sm">Selamat Datang di</p>
-    <h1 class="text-xl font-semibold">Sistem Informasi OBA</h1>
+    <p class="text-muted-foreground">Selamat Datang</p>
+    <h1 class="text-2xl font-semibold tracking-tight">Sistem Informasi Akademik UNU Yogyakarta</h1>
   </template>
   <UiRoleSelector v-model="role" :roles="['Superadmin', 'Admin Universitas', 'Dosen']" @submit="enter" />
+  <template #footer>Copyright © 2026 SIAKAD UNU Yogyakarta</template>
 </UiAuthLayout>
 ```
 
@@ -75,7 +76,7 @@ Varian `photo`: foto penuh di kiri, teks sambutan (slot `intro`), form, dan copy
 
 | Komponen | Props utama | Emit |
 |---|---|---|
-| `AuthLayout` | `variant: 'split' \| 'photo' \| 'centered'`, `appName`, `appSubtitle`, `logoSrc`, `image`, `tagline` | — (slot default, `aside`, `intro`, `footer`) |
+| `AuthLayout` | `variant: 'split' \| 'photo' \| 'centered'`, `appName`, `appSubtitle`, `logoSrc`, `image`, `imageAlt`, `tagline` | — (slot default, `aside`, `intro`, `footer`) |
 | `LoginForm` | `loading`, `error`, `title`, `description`, `ssoLabel`, `forgotHref`, `identifierLabel` | `submit({ email, password, remember })`, `sso` |
 | `ForgotPasswordForm` | `loading`, `sent`, `error`, `backHref` | `submit(email)` |
 | `ResetPasswordForm` | `loading`, `error`, `minLength` | `submit(password)` |
