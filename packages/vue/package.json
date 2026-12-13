@@ -1,6 +1,6 @@
 {
   "name": "@unuy/vue",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "UNUY UI — Vue 3 & Nuxt component library (shadcn-vue + reka-ui, tuned to the UNU design system).",
   "type": "module",
   "license": "MIT",
