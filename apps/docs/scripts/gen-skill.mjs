@@ -39,5 +39,7 @@ files.push(['theming.md', 'Color tokens, radius, typography, dark mode, override
 writeFileSync(new URL('templates.md', out), page('Page templates and starters', [read('templates/index.md').replace(/^# /, '## '), read('guide/starters.md').replace(/^# /, '## ')]))
 files.push(['templates.md', 'Full page templates (CRUD, detail, dashboard, login, landing) and starter folder layouts'])
 
+writeFileSync(new URL('migration.md', out), page('Migrating and converting to UNUY UI', [read('guide/migrate-from-layer.md').replace(/^# /, '## '), read('guide/convert-from-react.md').replace(/^# /, '## ')]))
+files.push(['migration.md', 'Migrate from the old unu-design-system Nuxt layer (API changes table); convert React / vibe-coded projects (syntax map, component map, checklist)'])
 writeFileSync(new URL('README.md', out), `${GEN}\n\n# Full API reference\n\nOpen only the file you need.\n\n| File | Covers |\n|---|---|\n${files.map(([f, d]) => `| [${f}](${f}) | ${d} |`).join('\n')}\n`)
 console.log(`gen-skill: ${files.length} reference files`)

@@ -16,3 +16,4 @@ Open only the file you need.
 | [blocks.md](blocks.md) | Page-level blocks: app shell, auth, landing, campus, settings, editor, profile, notifications, schedule, onboarding, error page |
 | [theming.md](theming.md) | Color tokens, radius, typography, dark mode, overrides, design rules |
 | [templates.md](templates.md) | Full page templates (CRUD, detail, dashboard, login, landing) and starter folder layouts |
+| [migration.md](migration.md) | Migrate from the old unu-design-system Nuxt layer (API changes table); convert React / vibe-coded projects (syntax map, component map, checklist) |

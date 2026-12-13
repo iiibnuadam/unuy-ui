@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useSlots } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useSlots } from 'vue'
 import { withBase } from 'vitepress'
 import { useStories } from './stories'
 
@@ -22,6 +22,20 @@ const VIEWPORTS = [
 const viewport = ref<(typeof VIEWPORTS)[number]>(VIEWPORTS[0])
 const sb = useStories()
 const storyUrl = computed(() => (sb.has(props.story) ? sb.url(props.story!) : null))
+
+// Full-page demos render at the viewport's real width (desktop = 1280px, the xl breakpoint)
+// and are scaled down to fit the docs column, so the layout matches a real screen.
+const stage = ref<HTMLElement>()
+const stageWidth = ref(0)
+let ro: ResizeObserver | undefined
+onMounted(() => {
+  ro = new ResizeObserver(([e]) => (stageWidth.value = e.contentRect.width))
+  if (stage.value) ro.observe(stage.value)
+})
+onBeforeUnmount(() => ro?.disconnect())
+const frameWidth = computed(() => viewport.value.width ?? 1280)
+const scale = computed(() => (stageWidth.value ? Math.min(1, stageWidth.value / frameWidth.value) : 1))
+const frameHeight = computed(() => props.height ?? 640)
 </script>
 
 <template>
@@ -38,10 +52,18 @@ const storyUrl = computed(() => (sb.has(props.story) ? sb.url(props.story!) : nu
         </button>
       </div>
     </div>
-    <div v-show="tab === 'preview'" class="unu-demo-stage">
-      <div class="unu-demo vp-raw bg-background text-foreground mx-auto transition-[max-width] duration-300" :class="viewport.width && 'border-x'" :style="{ maxWidth: viewport.width ? `${viewport.width}px` : '100%' }">
-        <iframe v-if="src" :src="withBase(src)" :style="{ height: `${height ?? 640}px` }" class="block w-full border-0" loading="lazy" />
-        <div v-else :class="['flex flex-wrap gap-3 p-6', center && 'items-center justify-center']">
+    <div v-show="tab === 'preview'" ref="stage" class="unu-demo-stage">
+      <div v-if="src" class="unu-demo vp-raw bg-background mx-auto overflow-hidden" :class="viewport.width && scale === 1 && 'border-x'" :style="{ width: `${frameWidth * scale}px`, height: `${frameHeight}px` }">
+        <iframe
+          :src="withBase(src)"
+          :title="`Pratinjau ${viewport.label}`"
+          class="block border-0 origin-top-left"
+          :style="{ width: `${frameWidth}px`, height: `${frameHeight / scale}px`, transform: `scale(${scale})` }"
+          loading="lazy"
+        />
+      </div>
+      <div v-else class="unu-demo vp-raw bg-background text-foreground mx-auto transition-[max-width] duration-300" :class="viewport.width && 'border-x'" :style="{ maxWidth: viewport.width ? `${viewport.width}px` : '100%' }">
+        <div :class="['flex flex-wrap gap-3 p-6', center && 'items-center justify-center']">
           <slot />
         </div>
       </div>

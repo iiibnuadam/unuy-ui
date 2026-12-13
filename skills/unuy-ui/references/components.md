@@ -21,6 +21,7 @@
 | "Are you sure?" | `await useConfirm()({ title, variant: 'destructive' })` — `ConfirmDialogProvider` is mounted in app.vue |
 | Form from a config + zod schema | `DynamicForm` (`fields`, `schema`, `initialValues`, `@submit`) |
 | Date / date range | `DatePicker` (v-model ISO `YYYY-MM-DD`) · `DateRangePicker` (v-model `{ start, end }`) · time: `<UiInput type="time">` |
+| Single choice / dropdown | `Select` (short list), `Combobox` (long list, searchable). Never a raw `<select>` or `NativeSelect`: its option list ignores the tokens |
 | Multi select / filter | `MultiSelect`, `Combobox`, `Select` |
 | Upload | `FileUpload` (`multiple`, `max-files`, per-file `progress` / `file-errors`) · rich text: `RichTextEditor` |
 | Empty state | `EmptyState` (`variant="empty"` or `"search"`) |

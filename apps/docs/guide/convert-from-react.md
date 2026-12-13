@@ -2,6 +2,8 @@
 
 Project yang dibuat cepat (v0, Lovable, Bolt, Cursor, dll.) biasanya React + shadcn/ui + Tailwind dengan warna acak. Karena UNUY UI berbasis shadcn-vue, **nama komponen dan strukturnya hampir sama** — konversinya sebagian besar mekanis.
 
+Vibe code yang sudah Vue/Nuxt (atau HTML + Tailwind biasa)? Lewati peta sintaks, langsung langkah 3–5: ganti komponen buatan sendiri dengan `Ui*` dan warna acak dengan token.
+
 ## Langkah
 
 1. Buat project baru dari [starter](./starters) (Nuxt disarankan).
@@ -72,6 +74,7 @@ const columns: ColumnDef<Row>[] = [
 - [ ] Radius campur aduk → aturan [shape](/foundations/design-rules#bentuk).
 - [ ] Font custom → Inter (token).
 - [ ] Tombol/badge/tabel/dialog buatan sendiri → komponen `Ui*`.
+- [ ] `<select>` bawaan / `NativeSelect` → `<UiSelect>` (daftar pendek) atau `<UiCombobox>` (banyak opsi, bisa dicari).
 - [ ] State loading/error/kosong ada di setiap list (pakai `DataTable`).
 - [ ] Teks UI ke Bahasa Indonesia.
 - [ ] Ikon tombol icon-only punya `aria-label`.

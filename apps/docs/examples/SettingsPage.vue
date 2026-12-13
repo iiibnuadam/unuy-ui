@@ -58,7 +58,7 @@ const s = ref({ index: true, cookie: true, https: true, name: 'Fakultas Ekonomi'
           <UiInput id="site-name" v-model="s.name" class="w-72" />
         </UiSettingsRow>
         <UiSettingsRow title="Bahasa utama">
-          <UiNativeSelect v-model="s.lang" class="w-48"><UiNativeSelectOption value="id">Indonesia</UiNativeSelectOption><UiNativeSelectOption value="en">English</UiNativeSelectOption></UiNativeSelect>
+          <UiSelect v-model="s.lang"><UiSelectTrigger class="w-48"><UiSelectValue /></UiSelectTrigger><UiSelectContent><UiSelectItem value="id">Indonesia</UiSelectItem><UiSelectItem value="en">English</UiSelectItem></UiSelectContent></UiSelect>
         </UiSettingsRow>
         <template #footer><UiButton variant="outline">Batal</UiButton><UiButton>Simpan</UiButton></template>
       </UiSettingsSection>

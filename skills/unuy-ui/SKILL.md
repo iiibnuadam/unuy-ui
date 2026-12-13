@@ -1,6 +1,6 @@
 ---
 name: unuy-ui
-description: Build Vue 3 / Nuxt apps with UNUY UI (@unuy/vue), the UNU Yogyakarta design system. Use when starting a new UNU app (admin dashboard, landing page, CMS / news portal), adding pages or modules to a project that depends on @unuy/vue, converting a page to the UNU look, or auditing / fixing SEO of a public page (landing, campus/PMB site, news). Covers which starter to scaffold, which component to reach for, the design rules, and step-by-step recipes.
+description: Build Vue 3 / Nuxt apps with UNUY UI (@unuy/vue), the UNU Yogyakarta design system. Use when starting a new UNU app (admin dashboard, landing page, CMS / news portal), adding pages or modules to a project that depends on @unuy/vue, converting a page to the UNU look, migrating from the old unu-design-system layer, converting a React / vibe-coded app to the UNUY stack, or auditing / fixing SEO of a public page (landing, campus/PMB site, news). Covers which starter to scaffold, which component to reach for, the design rules, and step-by-step recipes.
 ---
 
 # UNUY UI
@@ -32,7 +32,7 @@ Each starter is a working example app with its own `AGENTS.md`. **Read that file
 - Check `package.json` for `@unuy/vue`. If missing: `pnpm add @unuy/vue @unuy/tokens`, then follow https://iiibnuadam.github.io/unuy-ui/guide/installation (Nuxt: `modules: ['@unuy/vue/nuxt']`; CSS: `@import "tailwindcss"; @import "@unuy/vue/style.css";`).
 - Nuxt: components are auto-imported as `<UiButton>`, `<UiDataTable>`…; `useConfirm()` and `toast` too. Vue: `import { Button } from '@unuy/vue/button'`, blocks from `@unuy/vue/blocks/<name>`.
 - In render functions (`h()` in table cells) always import from the package, even in Nuxt: `import { Badge } from '@unuy/vue/badge'`.
-- Old `unu-design-system` Nuxt layer → https://iiibnuadam.github.io/unuy-ui/guide/migrate-from-layer. React / vibe-coded page → https://iiibnuadam.github.io/unuy-ui/guide/convert-from-react.
+- **Migrating or converting** (old `unu-design-system` Nuxt layer, a project with copied shadcn-vue components like siakad-fe, or a React / Vue / HTML vibe-coded app from v0, Lovable, Bolt, Cursor): follow [references/api/migration.md](references/api/migration.md). It has the old → new API table, the React → Vue syntax and component maps, and the checklist that strips random colors, gradients and shadows. Work page by page and build after each page.
 
 ## 3. Before writing any UI
 

@@ -2,7 +2,7 @@
 
 # Native Select
 
-`<select>` bawaan browser dengan gaya UNU. Ringan dan paling nyaman di mobile.
+`<select>` bawaan browser dengan gaya UNU.
 
 <Demo>
 <UiNativeSelect class="w-64">
@@ -23,6 +23,10 @@
   </UiNativeSelectOptGroup>
 </UiNativeSelect>
 ```
+
+::: warning Tidak dipakai di UNUY
+Dropdown bawaan browser tidak bisa mengikuti token (daftar opsinya digambar browser). Pakai [`Select`](./select) untuk pilihan biasa, [`Combobox`](./combobox) kalau opsinya banyak dan perlu dicari. Komponen ini hanya disimpan supaya kode lama tetap jalan.
+:::
 
 ## Import
 

@@ -73,7 +73,8 @@ export default {
 </UiMessageScrollerProvider>`,
   },
   'native-select': {
-    d: '`<select>` bawaan browser dengan gaya UNU. Ringan dan paling nyaman di mobile.',
+    d: '`<select>` bawaan browser dengan gaya UNU.',
+    note: '::: warning Tidak dipakai di UNUY\nDropdown bawaan browser tidak bisa mengikuti token (daftar opsinya digambar browser). Pakai [`Select`](./select) untuk pilihan biasa, [`Combobox`](./combobox) kalau opsinya banyak dan perlu dicari. Komponen ini hanya disimpan supaya kode lama tetap jalan.\n:::',
     demo: `<UiNativeSelect class="w-64">
   <UiNativeSelectOption value="">Pilih semester</UiNativeSelectOption>
   <UiNativeSelectOptGroup label="2025/2026">
