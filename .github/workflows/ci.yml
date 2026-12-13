@@ -20,4 +20,5 @@ jobs:
       - run: pnpm --filter unu-vue-starter build
       - run: pnpm --filter docs build
       # The skill's API reference is generated from the docs: fail if it wasn't committed.
-      - run: git diff --exit-code -- skills/ || (echo 'skills/unuy-ui/references/api is stale: run pnpm --filter docs build and commit it' && exit 1)
+      - run: |
+          git diff --exit-code -- skills/ || (echo 'skills/unuy-ui/references/api is stale: run pnpm --filter docs build and commit it' && exit 1)
