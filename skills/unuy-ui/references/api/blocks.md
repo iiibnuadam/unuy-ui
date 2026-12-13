@@ -36,6 +36,7 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 | `currentPath` | `string` | active path (to highlight and open sub-menus) |
 | `appName`, `appSubtitle`, `logoSrc` | `string` | identity in the sidebar (`AppLogo`) |
 | `breadcrumbs` | `{ title, to? }[]` | last item = current page |
+| `breadcrumbSeparator` | `'slash' \| 'chevron'` | `slash` = Akademik / Mahasiswa (default), `chevron` = Dashboard › Mahasiswa |
 | `user` | `{ name, email?, avatar?, role?, roles?, module? }` | profile menu at the top right (SIAKAD): two or more `roles` show "Ubah Role", `module` shows the current module and "Ubah Modul" |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
 | `navigate` | `(to) => void` | used by the command palette |
