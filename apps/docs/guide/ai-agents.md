@@ -12,6 +12,7 @@ Agent memuat skill ini sendiri saat tugasnya cocok (membuat app UNU, menambah ha
 | `references/components.md` | Tabel "kebutuhan → komponen": pakai ini sebelum menulis sendiri |
 | `references/design-rules.md` | Aturan desain UNU |
 | `references/recipes.md` | Resep modul CRUD, landing page, tipe konten CMS |
+| `references/seo/` | Audit & perbaikan SEO halaman publik (landing, PMB, berita): skor, temuan Critical → Low, perbaikan di file starter. Diadaptasi dari [kedata-seo](https://github.com/Kedata-Indonesia/vibeskills) / [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) |
 | `references/api/` | **API lengkap** semua komponen dan block (props, slot, contoh), token tema, template halaman. Dibuat otomatis dari docs ini setiap build, jadi selalu sesuai versi terbaru |
 
 ### Cara cepat (semua agent)
@@ -133,6 +134,12 @@ Kolom: kode, nama, fakultas, status (badge). Data dari GET /api/study-programs?p
 ```
 
 Agent cukup merangkai `PageHeader`, `SearchInput`, `DataTable`, `RowActions`, `DynamicForm`, dan `useConfirm`, sehingga kode yang ditulis sedikit dan seragam.
+
+```text
+Audit SEO halaman / dan /kampus di project ini, lalu perbaiki temuan Critical dan High.
+```
+
+Agent memakai `references/seo/audit.md`: membaca HTML hasil build, memberi skor dan daftar temuan, lalu memperbaiki `useSeoMeta`, `robots.txt`, sitemap, dan JSON-LD. Perubahan teks yang terlihat pengguna diusulkan dulu, tidak langsung diganti.
 
 ## AGENTS.md
 

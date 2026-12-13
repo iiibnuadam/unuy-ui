@@ -1,6 +1,6 @@
 ---
 name: unuy-ui
-description: Build Vue 3 / Nuxt apps with UNUY UI (@unuy/vue), the UNU Yogyakarta design system. Use when starting a new UNU app (admin dashboard, landing page, CMS / news portal), adding pages or modules to a project that depends on @unuy/vue, or converting a page to the UNU look. Covers which starter to scaffold, which component to reach for, the design rules, and step-by-step recipes.
+description: Build Vue 3 / Nuxt apps with UNUY UI (@unuy/vue), the UNU Yogyakarta design system. Use when starting a new UNU app (admin dashboard, landing page, CMS / news portal), adding pages or modules to a project that depends on @unuy/vue, converting a page to the UNU look, or auditing / fixing SEO of a public page (landing, campus/PMB site, news). Covers which starter to scaffold, which component to reach for, the design rules, and step-by-step recipes.
 ---
 
 # UNUY UI
@@ -40,7 +40,11 @@ Each starter is a working example app with its own `AGENTS.md`. **Read that file
 2. Follow [references/design-rules.md](references/design-rules.md): tokens only (`bg-primary`, `text-muted-foreground`), no hex colors, Indonesian copy, loading / error / empty states on every async view.
 3. For a whole page, start from a recipe in [references/recipes.md](references/recipes.md) or a template in [references/api/templates.md](references/api/templates.md). Colors, radius, dark mode: [references/api/theming.md](references/api/theming.md).
 
-## 4. Finish
+## 4. SEO (public pages)
+
+When a landing, campus/PMB or news page is about to ship, a URL is not indexing, or the user asks for SEO, schema or a sitemap: follow [references/seo/audit.md](references/seo/audit.md). It scores the page, reports Critical → Low findings and fixes them in the starter files (`useSeoMeta`, `robots.txt`, sitemap, JSON-LD). Admin pages get `noindex`, not an audit.
+
+## 5. Finish
 
 - Run the project's typecheck/build (`pnpm build`; Nuxt also `npx nuxi typecheck`).
 - Open the page in a browser and check it: light and dark, a narrow width, the empty and error states.
