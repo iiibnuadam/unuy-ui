@@ -1,0 +1,27 @@
+name: Component / block request
+description: Propose a new component, block or prop, or a change to an existing one
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Agree on the API here before writing code. Check the [docs](https://unuy-ui.ibnuadam.my.id/components/) first; it may already exist.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need it for?
+      description: The page or app, and why the existing components don't cover it. Screenshots or a Figma link help.
+    validations: { required: true }
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API
+      description: Props (name, type, default), slots and emits, with a usage example.
+      render: vue
+      placeholder: |
+        <UiStatCard title="Mahasiswa aktif" :value="4210" trend="+3%" />
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I can open the pull request for this

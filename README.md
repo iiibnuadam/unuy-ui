@@ -2,7 +2,7 @@
 
 UI framework untuk aplikasi Universitas Nahdlatul Ulama Yogyakarta — **Vue 3 & Nuxt 4**, berbasis [shadcn-vue](https://www.shadcn-vue.com) + [reka-ui](https://reka-ui.com) yang disesuaikan dengan design system UNU. Dibuat supaya enak dipakai developer **dan** AI agent.
 
-📚 Docs: https://iiibnuadam.github.io/unuy-ui · 🤖 Skill AI agent: `npx skills add iiibnuadam/unuy-ui`
+📚 Docs: https://unuy-ui.ibnuadam.my.id · 🤖 Skill AI agent: `npx skills add iiibnuadam/unuy-ui`
 
 ## Pakai
 
@@ -26,7 +26,7 @@ export default defineNuxtConfig({ modules: ['@unuy/vue/nuxt'] })
 <UiButton>Simpan</UiButton>   <!-- semua komponen auto-import dengan prefix Ui -->
 ```
 
-Vue biasa: `import { Button } from '@unuy/vue/button'`. Detail: [Instalasi](https://iiibnuadam.github.io/unuy-ui/guide/installation).
+Vue biasa: `import { Button } from '@unuy/vue/button'`. Detail: [Instalasi](https://unuy-ui.ibnuadam.my.id/guide/installation).
 
 Project baru dari boilerplate:
 
@@ -65,7 +65,7 @@ pnpm --filter unu-nuxt-starter dev # coba di Nuxt
 pnpm --filter @unuy/vue test
 ```
 
-Menambah komponen: lihat [AGENTS.md](./AGENTS.md#menambah-komponen).
+Mau kontribusi (komponen, block, starter, docs)? Baca [CONTRIBUTING.md](./CONTRIBUTING.md). Langkah teknis menambah komponen ada di [AGENTS.md](./AGENTS.md#menambah-komponen).
 
 ## Rilis
 

@@ -1,6 +1,6 @@
 # Working on the UNUY UI repo
 
-This file is for agents and developers changing **this repo**. Apps that *use* UNUY UI get `templates/*/AGENTS.md` instead.
+This file is for agents and developers changing **this repo**. The contribution process (issues, branches, pull requests, releases) is in [CONTRIBUTING.md](./CONTRIBUTING.md). Apps that *use* UNUY UI get `templates/*/AGENTS.md` instead.
 
 ## Layout
 - `packages/tokens/theme.css` — the only place colors, radius and dark-mode values live.
@@ -21,8 +21,10 @@ This file is for agents and developers changing **this repo**. Apps that *use* U
 1. Base shadcn-vue component: `cd packages/vue && npx shadcn-vue@latest add <name>`, then apply UNU tweaks.
 2. New UNU component: create `src/components/ui/<name>/<Name>.vue` + `index.ts` (`export { default as <Name> } from "./<Name>.vue"`, plus exported types/composables).
 3. `pnpm --filter @unuy/vue typecheck && pnpm --filter @unuy/vue test`.
-4. Docs: add `apps/docs/components/<name>.md` with a `<Demo>`, then a ```vue fence (it becomes the Demo's **Code** tab), then a props table. Add the name to a category in `apps/docs/scripts/categories.mjs` (the build fails otherwise). Storybook stories are generated from the page: each `<Demo>` becomes "Contoh N", the first `<Ui<Name>>` element becomes "Playground" (Controls), and cva / union-literal props get "Semua Varian". Nothing to write by hand; check with `pnpm --filter storybook dev`. Add the component to the "Reach for these" table in `templates/*/AGENTS.md` and `skills/unuy-ui/references/components.md` if agents should prefer it.
-5. Add a line to `CHANGELOG.md`.
+4. Docs: add `apps/docs/components/<name>.md` (English) and its Indonesian copy `apps/docs/id/components/<name>.md` with a `<Demo>`, then a ```vue fence (it becomes the Demo's **Code** tab), then a props table. Add the name to a category in `apps/docs/scripts/categories.mjs` (the build fails otherwise). Storybook stories are generated from the page: each `<Demo>` becomes "Contoh N", the first `<Ui<Name>>` element becomes "Playground" (Controls), and cva / union-literal props get "Semua Varian". Nothing to write by hand; check with `pnpm --filter storybook dev`. Add the component to the "Reach for these" table in `templates/*/AGENTS.md` and `skills/unuy-ui/references/components.md` if agents should prefer it.
+5. Add a line to `CHANGELOG.md` under `## Unreleased`.
+
+Changing a block: update `apps/docs/blocks/<group>.md` and `apps/docs/id/blocks/<group>.md`, keep existing props working, and make sure every starter in `templates/` that uses it still builds.
 
 ## Checks before you finish
 ```bash
