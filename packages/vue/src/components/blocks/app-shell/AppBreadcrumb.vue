@@ -13,7 +13,9 @@ import { linkProps } from "./types"
 withDefaults(defineProps<{
   items: BreadcrumbEntry[]
   link?: LinkComponent
-}>(), { link: "a" })
+  /** `slash` (Akademik / Mahasiswa) or `chevron` (Dashboard › Mahasiswa). */
+  separator?: "slash" | "chevron"
+}>(), { link: "a", separator: "slash" })
 </script>
 
 <template>
@@ -27,7 +29,9 @@ withDefaults(defineProps<{
             <component :is="link" v-bind="linkProps(link, item.to)">{{ item.title }}</component>
           </BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator v-if="i < items.length - 1">/</BreadcrumbSeparator>
+        <BreadcrumbSeparator v-if="i < items.length - 1">
+          <template v-if="separator === 'slash'">/</template>
+        </BreadcrumbSeparator>
       </template>
     </BreadcrumbList>
   </Breadcrumb>

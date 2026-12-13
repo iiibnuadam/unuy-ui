@@ -8,5 +8,5 @@ import Page from '../examples/TablePage.vue'
 </script>
 
 <div class="unu-demo bg-background text-foreground">
-<Shell path="/students" :breadcrumbs="[{ title: 'Akademik' }, { title: 'Status Semester' }]"><Page /></Shell>
+<Shell path="/students" separator="chevron" :breadcrumbs="[{ title: 'Dashboard', to: '#' }, { title: 'Status Semester' }]"><Page /></Shell>
 </div>
