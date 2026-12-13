@@ -31,8 +31,12 @@ jobs:
       - run: pnpm --filter @unuy/vue test
       - run: pnpm -r --filter "./packages/*" build
       # pnpm pack rewrites workspace:* to real versions; npm publish does the OIDC exchange.
+      # Libraries first; versions already on npm are skipped (e.g. a first manual publish of a new package).
       - run: |
-          mkdir -p .tgz
-          for p in tokens vue create-unuy-ui-app; do (cd packages/$p && pnpm pack --pack-destination ../../.tgz); done
-          # Libraries first: a failing CLI publish must not block them.
-          for t in .tgz/unuy-*.tgz .tgz/create-*.tgz; do npm publish "$t" --access public; done
+          for p in tokens vue create-unuy-ui-app; do
+            N=$(node -p "require('./packages/$p/package.json').name")
+            V=$(node -p "require('./packages/$p/package.json').version")
+            if npm view "$N@$V" version >/dev/null 2>&1; then echo "skip $N@$V (already published)"; continue; fi
+            mkdir -p ".tgz/$p" && (cd "packages/$p" && pnpm pack --pack-destination "../../.tgz/$p")
+            npm publish .tgz/$p/*.tgz --access public
+          done

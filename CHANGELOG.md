@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - New package `create-unuy-ui-app`: `npx create-unuy-ui-app@latest` asks for a folder and a starter (dashboard Nuxt/Vue, landing page, CMS), downloads it and installs dependencies.
 - Fix `useConfirm`: clicking the confirm button resolved `false` (the dialog closed before the click handler ran), so confirmed actions never ran.
