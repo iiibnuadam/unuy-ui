@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npx create-unuy-ui-app@latest [dir] [--template <name>] [--install | --no-install]
+// npx create-unuy-ui-app@latest [dir] [--template <name>] [--pm pnpm|npm|yarn|bun] [--install | --no-install]
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
@@ -19,6 +19,7 @@ const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     template: { type: 'string', short: 't' },
+    pm: { type: 'string' },
     install: { type: 'boolean' },
     'no-install': { type: 'boolean' },
     help: { type: 'boolean', short: 'h' },
@@ -26,7 +27,7 @@ const { values: opts, positionals } = parseArgs({
 })
 
 if (opts.help) {
-  console.log(`Usage: create-unuy-ui-app [dir] [--template <name>] [--install | --no-install]\n\nTemplates:\n${TEMPLATES.map(t => `  ${t.value.padEnd(14)} ${t.label}`).join('\n')}`)
+  console.log(`Usage: create-unuy-ui-app [dir] [--template <name>] [--pm pnpm|npm|yarn|bun] [--install | --no-install]\n\nTemplates:\n${TEMPLATES.map(t => `  ${t.value.padEnd(14)} ${t.label}`).join('\n')}`)
   process.exit(0)
 }
 
@@ -59,9 +60,25 @@ if (template && !TEMPLATES.some(t => t.value === template)) {
 }
 template ??= cancel(await p.select({ message: 'Mau bikin apa?', options: TEMPLATES }))
 
-// npm_config_user_agent = "pnpm/10.12.4 npm/? node/v24…" → run install with the tool that ran us
-const pm = (process.env.npm_config_user_agent ?? 'npm').split('/')[0]
-const install = opts['no-install'] ? false : opts.install ?? cancel(await p.confirm({ message: `Install dependencies dengan ${pm}?` }))
+const PMS = ['pnpm', 'npm', 'yarn', 'bun']
+// pnpm by default; keep yarn/bun when the user ran us with them (npm_config_user_agent = "bun/1.2 …").
+const ranWith = (process.env.npm_config_user_agent ?? '').split('/')[0]
+const defaultPm = ['yarn', 'bun'].includes(ranWith) ? ranWith : 'pnpm'
+if (opts.pm && !PMS.includes(opts.pm)) {
+  p.cancel(`--pm harus salah satu dari: ${PMS.join(', ')}`)
+  process.exit(1)
+}
+let pm = opts.pm ?? defaultPm
+let install = !opts['no-install'] && (opts.install ?? undefined)
+if (install === undefined) {
+  const choice = cancel(await p.select({
+    message: 'Install dependencies dengan?',
+    initialValue: pm,
+    options: [...PMS.map(v => ({ value: v, label: v })), { value: 'skip', label: 'Nanti saja' }],
+  }))
+  install = choice !== 'skip'
+  if (install) pm = choice
+}
 
 const s = p.spinner()
 s.start(`Mengunduh ${template}`)
@@ -91,6 +108,6 @@ if (install) {
   s.stop(r.status === 0 ? 'Dependencies terpasang' : `${pm} install gagal, jalankan manual.`, r.status === 0 ? 0 : 1)
 }
 
-const run = pm === 'npm' ? 'npm run' : pm
+const run = pm === 'npm' || pm === 'bun' ? `${pm} run` : pm
 p.note([`cd ${/\s/.test(dir) ? `"${dir}"` : dir}`, ...(install ? [] : [`${pm} install`]), `${run} dev`].join('\n'), 'Langkah berikutnya')
 p.outro(template === 'nuxt-landing' ? 'Selamat membangun!' : 'Login demo: email apa saja, password "unu". Baca AGENTS.md untuk struktur project.')

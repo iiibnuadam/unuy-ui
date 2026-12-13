@@ -2,7 +2,8 @@
 
 ## 0.2.1
 
-- New package `create-unuy-ui-app`: `npx create-unuy-ui-app@latest` asks for a folder and a starter (dashboard Nuxt/Vue, landing page, CMS), downloads it and installs dependencies.
+- New package `create-unuy-ui-app`: `npx create-unuy-ui-app@latest` asks for a folder and a starter (dashboard Nuxt/Vue, landing page, CMS), downloads it and installs dependencies (pnpm by default, `--pm npm|yarn|bun`).
+- Docs: every install command has pnpm / npm / yarn / bun tabs.
 - Fix `useConfirm`: clicking the confirm button resolved `false` (the dialog closed before the click handler ran), so confirmed actions never ran.
 - Fix `DynamicForm`: `initialValues` were not shown in text, number, email and textarea fields, so edit forms opened empty.
 - Fix `AppSidebar`: only the most specific menu item is active (`/dashboard` is no longer highlighted on `/dashboard/students`). New helper `activePath(nav, path)`.

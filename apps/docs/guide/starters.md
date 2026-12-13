@@ -11,16 +11,47 @@ Ada empat starter. Semuanya langsung jalan karena berisi aplikasi contoh, bukan 
 | Landing page produk atau situs kampus / PMB | [`nuxt-landing`](#landing-page) | Halaman produk + halaman PMB, form kontak, SEO |
 | CMS / portal berita | [`nuxt-cms`](#cms-portal-berita) | Admin tulis berita (draf/terbit) + situs publik |
 
-```bash
+::: code-group
+
+```bash [pnpm]
+pnpx create-unuy-ui-app@latest
+```
+
+```bash [npm]
 npx create-unuy-ui-app@latest
 ```
 
-Perintah ini menanyakan nama folder dan starter yang mau dipakai, lalu memasang dependencies. Bisa juga langsung tanpa pertanyaan:
-
-```bash
-npx create-unuy-ui-app@latest my-app --template nuxt-cms --install
-# pnpm create unuy-ui-app · npm create unuy-ui-app@latest
+```bash [yarn]
+yarn create unuy-ui-app
 ```
+
+```bash [bun]
+bunx create-unuy-ui-app@latest
+```
+
+:::
+
+Perintah ini menanyakan nama folder, starter yang mau dipakai, dan package manager (default **pnpm**), lalu memasang dependencies. Bisa juga langsung tanpa pertanyaan (tambah `--pm npm|yarn|bun` kalau tidak pakai pnpm):
+
+::: code-group
+
+```bash [pnpm]
+pnpx create-unuy-ui-app@latest my-app --template nuxt-cms --install
+```
+
+```bash [npm]
+npx create-unuy-ui-app@latest my-app --template nuxt-cms --install
+```
+
+```bash [yarn]
+yarn create unuy-ui-app my-app --template nuxt-cms --install
+```
+
+```bash [bun]
+bunx create-unuy-ui-app@latest my-app --template nuxt-cms --install
+```
+
+:::
 
 Tanpa CLI, ambil langsung dari GitHub: `npx giget@latest gh:iiibnuadam/unuy-ui/templates/<starter> my-app`.
 
@@ -48,9 +79,25 @@ Pasang [skill `unuy-ui`](./ai-agents#_3-pasang-skill-unuy-ui) supaya agent memil
 
 ## Nuxt 4
 
-```bash
+::: code-group
+
+```bash [pnpm]
+pnpx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
+```
+
+```bash [npm]
 npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
 ```
+
+```bash [yarn]
+yarn dlx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
+```
+
+```bash [bun]
+bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
+```
+
+:::
 
 ### Struktur folder
 
@@ -265,9 +312,25 @@ const columns: ColumnDef<Lecturer>[] = [
 
 ## Vue 3 + Vite
 
-```bash
+::: code-group
+
+```bash [pnpm]
+pnpx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
+```
+
+```bash [npm]
 npx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
 ```
+
+```bash [yarn]
+yarn dlx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
+```
+
+```bash [bun]
+bunx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
+```
+
+:::
 
 Isinya aplikasi yang sama, tanpa SSR dan tanpa auto-import: semua komponen di-import manual dari `@unuy/vue/<nama>`.
 
@@ -366,9 +429,25 @@ Langkahnya sama dengan Nuxt, dengan lokasi file berikut:
 
 ## Landing page
 
-```bash
+::: code-group
+
+```bash [pnpm]
+pnpx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing my-app
+```
+
+```bash [npm]
 npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing my-app
 ```
+
+```bash [yarn]
+yarn dlx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing my-app
+```
+
+```bash [bun]
+bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing my-app
+```
+
+:::
 
 Dua contoh halaman: `/` (landing produk/aplikasi) dan `/kampus` (gaya situs PMB). **Semua teks ada di `app/data/`**, sedangkan halaman hanya menyusun block. Jadi mengganti isi tidak perlu menyentuh template.
 
@@ -415,9 +494,25 @@ hero: {
 
 ## CMS / portal berita
 
-```bash
+::: code-group
+
+```bash [pnpm]
+pnpx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms my-app
+```
+
+```bash [npm]
 npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms my-app
 ```
+
+```bash [yarn]
+yarn dlx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms my-app
+```
+
+```bash [bun]
+bunx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms my-app
+```
+
+:::
 
 Dua bagian dalam satu aplikasi:
 - **Situs publik** di `/` dan `/berita/:slug`, terbuka untuk semua orang. Hanya berita berstatus terbit yang tampil.

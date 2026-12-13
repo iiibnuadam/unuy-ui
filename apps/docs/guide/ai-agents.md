@@ -19,13 +19,41 @@ Keduanya dibuat otomatis dari markdown docs setiap kali situs di-build, jadi sel
 
 Skill adalah paket instruksi yang dimuat agent saat tugasnya cocok. Dengan skill ini, agent tahu starter mana yang harus dipakai (dashboard, landing page, CMS), komponen mana yang harus dipakai, aturan desainnya, dan resep langkah demi langkah untuk modul CRUD, landing page, dan tipe konten CMS.
 
-```bash
+::: code-group
+
+```bash [pnpm]
+# Claude Code, Cursor, Codex, OpenCode, … (lewat skills.sh)
+pnpx skills add iiibnuadam/unuy-ui
+
+# atau manual untuk Claude Code
+pnpx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.claude/skills/unuy-ui
+```
+
+```bash [npm]
 # Claude Code, Cursor, Codex, OpenCode, … (lewat skills.sh)
 npx skills add iiibnuadam/unuy-ui
 
 # atau manual untuk Claude Code
 npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.claude/skills/unuy-ui
 ```
+
+```bash [yarn]
+# Claude Code, Cursor, Codex, OpenCode, … (lewat skills.sh)
+yarn dlx skills add iiibnuadam/unuy-ui
+
+# atau manual untuk Claude Code
+yarn dlx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.claude/skills/unuy-ui
+```
+
+```bash [bun]
+# Claude Code, Cursor, Codex, OpenCode, … (lewat skills.sh)
+bunx skills add iiibnuadam/unuy-ui
+
+# atau manual untuk Claude Code
+bunx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.claude/skills/unuy-ui
+```
+
+:::
 
 Lalu cukup minta, misalnya: *"Buat portal berita kampus pakai UNUY UI"* atau *"Tambah modul Dosen seperti modul Mahasiswa"*. Isi skill ada di folder [`skills/unuy-ui`](https://github.com/iiibnuadam/unuy-ui/tree/main/skills/unuy-ui).
 

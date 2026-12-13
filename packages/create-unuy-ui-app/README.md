@@ -17,3 +17,5 @@ Pick a starter:
 | `nuxt-cms` | News portal: admin editor + public site |
 
 Non-interactive: `npx create-unuy-ui-app@latest my-app --template nuxt-cms --install`
+
+Dependencies install with **pnpm** unless you pick another one, pass `--pm npm|yarn|bun`, or run it with yarn/bun.

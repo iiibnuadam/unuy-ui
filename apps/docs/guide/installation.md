@@ -4,10 +4,29 @@ Butuh Tailwind CSS v4 dan Vue 3.5+. Node ≥ 22.
 
 ## Nuxt 4
 
-```bash
+::: code-group
+
+```bash [pnpm]
 pnpm add @unuy/vue @lucide/vue
 pnpm add -D tailwindcss @tailwindcss/vite
 ```
+
+```bash [npm]
+npm i @unuy/vue @lucide/vue
+npm i -D tailwindcss @tailwindcss/vite
+```
+
+```bash [yarn]
+yarn add @unuy/vue @lucide/vue
+yarn add -D tailwindcss @tailwindcss/vite
+```
+
+```bash [bun]
+bun add @unuy/vue @lucide/vue
+bun add -d tailwindcss @tailwindcss/vite
+```
+
+:::
 
 ```ts
 // nuxt.config.ts
@@ -54,10 +73,29 @@ Default-nya semua komponen terdaftar, tapi Nuxt hanya mem-bundle yang benar-bena
 
 ## Vue 3 + Vite
 
-```bash
+::: code-group
+
+```bash [pnpm]
 pnpm add @unuy/vue @lucide/vue
 pnpm add -D tailwindcss @tailwindcss/vite
 ```
+
+```bash [npm]
+npm i @unuy/vue @lucide/vue
+npm i -D tailwindcss @tailwindcss/vite
+```
+
+```bash [yarn]
+yarn add @unuy/vue @lucide/vue
+yarn add -D tailwindcss @tailwindcss/vite
+```
+
+```bash [bun]
+bun add @unuy/vue @lucide/vue
+bun add -d tailwindcss @tailwindcss/vite
+```
+
+:::
 
 ```ts
 // vite.config.ts

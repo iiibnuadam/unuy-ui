@@ -2,9 +2,25 @@
 
 Form dari daftar field + skema zod. Cocok untuk dialog tambah/ubah — agent cukup menulis config.
 
-```bash
+::: code-group
+
+```bash [pnpm]
 pnpm add vee-validate @vee-validate/zod zod@3
 ```
+
+```bash [npm]
+npm i vee-validate @vee-validate/zod zod@3
+```
+
+```bash [yarn]
+yarn add vee-validate @vee-validate/zod zod@3
+```
+
+```bash [bun]
+bun add vee-validate @vee-validate/zod zod@3
+```
+
+:::
 
 <script setup>
 import { z } from 'zod'

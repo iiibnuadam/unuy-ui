@@ -2,9 +2,25 @@
 
 Editor berbasis Tiptap. Butuh dependensi opsional:
 
-```bash
+::: code-group
+
+```bash [pnpm]
 pnpm add @tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/pm
 ```
+
+```bash [npm]
+npm i @tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/pm
+```
+
+```bash [yarn]
+yarn add @tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/pm
+```
+
+```bash [bun]
+bun add @tiptap/vue-3 @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/pm
+```
+
+:::
 
 <script setup>
 import { ref } from 'vue'
