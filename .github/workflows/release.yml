@@ -33,5 +33,6 @@ jobs:
       # pnpm pack rewrites workspace:* to real versions; npm publish does the OIDC exchange.
       - run: |
           mkdir -p .tgz
-          for p in tokens vue; do (cd packages/$p && pnpm pack --pack-destination ../../.tgz); done
-          for t in .tgz/*.tgz; do npm publish "$t" --access public; done
+          for p in tokens vue create-unuy-ui-app; do (cd packages/$p && pnpm pack --pack-destination ../../.tgz); done
+          # Libraries first: a failing CLI publish must not block them.
+          for t in .tgz/unuy-*.tgz .tgz/create-*.tgz; do npm publish "$t" --access public; done

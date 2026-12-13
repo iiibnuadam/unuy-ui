@@ -31,7 +31,7 @@ Vue biasa: `import { Button } from '@unuy/vue/button'`. Detail: [Instalasi](http
 Project baru dari boilerplate:
 
 ```bash
-npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app   # atau vue-starter, nuxt-landing, nuxt-cms
+npx create-unuy-ui-app@latest   # pilih: dashboard Nuxt/Vue, landing page, CMS
 ```
 
 ## Isi repo
@@ -40,6 +40,7 @@ npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app   # atau vu
 packages/
   tokens/   @unuy/tokens — tema Tailwind v4 (framework-agnostic)
   vue/      @unuy/vue    — komponen, blocks, Nuxt module
+  create-unuy-ui-app/  CLI: npx create-unuy-ui-app@latest
 apps/
   docs/     situs docs (VitePress) + templates + llms.txt
 templates/
@@ -67,7 +68,7 @@ Menambah komponen: lihat [AGENTS.md](./AGENTS.md#menambah-komponen).
 
 ## Rilis
 
-1. Naikkan `version` di `packages/tokens/package.json` dan `packages/vue/package.json` (sama), update `CHANGELOG.md`.
+1. Naikkan `version` di semua `packages/*/package.json` (harus sama), update `CHANGELOG.md`.
 2. Commit, lalu `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 3. Workflow **Release** mem-publish ke npm lewat Trusted Publishing (tanpa token). Docs ter-deploy otomatis ke GitHub Pages setiap push ke `main`.
 

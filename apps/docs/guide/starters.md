@@ -12,9 +12,17 @@ Ada empat starter. Semuanya langsung jalan karena berisi aplikasi contoh, bukan 
 | CMS / portal berita | [`nuxt-cms`](#cms-portal-berita) | Admin tulis berita (draf/terbit) + situs publik |
 
 ```bash
-npx giget@latest gh:iiibnuadam/unuy-ui/templates/<starter> my-app
-cd my-app && pnpm install && pnpm dev
+npx create-unuy-ui-app@latest
 ```
+
+Perintah ini menanyakan nama folder dan starter yang mau dipakai, lalu memasang dependencies. Bisa juga langsung tanpa pertanyaan:
+
+```bash
+npx create-unuy-ui-app@latest my-app --template nuxt-cms --install
+# pnpm create unuy-ui-app · npm create unuy-ui-app@latest
+```
+
+Tanpa CLI, ambil langsung dari GitHub: `npx giget@latest gh:iiibnuadam/unuy-ui/templates/<starter> my-app`.
 
 ::: tip Login demo (starter admin & CMS)
 Email apa saja, password **`unu`**.

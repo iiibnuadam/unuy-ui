@@ -11,14 +11,19 @@ UNUY UI = shadcn-vue + reka-ui tuned to the UNU design system, published as `@un
 
 Ask what they are building if it isn't clear, then scaffold. Never build the shell (sidebar, login, layout) from scratch.
 
-| They want | Starter | Command |
-|---|---|---|
-| Admin app / internal system (SIAKAD-style, data tables, forms) | `nuxt-starter` | `npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter <dir>` |
-| Same, without Nuxt (plain Vite SPA) | `vue-starter` | `npx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter <dir>` |
-| Landing page: product/app page or campus / PMB site | `nuxt-landing` | `npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing <dir>` |
-| CMS / news portal: admin writes posts, public site shows them | `nuxt-cms` | `npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms <dir>` |
+| They want | `--template` |
+|---|---|
+| Admin app / internal system (SIAKAD-style, data tables, forms) | `nuxt-starter` |
+| Same, without Nuxt (plain Vite SPA) | `vue-starter` |
+| Landing page: product/app page or campus / PMB site | `nuxt-landing` |
+| CMS / news portal: admin writes posts, public site shows them | `nuxt-cms` |
 
-Then `cd <dir> && pnpm install && pnpm dev`. Demo login for the admin starters: any email, password `unu`.
+```bash
+npx create-unuy-ui-app@latest <dir> --template <name> --install   # non-interactive, use this from an agent
+cd <dir> && pnpm dev
+```
+
+Without the CLI: `npx giget@latest gh:iiibnuadam/unuy-ui/templates/<name> <dir>`. Demo login for the admin starters: any email, password `unu`.
 
 Each starter is a working example app with its own `AGENTS.md`. **Read that file first**: it holds the folder layout and conventions for that starter. Then rename the example (Mahasiswa / Berita) to the real domain instead of adding a second pattern next to it.
 
