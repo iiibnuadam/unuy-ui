@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm, registry-url: 'https://registry.npmjs.org' }
       # Trusted publishing needs npm >= 11.5.1.
-      - run: npm install -g npm@latest
+      - run: npm install -g npm@11   # npm 12 failed the v0.2.2 publish
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Check tag matches package versions
         run: |
