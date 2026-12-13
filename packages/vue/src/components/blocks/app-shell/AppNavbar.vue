@@ -38,10 +38,10 @@ const initials = (name: string) => name.split(" ").map(w => w[0]).slice(0, 2).jo
     <button
       v-if="search"
       type="button"
-      class="bg-muted/70 text-muted-foreground hover:bg-muted hidden h-10 w-full max-w-md items-center gap-3 rounded-lg px-3 text-sm transition-colors md:flex"
+      class="bg-muted/70 text-muted-foreground hover:bg-muted hidden h-10 w-full max-w-md items-center gap-3 rounded-full px-3 text-sm transition-colors md:flex"
       @click="$emit('search')"
     >
-      <Kbd class="bg-background">⌘ K</Kbd>
+      <Kbd class="bg-background rounded-full">⌘ K</Kbd>
       <span class="flex-1 text-left">{{ searchLabel ?? "Aksi Cepat" }}</span>
       <Search class="size-4" />
     </button>
