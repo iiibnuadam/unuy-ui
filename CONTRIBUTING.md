@@ -131,7 +131,7 @@ Versions follow semver. Until 1.0, a breaking change bumps the minor (`0.3.0`), 
 
 1. Rename `## Unreleased` in `CHANGELOG.md` to the new version and bump `version` in every `packages/*/package.json` (`tokens`, `vue`, `mcp`, `create-unuy-ui-app`).
 2. If starters need the new version, raise `@unuy/vue` in `templates/*/package.json`.
-3. Push to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The Release workflow runs `@unuy/vue` and `@unuy/mcp` tests, rebuilds every package (regenerating the MCP catalog from the tagged source), and publishes `tokens`, `vue`, `create-unuy-ui-app`, and `mcp` to npm through Trusted Publishing. (For a brand-new package, do a one-time manual publish with `scripts/first-publish.sh` and add `.github/workflows/release.yml` as its Trusted Publisher on npmjs.com.)
+3. Push to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The Release workflow runs `@unuy/vue` and `@unuy/mcp` tests, rebuilds every package (regenerating the MCP catalog from the tagged source), and publishes `tokens`, `vue`, `create-unuy-ui-app`, and `mcp` to npm through Trusted Publishing. (For a brand-new package, publish it once manually with `npm publish --access public` from `packages/<name>` after `pnpm build`, then add `.github/workflows/release.yml` as its Trusted Publisher on npmjs.com.)
 
 ## Code of conduct
 
