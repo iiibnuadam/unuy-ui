@@ -7,7 +7,7 @@
   - `AppShell` paints the content area `bg-muted/60`, so cards and tables stand out white.
   - Sidebar: the active item is light green with a green outline and bold green text; hover is a grey pill with dark text (`--sidebar-accent-foreground` is now the foreground colour). Items are 36px tall.
   - `AppBreadcrumb`: earlier items are muted, the current page normal weight (no more bold).
-  - `DataTable`: pagination and the total sit inside the table card; headers are `text-xs font-semibold uppercase`, sortable ones too.
+  - `DataTable`: pagination and the total sit inside the table card; headers are `text-xs font-semibold uppercase` in a darker grey (`text-foreground/75`), sortable ones too.
   - `StatCard`: uppercase label, plain muted icon at the top right.
   - Form controls (`Input`, `Select`, `NativeSelect`, `Textarea`, `NumberField`, `PasswordInput`) are white (`bg-background`) instead of transparent, so filters stay white on the grey content area. Table headers have a `bg-muted` background.
   - Profile menu (`AppNavbar` / `AppShell`): large avatar, full name, "role • module", "Saat ini Anda sedang mengakses", and bordered rows "Ubah Role" (inline list of `user.roles`), "Ubah Modul", "Keluar Sesi". New `ShellUser` fields `roles` and `module`; new emits `changeRole(role)` and `changeModule`.
