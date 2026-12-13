@@ -15,7 +15,21 @@ Starter sudah membawanya (plus `CLAUDE.md` yang menunjuk ke file itu untuk Claud
 
 Keduanya dibuat otomatis dari markdown docs setiap kali situs di-build, jadi selalu sesuai versi terbaru.
 
-## 3. Prompt yang bekerja baik
+## 3. Pasang skill `unuy-ui`
+
+Skill adalah paket instruksi yang dimuat agent saat tugasnya cocok. Dengan skill ini, agent tahu starter mana yang harus dipakai (dashboard, landing page, CMS), komponen mana yang harus dipakai, aturan desainnya, dan resep langkah demi langkah untuk modul CRUD, landing page, dan tipe konten CMS.
+
+```bash
+# Claude Code, Cursor, Codex, OpenCode, … (lewat skills.sh)
+npx skills add iiibnuadam/unuy-ui
+
+# atau manual untuk Claude Code
+npx giget@latest gh:iiibnuadam/unuy-ui/skills/unuy-ui ~/.claude/skills/unuy-ui
+```
+
+Lalu cukup minta, misalnya: *"Buat portal berita kampus pakai UNUY UI"* atau *"Tambah modul Dosen seperti modul Mahasiswa"*. Isi skill ada di folder [`skills/unuy-ui`](https://github.com/iiibnuadam/unuy-ui/tree/main/skills/unuy-ui).
+
+## 4. Prompt yang bekerja baik
 
 ```text
 Buat halaman CRUD "Program Studi" di app/pages/dashboard/study-programs.vue.

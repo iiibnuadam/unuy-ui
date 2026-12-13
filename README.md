@@ -31,7 +31,7 @@ Vue biasa: `import { Button } from '@unuy/vue/button'`. Detail: [Instalasi](http
 Project baru dari boilerplate:
 
 ```bash
-npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app   # atau templates/vue-starter
+npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app   # atau vue-starter, nuxt-landing, nuxt-cms
 ```
 
 ## Isi repo
@@ -43,8 +43,12 @@ packages/
 apps/
   docs/     situs docs (VitePress) + templates + llms.txt
 templates/
-  nuxt-starter/  boilerplate Nuxt 4
-  vue-starter/   boilerplate Vue 3 + Vite
+  nuxt-starter/  boilerplate admin Nuxt 4 (contoh Data Mahasiswa)
+  vue-starter/   boilerplate admin Vue 3 + Vite
+  nuxt-landing/  landing page produk + situs kampus/PMB
+  nuxt-cms/      CMS / portal berita (admin + situs publik)
+skills/
+  unuy-ui/       skill untuk AI agent (npx skills add iiibnuadam/unuy-ui)
 ```
 
 ## Develop

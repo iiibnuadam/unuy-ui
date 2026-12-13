@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@unuy/vue/style.css";
+
+/* Project-specific overrides go here. Change tokens, not component classes:
+:root { --radius: 0.5rem; }
+*/
+
+/* Rich text from the editor (public article page). */
+.article-body { @apply space-y-4 leading-relaxed; }
+.article-body h1 { @apply text-2xl font-semibold; }
+.article-body h2 { @apply pt-2 text-xl font-semibold; }
+.article-body ul { @apply list-disc space-y-1 ps-6; }
+.article-body ol { @apply list-decimal space-y-1 ps-6; }
+.article-body a { @apply text-primary underline; }
+.article-body blockquote { @apply border-s-4 ps-4 italic text-muted-foreground; }
+.article-body img { @apply rounded-lg; }

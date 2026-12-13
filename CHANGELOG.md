@@ -8,7 +8,9 @@
 - Fix `HeaderDetail`: outline buttons in the `actions` slot were white on white.
 - Fix `DataTable`: a column with `header: ''` caused an SSR hydration mismatch.
 - `DynamicForm` loads the rich-text editor (TipTap, ~400 KB) only when a form has a `richtext` field.
-- Starters: both are now a working Data Mahasiswa app (login + auth guard, dashboard, CRUD list, detail, settings, API layer with a mock backend). The docs show the full folder tree and how to add a module.
+- New starters: `nuxt-landing` (product landing + campus/PMB page, contact form, SEO) and `nuxt-cms` (news portal: admin editor with draft/publish + public site, server-side HTML sanitizing).
+- Agent skill `skills/unuy-ui` (`npx skills add iiibnuadam/unuy-ui`): picks the right starter, component lookup, design rules, recipes.
+- Starters: both admin starters are now a working Data Mahasiswa app (login + auth guard, dashboard, CRUD list, detail, settings, API layer with a mock backend). The docs show the full folder tree and how to add a module.
 
 ## 0.2.0
 

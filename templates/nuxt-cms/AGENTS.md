@@ -1,0 +1,75 @@
+# UNUY UI — rules for AI agents
+
+This project uses **UNUY UI** (`@unuy/vue`): shadcn-vue + reka-ui tuned to the UNU design system.
+Docs: https://iiibnuadam.github.io/unuy-ui · Machine-readable: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+
+## Stack
+Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `@lucide/vue` icons · TypeScript strict.
+
+## Using components
+- **Nuxt:** every component is auto-imported with the `Ui` prefix: `<UiButton>`, `<UiDataTable>`, `<UiAppShell>`. Composables too: `useConfirm()`, `toast`.
+- **Vue:** import per component: `import { Button } from '@unuy/vue/button'`, blocks from `@unuy/vue/blocks/<name>`.
+- Never copy component source into the project or rebuild a component that exists. Check the list below first.
+- Base components keep the shadcn-vue API — shadcn-vue examples work as-is.
+
+## Reach for these before writing your own
+| Need | Use |
+|---|---|
+| App layout (sidebar, navbar, breadcrumb, ⌘K) | `AppShell` (`nav`, `currentPath`, `breadcrumbs`, `link`) |
+| Login / forgot / reset / OTP / pick module / pick role | `AuthLayout` (`split`/`photo`/`centered`), `LoginForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `OtpForm`, `ModuleSelector`, `RoleSelector` |
+| Page title + "Tambah" button | `PageHeader` (slot `actions`) |
+| Search box | `SearchInput` (v-model, `debounce` ms) |
+| Table with loading / empty / not-found / total / pagination | `DataTable` (`columns`, `data`, `loading`, `error`, `searchActive`, `manual`, `total`, v-model `page`, v-model `page-size` + `page-size-options`, `@row-click`) |
+| Wide table: frozen columns, row checkboxes, hidden columns, fixed height | `DataTable` `pin="{ left: ['nim'], right: ['actions'] }"` (give pinned columns a `size`), `selectable` + `row-key` + v-model `selection`, v-model `column-visibility`, `max-height`, `dense`, `striped` |
+| ⋯ menu per row | `RowActions` (`actions: [{ label, icon, onSelect, variant }]`) |
+| "Are you sure?" | `await useConfirm()({ title, variant: 'destructive' })` — `ConfirmDialogProvider` is mounted in app.vue |
+| Form from a config + zod schema | `DynamicForm` (`fields`, `schema`, `initialValues`, `@submit`) |
+| Date / date range | `DatePicker` (v-model ISO `YYYY-MM-DD`) · `DateRangePicker` (v-model `{ start, end }`) · time: `<UiInput type="time">` |
+| Multi select / filter | `MultiSelect`, `Combobox`, `Select` |
+| Upload | `FileUpload` (`multiple`, `max-files`, per-file `progress` / `file-errors`) · rich text: `RichTextEditor` |
+| Empty state | `EmptyState` (`variant="empty"` or `"search"`) |
+| Detail page banner | `HeaderDetail` |
+| Dashboard numbers | `StatCard` (`loading`, `href`) |
+| Password with show/hide, strength bar, rule checklist | `PasswordInput` (`show-strength`, `show-hints`, `rules`) |
+| Star / heart rating | `Rating` (v-model, `max`, `readonly`, `clearable`) |
+| Activity log / status history | `Timeline` (`items: { title, description?, date?, time?, icon?, user?, tone? }[]`) |
+| Nested tree (units, folders, menus) with select / checkboxes | `TreeView` (`items: { id, label, children? }[]`, v-model id(s), v-model `expanded`, `checkable`) |
+| Editable list of strings (categories, requirements) | `ListEditor` (v-model `string[]`, `numbered`, `max`) |
+| Full-page content editor (write post, edit section with live preview) | `EditorLayout` (`title`, `back-href`, `status`, slots `actions`, `aside`, `preview`, `title-extra`) |
+| Toast | `toast.success('Tersimpan')` |
+| Inline notice | `Alert` (`variant`, `appearance: 'soft' \| 'solid' \| 'outline'`, `shape="pill"`, `dismissible`, slot `actions`) |
+| Tabs styles | `TabsList variant="segment" \| "underline" \| "pills" \| "pills-gray" \| "text"`, `fill`; `TabsTrigger :count`; `Tabs orientation="vertical"` |
+| Import from Excel | `ImportDialog` (`template-href`, `notes`, `loading`, `progress`, `error`, `@upload`) → review in `DataTable` with `row-class` |
+| Before / after (audit log detail) | `ChangeDiff` (`changes: { field, before, after }[]`) |
+| Landing page (neutral product/app) | `LandingNavbar`, `HeroSection`, `LogoCloud`, `FeatureGrid`, `StatsSection`, `TestimonialSection`, `PricingSection`, `FaqSection`, `CtaSection`, `ContactSection`, `LandingFooter` |
+| Settings page (section list + cards with switches) | `SettingsLayout` (`sections`, v-model active id), `SettingsSection` (`title`, slot `footer`), `SettingsRow` (`title`, `description`, `for`) + `Switch icons` |
+| Confirmation with icon | `useConfirm()({ title, description, variant: 'default' \| 'warning' \| 'destructive', icon? })` |
+| Detail/status banner | `HeaderDetail` (`title`, `subtitle`, `fields: { label, value?, icon? }[]`, slots `actions`, `field-<i>`) |
+| Campus / public UNU site (PMB, web-unu, ortu-asuh style) | `CampusNavbar` (transparent → white on scroll), `CampusHero` (photo + dark overlay + gold pill badge), `CampusSection` (`tone`: light, muted, cream, dark, landing), `FeatureTiles`, `ChecklistMedia`, `ProgramCards` (scholarships, admission paths), `QuoteCarousel`, `GalleryCarousel`, `CampusFooter`, `StickyCta`, `WhatsAppFab`. Brand colors: `bg-ink`, `bg-landing`, `text-gold`, `bg-gold-dark` / Button `variant="gold"`, `bg-cream`, `border-straw`, `font-display` (Philosopher, load it yourself) |
+| 403 / 404 / 500 | `ErrorPage :code` |
+
+## Design rules
+1. **Tokens only.** `bg-primary`, `text-muted-foreground`, `border-border`, `bg-success/15 text-success`. No hex/oklch/arbitrary colors, no new brand colors (no purple/orange/pink).
+2. **Shape:** buttons, inputs, selects, tables, dialogs `rounded-lg`; cards `rounded-xl`; banners `rounded-2xl`; search inputs, badges and active nav items `rounded-full`.
+3. **Shadow:** only `shadow-xs` (controls), `shadow-sm` (cards), `shadow-lg` (dialogs, popovers).
+4. **Type:** UI text `text-sm`; page titles `text-base font-semibold`; buttons and table headers `font-medium`.
+5. **Spacing:** page padding `p-4`/`p-6`, cards and dialogs `p-6`, form grids `grid md:grid-cols-2 gap-4`.
+6. **Data page order:** Breadcrumb → PageHeader (+ CTA) → filters + SearchInput → DataTable (total + pagination built in) → Dialog/Sheet.
+7. **Every async view handles loading, error and empty.** `DataTable` does this when you pass `loading`, `error`, `searchActive`.
+8. Primary actions have an icon + text (`<UiButton><Plus /> Tambah Data</UiButton>`). Destructive actions confirm first.
+9. Accessible: real `<button>`/`<a>`, labels on inputs, `aria-label` on icon-only buttons.
+10. No gradients except `HeaderDetail`/CTA banners, no glassmorphism, no decorative illustrations.
+11. UI copy in Indonesian.
+
+## Project conventions (CMS starter)
+Two halves: a **public site** (`/`, `/berita/:slug`, layout `public`) and an **admin** (`/admin/**`, layout `dashboard`, login required). Full walkthrough: https://iiibnuadam.github.io/unuy-ui/guide/starters
+- **Content model** in `shared/types/post.ts` + `shared/utils/post.ts` (`CATEGORIES`, `POST_STATUS`, `postSchema`, `slugify`). Shared by app and server.
+- **API** only through `usePostApi()`: admin endpoints (`/posts`, all statuses) and public ones (`/public/posts`, published only). Public pages must use the public functions so drafts never leak.
+- **Editor:** `components/posts/Editor.vue` (`<PostsEditor :post>`), a full-page `EditorLayout`; pages using it set `definePageMeta({ layout: false })`. Draft → "Simpan Draf", publish → confirm → "Terbitkan".
+- **Rich text is HTML.** The server sanitizes it on save (`cleanHtml` in `server/utils/db.ts`, sanitize-html). Keep that when you switch backends; the public page renders it with `v-html`.
+- **Auth:** `middleware/auth.global.ts` protects only `/admin`. Admin sidebar in `app/app.config.ts`.
+- **New content type** (e.g. Agenda): copy `post` types/schema, `usePostApi`, `pages/admin/posts/*`, the editor, and the public pages; add a nav item.
+- **SEO:** public pages call `useSeoMeta` (title, description, og:image from the cover).
+- **Mock API** in `server/api` + `server/utils/db.ts`. With a real backend set `NUXT_PUBLIC_API_BASE`, delete `server/`, and make sure the backend sanitizes HTML and hides drafts.
+- In `h()` (table cells) import components from the package: `import { Badge } from '@unuy/vue/badge'`.
+- SSR-safe: no `window`/`document` at module scope.

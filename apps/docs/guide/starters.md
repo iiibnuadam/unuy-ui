@@ -1,6 +1,30 @@
 # Starter / Boilerplate
 
-Dua starter yang langsung jalan, bukan template kosong. Keduanya berisi aplikasi contoh **Data Mahasiswa** yang lengkap, jadi pola yang biasa dipakai sudah ada contohnya dan tinggal ditiru:
+Ada empat starter. Semuanya langsung jalan karena berisi aplikasi contoh, bukan template kosong, jadi pola yang biasa dipakai sudah ada contohnya dan tinggal ditiru.
+
+## Pilih starter
+
+| Mau bikin | Starter | Isi contoh |
+|---|---|---|
+| Aplikasi admin / sistem internal | [`nuxt-starter`](#nuxt-4) | Data Mahasiswa: login, dashboard, CRUD, detail, pengaturan |
+| Sama, tanpa Nuxt (SPA Vite) | [`vue-starter`](#vue-3-vite) | Aplikasi yang sama, router + import manual |
+| Landing page produk atau situs kampus / PMB | [`nuxt-landing`](#landing-page) | Halaman produk + halaman PMB, form kontak, SEO |
+| CMS / portal berita | [`nuxt-cms`](#cms-portal-berita) | Admin tulis berita (draf/terbit) + situs publik |
+
+```bash
+npx giget@latest gh:iiibnuadam/unuy-ui/templates/<starter> my-app
+cd my-app && pnpm install && pnpm dev
+```
+
+::: tip Login demo (starter admin & CMS)
+Email apa saja, password **`unu`**.
+:::
+
+::: tip Pakai AI agent?
+Pasang [skill `unuy-ui`](./ai-agents#_3-pasang-skill-unuy-ui) supaya agent memilih starter yang tepat dan mengikuti polanya.
+:::
+
+## Fitur starter admin (nuxt-starter / vue-starter)
 
 | Fitur | Contoh di starter |
 |---|---|
@@ -14,15 +38,10 @@ Dua starter yang langsung jalan, bukan template kosong. Keduanya berisi aplikasi
 | Pengaturan | `SettingsLayout` + `SettingsRow` + `Switch` |
 | API | satu pintu (base URL, token, error toast, 401 → logout) + **mock API** supaya jalan tanpa backend |
 
-::: tip Login demo
-Email apa saja, password **`unu`**.
-:::
-
 ## Nuxt 4
 
 ```bash
 npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-starter my-app
-cd my-app && pnpm install && pnpm dev
 ```
 
 ### Struktur folder
@@ -240,7 +259,6 @@ const columns: ColumnDef<Lecturer>[] = [
 
 ```bash
 npx giget@latest gh:iiibnuadam/unuy-ui/templates/vue-starter my-app
-cd my-app && pnpm install && pnpm dev
 ```
 
 Isinya aplikasi yang sama, tanpa SSR dan tanpa auto-import: semua komponen di-import manual dari `@unuy/vue/<nama>`.
@@ -337,6 +355,111 @@ Langkahnya sama dengan Nuxt, dengan lokasi file berikut:
 - halaman di `src/pages/lecturers/`
 - route di `src/router.ts`
 - menu di `src/nav.ts`
+
+## Landing page
+
+```bash
+npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-landing my-app
+```
+
+Dua contoh halaman: `/` (landing produk/aplikasi) dan `/kampus` (gaya situs PMB). **Semua teks ada di `app/data/`**, sedangkan halaman hanya menyusun block. Jadi mengganti isi tidak perlu menyentuh template.
+
+```
+my-app/
+├─ app/
+│  ├─ app.vue                        # <NuxtPage> + Toaster
+│  ├─ error.vue                      # 404 / 500
+│  ├─ assets/css/main.css
+│  ├─ data/
+│  │  ├─ product.ts                  # teks halaman produk: hero, fitur, harga, FAQ, kontak, footer
+│  │  └─ campus.ts                   # teks halaman kampus: keunggulan, biaya, beasiswa, testimoni, galeri
+│  └─ pages/
+│     ├─ index.vue                   # /        → LandingNavbar, Hero, Stats, FeatureGrid, Testimoni, Pricing, FAQ, CTA, Kontak, Footer
+│     └─ kampus.vue                  # /kampus  → CampusNavbar, CampusHero, CampusSection…, StickyCta, WhatsAppFab
+├─ server/api/contact.post.ts        # POST /api/contact (validasi zod) → sambungkan ke email / DB
+├─ public/robots.txt
+├─ nuxt.config.ts                    # titleTemplate, font Philosopher, prerender / dan /kampus
+└─ AGENTS.md
+```
+
+Mengubah halaman:
+
+```ts
+// app/data/product.ts — ganti teks di sini
+hero: {
+  badge: 'Semester Ganjil 2026/2027',
+  title: 'Sistem akademik yang memudahkan seluruh sivitas',
+  primary: { label: 'Mulai sekarang', href: '#kontak' },
+},
+```
+
+```vue
+<!-- app/pages/index.vue — tambah, hapus, atau urutkan block -->
+<UiHeroSection v-bind="p.hero" />
+<UiFeatureGrid id="fitur" title="Semua kebutuhan akademik di satu tempat" :features="p.features" />
+<UiContactSection id="kontak" v-bind="p.contact" :loading="sending" @submit="sendContact" />
+```
+
+- Link navbar `#fitur` menuju block dengan `id="fitur"`.
+- Setiap halaman memanggil `useSeoMeta({ title, description })`.
+- Hosting statis: jalankan `pnpm generate`. Form kontak butuh server, jadi pakai `pnpm build`.
+- Daftar block lengkap: [Landing](/blocks/landing) dan [Campus](/blocks/campus).
+
+## CMS / portal berita
+
+```bash
+npx giget@latest gh:iiibnuadam/unuy-ui/templates/nuxt-cms my-app
+```
+
+Dua bagian dalam satu aplikasi:
+- **Situs publik** di `/` dan `/berita/:slug`, terbuka untuk semua orang. Hanya berita berstatus terbit yang tampil.
+- **Admin** di `/admin/**`, harus login. Di sini berita ditulis dengan editor rich text, disimpan sebagai draf, lalu diterbitkan.
+
+```
+my-app/
+├─ app/
+│  ├─ app.config.ts                  # nama situs + menu admin
+│  ├─ layouts/
+│  │  ├─ public.vue                  # header + footer situs publik
+│  │  ├─ dashboard.vue               # admin: <UiAppShell>
+│  │  └─ auth.vue
+│  ├─ middleware/auth.global.ts      # hanya /admin yang butuh login
+│  ├─ composables/
+│  │  ├─ useAuth.ts, useApi.ts       # sama dengan nuxt-starter
+│  │  └─ usePostApi.ts               # admin: list/get/create/update/remove · publik: published/bySlug
+│  ├─ components/posts/Editor.vue    # <PostsEditor>: EditorLayout + RichTextEditor + kategori/ringkasan/tag/sampul
+│  ├─ assets/css/main.css            # + gaya isi artikel (.article-body)
+│  └─ pages/
+│     ├─ index.vue                   # /                  → daftar berita (filter ?kategori=, ?page=)
+│     ├─ berita/[slug].vue           # /berita/judul-x    → artikel + SEO (og:image dari sampul)
+│     ├─ login.vue
+│     └─ admin/
+│        ├─ index.vue                # /admin             → redirect ke /admin/posts
+│        └─ posts/
+│           ├─ index.vue             # tabel: tab Semua/Terbit/Draf, filter kategori, cari, hapus
+│           ├─ new.vue               # tulis berita baru
+│           └─ [id].vue              # ubah berita
+├─ shared/
+│  ├─ types/post.ts                  # Post, PostInput, PostQuery
+│  └─ utils/post.ts                  # CATEGORIES, POST_STATUS, slugify(), postSchema (zod)
+└─ server/                           # MOCK API
+   ├─ utils/db.ts                    # data berita + uniqueSlug() + cleanHtml() (sanitize-html)
+   └─ api/
+      ├─ posts/…                     # admin: GET/POST /api/posts, GET/PUT/DELETE /api/posts/:id
+      └─ public/posts/…              # publik: GET /api/public/posts, GET /api/public/posts/:slug (draf → 404)
+```
+
+Alur menulis berita:
+1. Buka **Tulis Berita**, isi judul (slug dibuat otomatis), isi berita, lalu pilih kategori.
+2. **Simpan Draf** menyimpan berita tanpa menampilkannya di situs publik.
+3. **Terbitkan** meminta konfirmasi dulu. Setelah terbit, tanggal terbit terisi dan berita langsung muncul di `/`.
+4. **Jadikan Draf** menurunkan berita dari situs publik.
+
+::: warning Keamanan isi berita
+Isi berita berupa HTML dari editor. Mock API membersihkannya saat disimpan (`cleanHtml`), lalu halaman publik menampilkannya dengan `v-html`. Kalau pindah ke backend sendiri, pastikan backend juga **membersihkan HTML** dan **tidak pernah mengirim draf** lewat endpoint publik.
+:::
+
+Menambah tipe konten lain (misalnya Agenda): salin tipe dan skema `post`, `usePostApi`, `pages/admin/posts/*`, editor, dan halaman publik, lalu tambahkan menu di `app.config.ts`.
 
 ## Halaman siap copy
 
