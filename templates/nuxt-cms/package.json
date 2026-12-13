@@ -16,7 +16,11 @@
     "@lucide/vue": "^1.0.0",
     "@pinia/nuxt": "^1.0.3",
     "@tanstack/vue-query": "^5.108.0",
-    "@unuy/vue": "^0.2.2",
+    "@tiptap/extension-placeholder": "^3.35.0",
+    "@tiptap/pm": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0",
+    "@tiptap/vue-3": "^3.35.0",
+    "@unuy/vue": "^0.2.4",
     "@vee-validate/zod": "^4.15.0",
     "msw": "^3.0.10",
     "nuxt": "^4.2.0",
@@ -35,6 +39,8 @@
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.0",
     "tailwindcss": "^4.1.0",
-    "vitest": "^5.1.0"
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.0.0"
   }
 }

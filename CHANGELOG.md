@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+- Fix: `nuxt-starter`, `vue-starter` and `nuxt-cms` failed `build` outside this repo (`"useEditor" is not exported by "@tiptap/vue-3"`). `DynamicForm` lazy-loads `RichTextEditor`, whose named TipTap imports broke the bundle of apps without TipTap. `RichTextEditor` now uses a namespace import, so apps that never render a rich-text field build without installing TipTap.
+- `nuxt-cms` lists the TipTap packages it needs for the post editor.
+- The Nuxt starters (`nuxt-starter`, `nuxt-landing`, `nuxt-cms`) include `typescript` and `vue-tsc`, so `pnpm typecheck` works in a fresh project.
+- Starters require `@unuy/vue` ^0.2.4.
+
 ## 0.2.3
 
 - `create-unuy-ui-app` asks whether the landing page should be bilingual (`--i18n` / `--no-i18n`). Yes sets up @nuxtjs/i18n: Indonesian at `/`, English at `/en`, English copy in `app/data/en/`, an EN / ID switch in both navbars, `hreflang` and `<html lang>` from `useLocaleHead()`.
