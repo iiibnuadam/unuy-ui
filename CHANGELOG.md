@@ -14,7 +14,7 @@
   - `AuthLayout variant="photo"` puts the form in a white card. `LoginForm` says "Kata Sandi" and has a password placeholder.
 - New `ModuleRolePicker` block (`@unuy/vue/blocks/auth`): after SSO, pick a module, then a role in it, in one card (SIAKAD). `v-model:module`, `v-model:role`, `submit({ module, role })`, `back`, Indonesian `labels`.
 - `DataTable`: lighter header (half `muted` over the card); pinned header cells (checkbox column, frozen columns) match the rest of the header.
-- Search fields are fully rounded (`SearchInput`, the navbar "Aksi Cepat" button, `ListEditor` search); form inputs keep `rounded-lg`.
+- Search fields are fully rounded with the search icon on the right (`SearchInput`, the navbar "Aksi Cepat" button, `ListEditor` search); form inputs keep `rounded-lg`.
 - `AppShell` / `AppBreadcrumb`: `breadcrumbSeparator` / `separator` prop, `slash` (default) or `chevron`.
 - New `table` block (`@unuy/vue/blocks/table`): `TableStats` (status tiles in `success` / `warning` / `info` / `destructive` tones; `selectable` turns them into quick filters through `v-model`) and `TableToolbar` ("Filter" label, filters in the slot, search on the right with `v-model:search`). Docs: a Table block page with a SIAKAD "Status Semester" example; the `Table` component demo sits in a white card.
 - Starters require `@unuy/vue` ^0.2.5 and get a welcome banner on the dashboard. Docs: login example with email + Google, new module picker example.
