@@ -65,8 +65,8 @@ function remove(index: number) {
     <p v-if="duplicate && draft" class="text-destructive text-xs">Sudah ada di daftar.</p>
 
     <div v-if="showSearch" class="relative">
-      <Search class="text-muted-foreground absolute start-3 top-1/2 size-4 -translate-y-1/2" aria-hidden="true" />
-      <Input v-model="query" placeholder="Cari..." class="h-9 ps-9" aria-label="Cari di daftar" />
+      <Search class="text-muted-foreground pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2" aria-hidden="true" />
+      <Input v-model="query" placeholder="Cari..." class="h-9 rounded-full ps-4 pe-10" aria-label="Cari di daftar" />
     </div>
 
     <EmptyState v-if="!model.length" :title="emptyTitle" :description="emptyDescription" class="border-dashed p-8" />

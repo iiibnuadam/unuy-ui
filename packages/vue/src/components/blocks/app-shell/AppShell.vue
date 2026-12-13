@@ -16,6 +16,8 @@ const props = withDefaults(defineProps<{
   appSubtitle?: string
   logoSrc?: string
   breadcrumbs?: BreadcrumbEntry[]
+  /** Breadcrumb separator: `slash` (default) or `chevron`. */
+  breadcrumbSeparator?: "slash" | "chevron"
   user?: ShellUser
   /** `NuxtLink` / `RouterLink`. Default: plain <a>. */
   link?: LinkComponent
@@ -66,7 +68,7 @@ const paletteGroups = computed<CommandPaletteGroup[]>(() => [
         </template>
       </AppNavbar>
       <main class="flex-1 p-4 md:p-6">
-        <AppBreadcrumb v-if="breadcrumbs?.length" :items="breadcrumbs" :link="link" class="mb-4" />
+        <AppBreadcrumb v-if="breadcrumbs?.length" :items="breadcrumbs" :separator="breadcrumbSeparator" :link="link" class="mb-4" />
         <slot />
       </main>
     </SidebarInset>

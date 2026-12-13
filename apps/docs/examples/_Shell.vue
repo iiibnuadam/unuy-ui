@@ -3,7 +3,7 @@
 import type { NavGroup } from '@unuy/vue/blocks/app-shell'
 import { BookOpen, Calendar, ChevronRight, Grip, GraduationCap, Home, Settings, Users } from '@lucide/vue'
 
-defineProps<{ path: string, breadcrumbs: { title: string, to?: string }[], context?: string }>()
+defineProps<{ path: string, breadcrumbs: { title: string, to?: string }[], context?: string, separator?: "slash" | "chevron" }>()
 
 const nav: NavGroup[] = [
   { items: [{ title: 'Dashboard', to: '/dashboard', icon: Home }] },
@@ -29,6 +29,7 @@ const nav: NavGroup[] = [
     :current-path="path"
     app-name="SIAKAD"
     :breadcrumbs="breadcrumbs"
+    :breadcrumb-separator="separator"
     :user="{ name: 'Ahmad Fauzi', email: 'ahmad@unu-jogja.ac.id', role: 'Kaprodi', roles: ['Kaprodi', 'Dosen'], module: 'SIAKAD' }"
     :navigate="() => {}"
   >

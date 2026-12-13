@@ -50,6 +50,7 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 | `currentPath` | `string` | path aktif (untuk highlight & membuka sub-menu) |
 | `appName`, `appSubtitle`, `logoSrc` | `string` | identitas di sidebar (`AppLogo`) |
 | `breadcrumbs` | `{ title, to? }[]` | item terakhir = halaman aktif |
+| `breadcrumbSeparator` | `'slash' \| 'chevron'` | `slash` = Akademik / Mahasiswa (default), `chevron` = Dashboard › Mahasiswa |
 | `user` | `{ name, email?, avatar?, role?, roles?, module? }` | menu profil di kanan atas (SIAKAD): dua `roles` atau lebih memunculkan "Ubah Role", `module` menampilkan modul aktif dan "Ubah Modul" |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
 | `navigate` | `(to) => void` | dipakai command palette |
