@@ -30,7 +30,7 @@ async function submit(payload: LoginPayload) {
   <UiLoginForm
     :loading="loading"
     :error="error"
-    description="Demo: email apa saja, password &quot;unu&quot;."
+    description="Demo: email apa saja, kata sandi &quot;unu&quot;."
     forgot-href="#"
     @submit="submit"
   />

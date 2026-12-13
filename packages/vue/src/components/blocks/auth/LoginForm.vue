@@ -52,12 +52,12 @@ const show = ref(false)
       </div>
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <Label for="login-password">Password</Label>
-          <a v-if="forgotHref" :href="forgotHref" class="text-primary text-xs hover:underline">Lupa password?</a>
+          <Label for="login-password">Kata Sandi</Label>
+          <a v-if="forgotHref" :href="forgotHref" class="text-primary text-xs hover:underline">Lupa kata sandi?</a>
         </div>
         <div class="relative">
-          <Input id="login-password" v-model="form.password" :type="show ? 'text' : 'password'" autocomplete="current-password" required class="pr-10" />
-          <button type="button" :aria-label="show ? 'Sembunyikan password' : 'Tampilkan password'" class="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2" @click="show = !show">
+          <Input id="login-password" v-model="form.password" :type="show ? 'text' : 'password'" autocomplete="current-password" required placeholder="Masukkan kata sandi" class="pr-10" />
+          <button type="button" :aria-label="show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'" class="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2" @click="show = !show">
             <EyeOff v-if="show" class="size-4" />
             <Eye v-else class="size-4" />
           </button>
@@ -71,7 +71,7 @@ const show = ref(false)
 
     <template v-if="ssoLabel">
       <div class="flex items-center gap-3">
-        <Separator class="flex-1" /><span class="text-muted-foreground text-xs">atau</span><Separator class="flex-1" />
+        <Separator class="flex-1" /><span class="text-muted-foreground text-xs font-semibold tracking-wider uppercase">atau</span><Separator class="flex-1" />
       </div>
       <Button variant="outline" class="w-full" :disabled="loading" @click="emit('sso')">
         <slot name="sso-icon" />

@@ -179,7 +179,7 @@ function theme(p: string, t: Labels, componentSidebar: unknown[]) {
         {
           text: 'Blocks',
           items: [
-            ['App Shell', 'app-shell'], ['Auth', 'auth'], ['Landing', 'landing'], [t.campus, 'campus'], ['Settings', 'settings'],
+            ['App Shell', 'app-shell'], ['Auth', 'auth'], ['Table', 'table'], ['Landing', 'landing'], [t.campus, 'campus'], ['Settings', 'settings'],
             ['Profile', 'profile'], ['Notifications', 'notifications'], ['Schedule', 'schedule'], ['Onboarding', 'onboarding'],
             ['Editor', 'editor'], ['Error Page', 'error-page'],
           ].map(([text, slug]) => ({ text, link: `${p}/blocks/${slug}` })),

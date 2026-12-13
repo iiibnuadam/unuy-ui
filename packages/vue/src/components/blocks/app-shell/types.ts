@@ -26,6 +26,10 @@ export interface ShellUser {
   avatar?: string
   /** e.g. current role, shown under the name. */
   role?: string
+  /** Roles the user can switch to. With two or more, the menu shows "Ubah Role" (emits `changeRole`). */
+  roles?: string[]
+  /** Module (application) the user is in, e.g. "SIAKAD". Shows "Saat ini Anda sedang mengakses" and "Ubah Modul" (emits `changeModule`). */
+  module?: string
 }
 
 /**

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ShellUser } from "./types"
-import { ChevronDown, LogOut, Search } from "@lucide/vue"
+import { Check, ChevronDown, ChevronRight, Database, LogOut, Search, ShieldCheck } from "@lucide/vue"
+import { ref } from "vue"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -21,7 +22,10 @@ defineProps<{
   searchLabel?: string
 }>()
 
-defineEmits<{ search: [], logout: [] }>()
+defineEmits<{ search: [], logout: [], changeRole: [role: string], changeModule: [] }>()
+
+const rolesOpen = ref(false)
+const row = "rounded-lg border px-3 py-2.5"
 
 const initials = (name: string) => name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase()
 </script>
@@ -34,7 +38,7 @@ const initials = (name: string) => name.split(" ").map(w => w[0]).slice(0, 2).jo
     <button
       v-if="search"
       type="button"
-      class="bg-muted/70 text-muted-foreground hover:bg-muted hidden h-11.5 w-full max-w-md items-center gap-3 rounded-lg px-3 text-sm transition-colors md:flex"
+      class="bg-muted/70 text-muted-foreground hover:bg-muted hidden h-10 w-full max-w-md items-center gap-3 rounded-lg px-3 text-sm transition-colors md:flex"
       @click="$emit('search')"
     >
       <Kbd class="bg-background">⌘ K</Kbd>
@@ -59,16 +63,42 @@ const initials = (name: string) => name.split(" ").map(w => w[0]).slice(0, 2).jo
         </span>
         <ChevronDown class="text-muted-foreground hidden size-4 sm:block" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" class="w-60 p-0">
-        <div class="bg-muted/60 rounded-t-lg border-b px-4 py-3">
-          <p class="text-muted-foreground text-xs">Masuk sebagai</p>
-          <p class="truncate text-sm font-medium">{{ user.email ?? user.name }}</p>
+      <DropdownMenuContent align="end" class="w-80 rounded-xl p-4">
+        <div class="flex items-center gap-4">
+          <Avatar class="size-14">
+            <AvatarImage v-if="user.avatar" :src="user.avatar" :alt="user.name" />
+            <AvatarFallback>{{ initials(user.name) }}</AvatarFallback>
+          </Avatar>
+          <div class="min-w-0">
+            <p class="text-base leading-snug font-bold break-words">{{ user.name }}</p>
+            <p class="text-muted-foreground text-xs">{{ [user.role, user.module].filter(Boolean).join(" • ") || user.email }}</p>
+          </div>
         </div>
-        <div class="space-y-0.5 p-1">
+        <template v-if="user.module">
+          <DropdownMenuSeparator class="-mx-0 my-4" />
+          <p class="text-muted-foreground text-xs">Saat ini Anda sedang mengakses</p>
+          <p class="mt-1 text-sm font-bold">{{ user.module }}</p>
+        </template>
+        <DropdownMenuSeparator class="-mx-0 my-4" />
+        <div class="space-y-2">
+          <template v-if="(user.roles?.length ?? 0) > 1">
+            <DropdownMenuItem :class="row" :aria-expanded="rolesOpen" @select="(e: Event) => { e.preventDefault(); rolesOpen = !rolesOpen }">
+              <ShieldCheck /> <span class="flex-1">Ubah Role<template v-if="user.role"> ({{ user.role }})</template></span>
+              <ChevronDown :class="['text-muted-foreground transition-transform', rolesOpen && 'rotate-180']" />
+            </DropdownMenuItem>
+            <template v-if="rolesOpen">
+              <DropdownMenuItem v-for="r in user.roles" :key="r" class="pl-10" @select="$emit('changeRole', r)">
+                <span class="flex-1">{{ r }}</span>
+                <Check v-if="r === user.role" class="text-primary" />
+              </DropdownMenuItem>
+            </template>
+          </template>
+          <DropdownMenuItem v-if="user.module" :class="row" @select="$emit('changeModule')">
+            <Database /> <span class="flex-1">Ubah Modul</span> <ChevronRight class="text-muted-foreground" />
+          </DropdownMenuItem>
           <slot name="user-menu" />
-          <DropdownMenuSeparator v-if="$slots['user-menu']" />
-          <DropdownMenuItem variant="destructive" @select="$emit('logout')">
-            <LogOut /> Keluar
+          <DropdownMenuItem variant="destructive" :class="[row, 'border-destructive/40']" @select="$emit('logout')">
+            <LogOut /> Keluar Sesi
           </DropdownMenuItem>
         </div>
       </DropdownMenuContent>

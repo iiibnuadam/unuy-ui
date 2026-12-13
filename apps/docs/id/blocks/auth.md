@@ -10,9 +10,9 @@
 </UiAuthLayout>
 ```
 
-## Foto kampus + pilih hak akses
+## Foto kampus + email / Google
 
-Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `intro`), form, dan footer copyright (slot `footer`) di kanan. Starter Nuxt dan Vue sudah memakainya, dengan foto `public/img/unu-building.jpg`. `RoleSelector` untuk akun dengan beberapa hak akses; tombol Masuk aktif setelah satu dipilih.
+Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `intro`), form di dalam kartu, dan footer copyright (slot `footer`) di kanan. Starter Nuxt dan Vue sudah memakainya, dengan foto `public/img/unu-building.jpg`. Masuk di sini membuka pemilih modul di bawah.
 
 <Demo src="/preview/login-photo" :height="600" />
 
@@ -22,9 +22,30 @@ Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `i
     <p class="text-muted-foreground">Selamat Datang</p>
     <h1 class="text-2xl font-semibold tracking-tight">Sistem Informasi Akademik UNU Yogyakarta</h1>
   </template>
-  <UiRoleSelector v-model="role" :roles="['Superadmin', 'Admin Universitas', 'Dosen']" @submit="enter" />
+  <UiLoginForm description="" sso-label="Masuk dengan Google" @submit="login" @sso="loginGoogle" />
   <template #footer>Copyright © 2026 SIAKAD UNU Yogyakarta</template>
 </UiAuthLayout>
+```
+
+## Pilih modul + hak akses
+
+Setelah masuk lewat SSO, akun yang bisa membuka beberapa modul memilih satu modul, lalu hak akses di modul itu (SIAKAD). Hak akses modul terpilih tampil di kanan; tombol "Masuk ke Modul" aktif setelah satu dipilih. Taruh di halaman sendiri (`app/pages/pilih-modul.vue`) dengan latar `bg-muted/60`.
+
+<Demo src="/preview/module-picker" :height="720" />
+
+```vue
+<UiModuleRolePicker
+  v-model:module="moduleId"
+  v-model:role="role"
+  :modules="[
+    { id: 'siakad', name: 'SIAKAD', code: 'SKD', roles: [{ value: 'dosen', label: 'Dosen' }, { value: 'prodi', label: 'Prodi', description: 'Admin tingkat program studi' }] },
+    { id: 'audit', name: 'Audit Log', code: 'ALG', roles: [{ value: 'auditor', label: 'Auditor' }] },
+  ]"
+  user-name="Ahmad Fauzi"
+  user-email="ahmad.fauzi@unu-jogja.ac.id"
+  @back="logout"
+  @submit="({ module, role }) => enter(module.id, role.value)"
+/>
 ```
 
 ## Komponen
@@ -37,6 +58,7 @@ Varian `photo` (gaya SIAKAD): foto gedung kampus di kiri, teks sambutan (slot `i
 | `ResetPasswordForm` | `loading`, `error`, `minLength` | `submit(password)` |
 | `OtpForm` | `length`, `destination`, `loading`, `error` | `submit(code)`, `resend` |
 | `ModuleSelector` | `modules: { id, name, description?, icon?, meta? }[]` | `select(module)` |
+| `ModuleRolePicker` | `modules: { id, name, code?, icon?, roles: { value, label, description? }[] }[]`, `v-model:module`, `v-model:role`, `title`, `userName`, `userEmail`, `logoSrc`, `loading`, `hideBack`, `labels` | `submit({ module, role })`, `back` |
 | `RoleSelector` | `roles: (string \| { value, label })[]`, `v-model`, `submitLabel`, `loading` | `submit(value)` |
 | `AuthHeading` | `title`, `description` | — |
 

@@ -37,7 +37,7 @@ importers:
         version: 1.8.1(react@19.3.1)
       '@unovis/vue':
         specifier: ^1.8.1
-        version: 1.8.1(@unovis/ts@1.8.1(react@19.3.1))(vue@3.5.47(typescript@5.9.3))
+        version: 1.8.1(@unovis/ts@1.8.1)(vue@3.5.47(typescript@5.9.3))
       '@vee-validate/zod':
         specifier: ^4.15.1
         version: 4.15.1(vue@3.5.47(typescript@5.9.3))(zod@3.25.76)
@@ -89,7 +89,7 @@ importers:
         version: 1.8.1(react@19.3.1)
       '@unovis/vue':
         specifier: ^1.8.1
-        version: 1.8.1(@unovis/ts@1.8.1(react@19.3.1))(vue@3.5.47(typescript@5.9.3))
+        version: 1.8.1(@unovis/ts@1.8.1)(vue@3.5.47(typescript@5.9.3))
       '@vee-validate/zod':
         specifier: ^4.15.1
         version: 4.15.1(vue@3.5.47(typescript@5.9.3))(zod@3.25.76)
@@ -201,7 +201,7 @@ importers:
         version: 1.8.1(react@19.3.1)
       '@unovis/vue':
         specifier: ^1.8.1
-        version: 1.8.1(@unovis/ts@1.8.1(react@19.3.1))(vue@3.5.47(typescript@5.9.3))
+        version: 1.8.1(@unovis/ts@1.8.1)(vue@3.5.47(typescript@5.9.3))
       '@vee-validate/zod':
         specifier: ^4.15.1
         version: 4.15.1(vue@3.5.47(typescript@5.9.3))(zod@3.25.76)
@@ -266,7 +266,7 @@ importers:
         specifier: ^3.35.0
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.4
+        specifier: ^0.2.5
         version: link:../../packages/vue
       '@vee-validate/zod':
         specifier: ^4.15.0
@@ -333,7 +333,7 @@ importers:
         specifier: ^1.0.0
         version: 1.91.0(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.4
+        specifier: ^0.2.5
         version: link:../../packages/vue
       nuxt:
         specifier: ^4.2.0
@@ -388,7 +388,7 @@ importers:
         specifier: ^3.35.0
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.4
+        specifier: ^0.2.5
         version: link:../../packages/vue
       '@vee-validate/zod':
         specifier: ^4.15.0
@@ -461,7 +461,7 @@ importers:
         specifier: ^3.35.0
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.5.47(typescript@5.9.3))
       '@unuy/vue':
-        specifier: ^0.2.4
+        specifier: ^0.2.5
         version: link:../../packages/vue
       '@vee-validate/zod':
         specifier: ^4.15.0
@@ -9904,7 +9904,7 @@ snapshots:
       - react
       - use-sync-external-store
 
-  '@unovis/vue@1.8.1(@unovis/ts@1.8.1(react@19.3.1))(vue@3.5.47(typescript@5.9.3))':
+  '@unovis/vue@1.8.1(@unovis/ts@1.8.1)(vue@3.5.47(typescript@5.9.3))':
     dependencies:
       '@unovis/ts': 1.8.1(react@19.3.1)
       vue: 3.5.47(typescript@5.9.3)

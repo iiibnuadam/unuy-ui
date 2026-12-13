@@ -147,7 +147,7 @@ Setiap halaman punya contoh **Preview / Code**, mode layar Desktop / Tablet / Mo
 | Block | Import | Tag |
 |---|---|---|
 | [App Shell](/id/blocks/app-shell) | `@unuy/vue/blocks/app-shell` | `UiAppBreadcrumb`, `UiAppNavbar`, `UiAppShell`, `UiAppSidebar` |
-| [Auth](/id/blocks/auth) | `@unuy/vue/blocks/auth` | `UiAuthHeading`, `UiAuthLayout`, `UiForgotPasswordForm`, `UiLoginForm`, `UiModuleSelector`, `UiOtpForm`, `UiResetPasswordForm`, `UiRoleSelector` |
+| [Auth](/id/blocks/auth) | `@unuy/vue/blocks/auth` | `UiAuthHeading`, `UiAuthLayout`, `UiForgotPasswordForm`, `UiLoginForm`, `UiModuleSelector`, `UiOtpForm`, `UiResetPasswordForm`, `UiRoleSelector`, `UiModuleRolePicker` |
 | [Campus](/id/blocks/campus) | `@unuy/vue/blocks/campus` | `UiCampusFooter`, `UiCampusHero`, `UiCampusNavbar`, `UiCampusSection`, `UiChecklistMedia`, `UiFeatureTiles`, `UiGalleryCarousel`, `UiProgramCards`, `UiQuoteCarousel`, `UiStickyCta`, `UiWhatsAppFab` |
 | [Editor](/id/blocks/editor) | `@unuy/vue/blocks/editor` | `UiEditorLayout` |
 | [Error Page](/id/blocks/error-page) | `@unuy/vue/blocks/error-page` | `UiErrorPage` |
@@ -157,3 +157,4 @@ Setiap halaman punya contoh **Preview / Code**, mode layar Desktop / Tablet / Mo
 | [Profile](/id/blocks/profile) | `@unuy/vue/blocks/profile` | `UiProfileDetails`, `UiProfileHeader` |
 | [Schedule](/id/blocks/schedule) | `@unuy/vue/blocks/schedule` | `UiWeeklySchedule` |
 | [Settings](/id/blocks/settings) | `@unuy/vue/blocks/settings` | `UiSettingsLayout`, `UiSettingsRow`, `UiSettingsSection` |
+| [Table](/id/blocks/table) | `@unuy/vue/blocks/table` | `UiTableStats`, `UiTableToolbar` |

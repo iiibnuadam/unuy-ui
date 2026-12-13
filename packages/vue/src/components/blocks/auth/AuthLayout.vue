@@ -47,7 +47,9 @@ withDefaults(defineProps<{
         <slot name="intro" />
       </div>
       <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-10">
-        <slot />
+        <div class="bg-card rounded-2xl border p-6 shadow-sm sm:p-8">
+          <slot />
+        </div>
       </div>
       <footer class="bg-muted text-muted-foreground border-t px-6 py-4 text-center text-xs leading-relaxed">
         <slot name="footer">© {{ new Date().getFullYear() }} Universitas Nahdlatul Ulama Yogyakarta</slot>

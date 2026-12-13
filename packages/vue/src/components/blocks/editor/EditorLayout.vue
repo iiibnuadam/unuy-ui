@@ -27,7 +27,7 @@ defineEmits<{ back: [] }>()
 
 <template>
   <div data-slot="editor-layout" :class="cn('bg-background flex flex-col', fullHeight && 'h-dvh', props.class)">
-    <header class="bg-card sticky top-0 z-20 flex h-15.5 shrink-0 items-center gap-3 border-b px-4">
+    <header class="bg-card sticky top-0 z-20 flex h-12 shrink-0 items-center gap-3 border-b px-4">
       <Button v-if="backHref" as="a" :href="backHref" variant="ghost" size="icon-sm" :aria-label="backLabel"><ArrowLeft /></Button>
       <Button v-else variant="ghost" size="icon-sm" :aria-label="backLabel" @click="$emit('back')"><ArrowLeft /></Button>
       <div class="flex min-w-0 flex-1 items-center gap-3">

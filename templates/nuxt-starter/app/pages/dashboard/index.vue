@@ -10,6 +10,7 @@ definePageMeta({ layout: 'dashboard', breadcrumbs: [{ title: 'Dashboard' }] })
 useSeoMeta({ title: 'Dashboard' })
 
 // The root app composes features: it may use any layer's composables (layers never use the app).
+const { app } = useAppConfig()
 const { data: stats, isPending: pending } = useStudentStats()
 
 const columns: ColumnDef<Student>[] = [
@@ -23,6 +24,12 @@ const columns: ColumnDef<Student>[] = [
 
 <template>
   <UiPageHeader title="Dashboard" description="Ringkasan data mahasiswa" :icon="LayoutDashboard" />
+
+  <!-- Welcome banner (SIAKAD style): tokens only, edit the copy. -->
+  <section class="from-unu-900 to-unu-700 text-primary-foreground mb-6 rounded-2xl bg-gradient-to-r p-6 sm:p-8">
+    <h2 class="text-2xl font-bold">Selamat datang di {{ app.name }}</h2>
+    <p class="text-primary-foreground/85 mt-2 max-w-2xl text-sm">Kelola data mahasiswa, pantau statusnya, dan lihat data terbaru dari satu halaman.</p>
+  </section>
 
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <UiStatCard label="Total mahasiswa" :value="formatNumber(stats?.total ?? 0)" :icon="Users" :loading="pending" href="/dashboard/students" />

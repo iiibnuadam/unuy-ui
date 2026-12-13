@@ -1232,7 +1232,8 @@
       "ModuleSelector",
       "OtpForm",
       "ResetPasswordForm",
-      "RoleSelector"
+      "RoleSelector",
+      "ModuleRolePicker"
     ],
     "composables": []
   },
@@ -1339,6 +1340,16 @@
       "SettingsLayout",
       "SettingsRow",
       "SettingsSection"
+    ],
+    "composables": []
+  },
+  {
+    "name": "table",
+    "group": "blocks",
+    "path": "blocks/table",
+    "components": [
+      "TableStats",
+      "TableToolbar"
     ],
     "composables": []
   }

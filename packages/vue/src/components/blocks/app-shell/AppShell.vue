@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<{
   navigate?: (to: string) => void
 }>(), { link: "a", commands: () => [] })
 
-defineEmits<{ logout: [] }>()
+defineEmits<{ logout: [], changeRole: [role: string], changeModule: [] }>()
 
 const paletteOpen = ref(false)
 
@@ -50,8 +50,8 @@ const paletteGroups = computed<CommandPaletteGroup[]>(() => [
         <slot name="sidebar-footer" />
       </template>
     </AppSidebar>
-    <SidebarInset class="min-w-0">
-      <AppNavbar :user="user" search @search="paletteOpen = true" @logout="$emit('logout')">
+    <SidebarInset class="bg-muted/60 min-w-0">
+      <AppNavbar :user="user" search @search="paletteOpen = true" @logout="$emit('logout')" @change-role="(r) => $emit('changeRole', r)" @change-module="$emit('changeModule')">
         <template v-if="$slots['navbar-actions']" #actions>
           <slot name="navbar-actions" />
         </template>

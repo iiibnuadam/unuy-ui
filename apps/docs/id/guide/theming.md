@@ -54,7 +54,7 @@ Setiap token latar punya pasangan `-foreground` untuk teks di atasnya. Tabel men
   { bg: 'background', fg: 'foreground', use: 'Latar halaman dan teks utama' },
   { bg: 'card', fg: 'card-foreground', use: 'Kartu, panel, tabel' },
   { bg: 'popover', fg: 'popover-foreground', use: 'Dropdown, popover, dialog' },
-  { bg: 'muted', fg: 'muted-foreground', use: 'Latar sekunder, header tabel, teks bantu', utility: 'bg-muted · text-muted-foreground' },
+  { bg: 'muted', fg: 'muted-foreground', use: 'Latar sekunder, area konten aplikasi (bg-muted/60), teks bantu', utility: 'bg-muted · text-muted-foreground' },
 ]" />
 
 ### Aksi
@@ -114,7 +114,7 @@ Untuk pill dan latar status, pakai versi transparan (`bg-success/15 text-success
 <SemanticTokens :rows="[
   { bg: 'sidebar', fg: 'sidebar-foreground', use: 'Latar dan teks sidebar' },
   { bg: 'sidebar-primary', fg: 'sidebar-primary-foreground', use: 'Logo dan item utama' },
-  { bg: 'sidebar-accent', fg: 'sidebar-accent-foreground', use: 'Item menu aktif dan hover' },
+  { bg: 'sidebar-accent', fg: 'sidebar-accent-foreground', use: 'Item menu saat hover (item aktif memakai accent + primary)' },
   { bg: 'sidebar-border', use: 'Garis sidebar', utility: 'border-sidebar-border' },
 ]" />
 

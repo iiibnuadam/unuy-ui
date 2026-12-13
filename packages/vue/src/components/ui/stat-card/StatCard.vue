@@ -22,10 +22,8 @@ const props = defineProps<{
 <template>
   <component :is="href ? 'a' : 'div'" :href="href" data-slot="stat-card" :class="cn(href && 'hover:border-primary/40 transition-colors focus-visible:ring-ring/50 outline-none focus-visible:ring-3', 'bg-card text-card-foreground flex flex-col gap-3 rounded-xl border p-5 shadow-2xs', props.class)">
     <div class="flex items-center justify-between gap-2">
-      <p class="text-muted-foreground text-sm">{{ label }}</p>
-      <div v-if="icon" class="bg-accent text-primary flex size-8 items-center justify-center rounded-lg">
-        <component :is="icon" class="size-4" aria-hidden="true" />
-      </div>
+      <p class="text-muted-foreground text-xs font-semibold tracking-wide uppercase">{{ label }}</p>
+      <component :is="icon" v-if="icon" class="text-muted-foreground size-5 shrink-0" aria-hidden="true" />
     </div>
     <Skeleton v-if="loading" class="h-8 w-24" />
     <p v-else class="text-2xl font-semibold tabular-nums">{{ value }}</p>

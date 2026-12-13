@@ -36,12 +36,12 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 | `currentPath` | `string` | active path (to highlight and open sub-menus) |
 | `appName`, `appSubtitle`, `logoSrc` | `string` | identity in the sidebar (`AppLogo`) |
 | `breadcrumbs` | `{ title, to? }[]` | last item = current page |
-| `user` | `{ name, email?, avatar?, role? }` | user menu at the top right |
+| `user` | `{ name, email?, avatar?, role?, roles?, module? }` | profile menu at the top right (SIAKAD): two or more `roles` show "Ubah Role", `module` shows the current module and "Ubah Modul" |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
 | `navigate` | `(to) => void` | used by the command palette |
 | `commands` | `CommandPaletteGroup[]` | extra ⌘K groups, e.g. quick actions |
 
-Slots: default (content), `navbar-actions` (e.g. notifications, role picker), `user-menu` (extra user menu items), `sidebar-footer`. Emits: `logout`.
+Slots: default (content), `navbar-actions` (e.g. notifications, role picker), `user-menu` (extra user menu items), `sidebar-footer`. Emits: `logout`, `changeRole(role)`, `changeModule`.
 
 Its parts are also exported on their own: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.
 
@@ -57,9 +57,9 @@ Its parts are also exported on their own: `AppSidebar`, `AppNavbar`, `AppBreadcr
 </UiAuthLayout>
 ```
 
-## Campus photo + role picker
+## Campus photo + email / Google
 
-The `photo` variant (SIAKAD style): the campus building photo on the left; welcome text (slot `intro`), the form and a copyright footer (slot `footer`) on the right. The Nuxt and Vue starters already use it, with the photo `public/img/unu-building.jpg`. `RoleSelector` is for accounts with several roles; the sign-in button turns on once one is picked.
+The `photo` variant (SIAKAD style): the campus building photo on the left; welcome text (slot `intro`), the form in a card and a copyright footer (slot `footer`) on the right. The Nuxt and Vue starters already use it, with the photo `public/img/unu-building.jpg`. Signing in here opens the module picker below.
 
 ```vue
 <UiAuthLayout variant="photo" app-name="SIAKAD" image="/img/unu-building.jpg" image-alt="Gedung Universitas Nahdlatul Ulama Yogyakarta">
@@ -67,9 +67,28 @@ The `photo` variant (SIAKAD style): the campus building photo on the left; welco
     <p class="text-muted-foreground">Selamat Datang</p>
     <h1 class="text-2xl font-semibold tracking-tight">Sistem Informasi Akademik UNU Yogyakarta</h1>
   </template>
-  <UiRoleSelector v-model="role" :roles="['Superadmin', 'Admin Universitas', 'Dosen']" @submit="enter" />
+  <UiLoginForm description="" sso-label="Masuk dengan Google" @submit="login" @sso="loginGoogle" />
   <template #footer>Copyright © 2026 SIAKAD UNU Yogyakarta</template>
 </UiAuthLayout>
+```
+
+## Module + role picker
+
+After SSO sign-in, an account that can open several modules picks one, then a role in it (SIAKAD). The roles of the chosen module appear on the right; "Masuk ke Modul" turns on once a role is picked. Put it on its own page (`app/pages/pilih-modul.vue`) on a `bg-muted/60` background.
+
+```vue
+<UiModuleRolePicker
+  v-model:module="moduleId"
+  v-model:role="role"
+  :modules="[
+    { id: 'siakad', name: 'SIAKAD', code: 'SKD', roles: [{ value: 'dosen', label: 'Dosen' }, { value: 'prodi', label: 'Prodi', description: 'Admin tingkat program studi' }] },
+    { id: 'audit', name: 'Audit Log', code: 'ALG', roles: [{ value: 'auditor', label: 'Auditor' }] },
+  ]"
+  user-name="Ahmad Fauzi"
+  user-email="ahmad.fauzi@unu-jogja.ac.id"
+  @back="logout"
+  @submit="({ module, role }) => enter(module.id, role.value)"
+/>
 ```
 
 ## Components
@@ -82,6 +101,7 @@ The `photo` variant (SIAKAD style): the campus building photo on the left; welco
 | `ResetPasswordForm` | `loading`, `error`, `minLength` | `submit(password)` |
 | `OtpForm` | `length`, `destination`, `loading`, `error` | `submit(code)`, `resend` |
 | `ModuleSelector` | `modules: { id, name, description?, icon?, meta? }[]` | `select(module)` |
+| `ModuleRolePicker` | `modules: { id, name, code?, icon?, roles: { value, label, description? }[] }[]`, `v-model:module`, `v-model:role`, `title`, `userName`, `userEmail`, `logoSrc`, `loading`, `hideBack`, `labels` | `submit({ module, role })`, `back` |
 | `RoleSelector` | `roles: (string \| { value, label })[]`, `v-model`, `submitLabel`, `loading` | `submit(value)` |
 | `AuthHeading` | `title`, `description` | — |
 
@@ -354,3 +374,36 @@ A settings page: a section list on the left, section cards with a gray header, a
 | `SettingsRow` | `title`, `description`, `for` (control id); default slot = the control |
 
 Also in the demo: `PageHeader` with actions, `HeaderDetail` with `fields` (a status/URL/date strip), `Switch` with `icons`, and the `sidebar-context` + `navbar-actions` slots of `AppShell`.
+
+---
+
+## Table
+
+A data table page in the SIAKAD style: status tiles that double as quick filters, a filter toolbar with search on the right, and a [`DataTable`](/components/data-table) in a white card (grey header, uppercase column names, pagination inside the card).
+
+```vue
+
+<template>
+  <UiPageHeader title="Status Semester" description="…" :icon="Award">
+    <template #actions><UiButton><Sparkles /> Generate</UiButton></template>
+  </UiPageHeader>
+  <div class="space-y-4">
+    <UiTableStats v-model="tile" :items="stats" selectable />
+    <UiTableToolbar v-model:search="search" search-placeholder="Cari berdasarkan NIM atau nama...">
+      <UiSelect v-model="prodi">…</UiSelect>
+    </UiTableToolbar>
+    <UiDataTable :columns="columns" :data="rows" selectable row-key="id" :search-active="!!search || !!tile" />
+  </div>
+</template>
+```
+
+Send `tile`, `prodi` and `search` to your list query; `DataTable` shows loading, error, empty and "no results" on its own.
+
+## Components
+
+| Component | Main props | Emits |
+|---|---|---|
+| `TableStats` | `items: { key, label, value, hint?, tone?: 'default' \| 'success' \| 'warning' \| 'info' \| 'destructive' }[]`, `selectable`, `v-model` (active key) | — |
+| `TableToolbar` | `v-model:search`, `searchPlaceholder`, `label` (default `"Filter"`, `""` hides it), `debounce` (300 ms), `hideSearch` | — (slot default: filters) |
+
+The table itself is [`DataTable`](/components/data-table); for a plain table without sorting or paging use [`Table`](/components/table).

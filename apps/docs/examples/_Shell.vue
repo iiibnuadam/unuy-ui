@@ -29,7 +29,7 @@ const nav: NavGroup[] = [
     :current-path="path"
     app-name="SIAKAD"
     :breadcrumbs="breadcrumbs"
-    :user="{ name: 'Ahmad Fauzi', email: 'ahmad@unu-jogja.ac.id', role: 'Kaprodi Informatika' }"
+    :user="{ name: 'Ahmad Fauzi', email: 'ahmad@unu-jogja.ac.id', role: 'Kaprodi', roles: ['Kaprodi', 'Dosen'], module: 'SIAKAD' }"
     :navigate="() => {}"
   >
     <template v-if="context" #sidebar-context>

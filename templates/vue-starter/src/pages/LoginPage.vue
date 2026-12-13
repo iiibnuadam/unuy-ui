@@ -28,5 +28,5 @@ async function submit(payload: LoginPayload) {
 </script>
 
 <template>
-  <LoginForm :loading="loading" :error="error" description="Demo: email apa saja, password &quot;unu&quot;." forgot-href="#" @submit="submit" />
+  <LoginForm :loading="loading" :error="error" description="Demo: email apa saja, kata sandi &quot;unu&quot;." forgot-href="#" @submit="submit" />
 </template>

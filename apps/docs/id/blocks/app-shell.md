@@ -50,11 +50,11 @@ Vue + vue-router: `:link="RouterLink"`, `:navigate="(to) => router.push(to)"`.
 | `currentPath` | `string` | path aktif (untuk highlight & membuka sub-menu) |
 | `appName`, `appSubtitle`, `logoSrc` | `string` | identitas di sidebar (`AppLogo`) |
 | `breadcrumbs` | `{ title, to? }[]` | item terakhir = halaman aktif |
-| `user` | `{ name, email?, avatar?, role? }` | menu user di kanan atas |
+| `user` | `{ name, email?, avatar?, role?, roles?, module? }` | menu profil di kanan atas (SIAKAD): dua `roles` atau lebih memunculkan "Ubah Role", `module` menampilkan modul aktif dan "Ubah Modul" |
 | `link` | `Component` | `NuxtLink` / `RouterLink` (default `<a>`) |
 | `navigate` | `(to) => void` | dipakai command palette |
 | `commands` | `CommandPaletteGroup[]` | grup tambahan di ⌘K, mis. "Aksi Cepat" |
 
-Slot: default (konten), `navbar-actions` (mis. notifikasi, pemilih peran), `user-menu` (item tambahan menu user), `sidebar-footer`. Emit: `logout`.
+Slot: default (konten), `navbar-actions` (mis. notifikasi, pemilih peran), `user-menu` (item tambahan menu user), `sidebar-footer`. Emit: `logout`, `changeRole(role)`, `changeModule`.
 
 Bagian-bagiannya juga diekspor terpisah: `AppSidebar`, `AppNavbar`, `AppBreadcrumb`.

@@ -80,7 +80,7 @@ function remove(value: string) {
         :disabled="disabled"
         :aria-invalid="invalid || undefined"
         :class="cn('aria-invalid:border-destructive aria-invalid:ring-destructive/20', props.class)"
-        class="w-full min-h-11.5 px-4 py-2 text-sm bg-background border border-input rounded-lg transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 text-left cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+        class="w-full min-h-10 px-4 py-2 text-sm bg-background border border-input rounded-lg transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 text-left cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
       >
         <template v-if="modelValue.length === 0">
           <div class="flex items-center justify-between">

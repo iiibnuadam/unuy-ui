@@ -3,7 +3,7 @@ import type { AuthUser } from '../types/api.type'
 import { loginPayloadSchema } from '../schemas/auth.schema'
 import { API } from './api'
 
-// Demo login: any email + password "unu". Replace with your SSO / auth service.
+// Demo login: any email + kata sandi "unu". Replace with your SSO / auth service.
 export const handlers = [
   http.post(`${API}/auth/login`, async ({ request }) => {
     const body = loginPayloadSchema.safeParse(await request.json())

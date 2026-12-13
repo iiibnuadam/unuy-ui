@@ -21,7 +21,8 @@ withDefaults(defineProps<{
     <BreadcrumbList>
       <template v-for="(item, i) in items" :key="item.title">
         <BreadcrumbItem>
-          <BreadcrumbPage v-if="i === items.length - 1 || !item.to" class="font-semibold">{{ item.title }}</BreadcrumbPage>
+          <BreadcrumbPage v-if="i === items.length - 1">{{ item.title }}</BreadcrumbPage>
+          <span v-else-if="!item.to">{{ item.title }}</span>
           <BreadcrumbLink v-else as-child>
             <component :is="link" v-bind="linkProps(link, item.to)">{{ item.title }}</component>
           </BreadcrumbLink>

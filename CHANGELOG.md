@@ -1,7 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.2.5
 
+- SIAKAD look for admin apps:
+  - Controls are 40px tall instead of 46px: `Button` (`sm` 36, `lg` 48, `icon` 40), `Input`, `Select`, `NativeSelect`, `NumberField`, `PasswordInput`, `InputGroup`, `MultiSelect`, `SearchInput`, tabs, the navbar search.
+  - `AppShell` paints the content area `bg-muted/60`, so cards and tables stand out white.
+  - Sidebar: the active item is light green with a green outline and bold green text; hover is a grey pill with dark text (`--sidebar-accent-foreground` is now the foreground colour). Items are 36px tall.
+  - `AppBreadcrumb`: earlier items are muted, the current page normal weight (no more bold).
+  - `DataTable`: pagination and the total sit inside the table card; headers are `text-xs font-semibold uppercase` in a darker grey (`text-foreground/75`), sortable ones too.
+  - `StatCard`: uppercase label, plain muted icon at the top right.
+  - Form controls (`Input`, `Select`, `NativeSelect`, `Textarea`, `NumberField`, `PasswordInput`) are white (`bg-background`) instead of transparent, so filters stay white on the grey content area. Table headers have a `bg-muted` background.
+  - Profile menu (`AppNavbar` / `AppShell`): large avatar, full name, "role • module", "Saat ini Anda sedang mengakses", and bordered rows "Ubah Role" (inline list of `user.roles`), "Ubah Modul", "Keluar Sesi". New `ShellUser` fields `roles` and `module`; new emits `changeRole(role)` and `changeModule`.
+  - `AuthLayout variant="photo"` puts the form in a white card. `LoginForm` says "Kata Sandi" and has a password placeholder.
+- New `ModuleRolePicker` block (`@unuy/vue/blocks/auth`): after SSO, pick a module, then a role in it, in one card (SIAKAD). `v-model:module`, `v-model:role`, `submit({ module, role })`, `back`, Indonesian `labels`.
+- New `table` block (`@unuy/vue/blocks/table`): `TableStats` (status tiles in `success` / `warning` / `info` / `destructive` tones; `selectable` turns them into quick filters through `v-model`) and `TableToolbar` ("Filter" label, filters in the slot, search on the right with `v-model:search`). Docs: a Table block page with a SIAKAD "Status Semester" example; the `Table` component demo sits in a white card.
+- Starters require `@unuy/vue` ^0.2.5 and get a welcome banner on the dashboard. Docs: login example with email + Google, new module picker example.
 - `nuxt-starter` and `nuxt-cms` follow the SIAKAD layout: every page and layout lives in `app/` (`app/pages`, `app/layouts`), and `layers/<feature>` keeps only the module's logic (components, composables, services, schemas, types, mocks, tests). Routes are unchanged. Docs, the starters' `AGENTS.md` and the skill describe the new layout. Existing apps can keep pages in layers; Nuxt loads both.
 - `nuxt-starter` and `vue-starter` include the TipTap packages, so their build no longer warns `IMPORT_IS_UNDEFINED ... @tiptap/vue-3` (`DynamicForm` can render a rich-text field). The editor stays in a lazy chunk: pages without a rich-text field don't load it.
 - Bilingual `nuxt-landing` ships a `.env.example` with `NUXT_PUBLIC_I18N_BASE_URL`, the site's public URL for `hreflang` and canonical links.
