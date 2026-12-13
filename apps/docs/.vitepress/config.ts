@@ -29,6 +29,9 @@ const demoCode: Plugin = {
 
 // GitHub Pages serves the repo at /<repo>/. Override with DOCS_BASE=/ for a custom domain.
 const base = (process.env.DOCS_BASE ?? '/unuy-ui/') as `/${string}/`
+// Public URL of the docs, for canonical links, og:url, og:image and the sitemap.
+const site = (process.env.DOCS_SITE ?? `https://iiibnuadam.github.io${base}`).replace(/\/?$/, '/')
+const ogImage = `${site}og.png`
 
 export default defineConfig({
   base,
@@ -38,16 +41,52 @@ export default defineConfig({
   cleanUrls: true,
   ignoreDeadLinks: [/^\/storybook\//],
   lastUpdated: true,
+  // Full-page demo frames (/preview/*) are not pages of their own.
+  sitemap: { hostname: site, transformItems: items => items.filter(i => !i.url.includes('preview/')) },
   head: [
-    ['meta', { name: 'theme-color', content: '#16a34a' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }],
+    ['meta', { name: 'theme-color', content: '#15803d' }],
+    ['meta', { name: 'author', content: 'Universitas Nahdlatul Ulama Yogyakarta' }],
+    ['meta', { name: 'keywords', content: 'UNUY UI, UNU Yogyakarta, design system, Vue, Nuxt, shadcn-vue, reka-ui, Tailwind CSS, komponen UI' }],
+    ['meta', { property: 'og:site_name', content: 'UNUY UI' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:locale', content: 'id_ID' }],
+    ['meta', { property: 'og:image', content: ogImage }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'UNUY UI — UI framework Universitas Nahdlatul Ulama Yogyakarta' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: ogImage }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    // Bricolage Grotesque: the UNUY UI wordmark and headings. Philosopher: campus block demos.
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Philosopher:wght@400;700&display=swap' }],
   ],
+  // Per page: canonical URL + og/twitter title, description and url.
+  transformPageData(page) {
+    const path = page.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const url = site + path
+    const title = page.frontmatter.layout === 'home' ? 'UNUY UI — UI framework UNU untuk Vue & Nuxt' : `${page.title} | UNUY UI`
+    const description = page.frontmatter.description || page.description || 'UI framework UNU untuk Vue & Nuxt.'
+    page.frontmatter.head ??= []
+    if (path.startsWith('preview/')) page.frontmatter.head.push(['meta', { name: 'robots', content: 'noindex' }])
+    page.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    )
+  },
   vite: {
     plugins: [demoCode, tailwindcss()],
     ssr: { noExternal: ['@unuy/vue'] },
   },
   themeConfig: {
+    logo: { src: '/logo-unu.png', alt: 'Logo Universitas Nahdlatul Ulama Yogyakarta' },
+    siteTitle: 'UNUY', // + the "UI" badge from theme/index.ts
     nav: [
       { text: 'Panduan', link: '/guide/introduction' },
       { text: 'Foundations', link: '/foundations/design-rules' },
@@ -66,6 +105,7 @@ export default defineConfig({
             { text: 'Instalasi', link: '/guide/installation' },
             { text: 'Starter / Boilerplate', link: '/guide/starters' },
             { text: 'Theming & Token', link: '/guide/theming' },
+            { text: 'Tech Stack', link: '/guide/tech-stack' },
           ],
         },
         {

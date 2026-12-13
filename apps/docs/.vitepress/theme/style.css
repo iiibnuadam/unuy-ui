@@ -12,6 +12,24 @@
   --vp-c-brand-3: var(--unu-600);
   --vp-c-brand-soft: color-mix(in oklab, var(--unu-600) 14%, transparent);
 }
+/* Bricolage Grotesque gives UNUY UI its own voice: wordmark, hero and page headings. Body text stays Inter. */
+:root { --unuy-font-display: 'Bricolage Grotesque', var(--vp-font-family-base); }
+.VPNavBarTitle .title { gap: 0; font-family: var(--unuy-font-display); font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+.VPNavBarTitle .logo { height: 30px; }
+.VPNavBarTitle { display: flex; align-items: center; }
+.unuy-wordmark-badge {
+  margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  background: var(--vp-c-brand-1); color: #fff;
+  font-family: var(--unuy-font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; line-height: 20px;
+}
+.dark .unuy-wordmark-badge { color: var(--unu-950); }
+.VPHero .name, .VPHero .text, .vp-doc h1, .vp-doc h2, .VPFeature .title {
+  font-family: var(--unuy-font-display); letter-spacing: -0.025em;
+}
+.VPHero .name { font-weight: 800; }
+.vp-doc h1 { font-weight: 700; }
+.VPHero .image-src { max-width: 220px; }
+
 .dark {
   --vp-c-brand-1: var(--unu-400);
   --vp-c-brand-2: var(--unu-500);

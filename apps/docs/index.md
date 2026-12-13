@@ -1,9 +1,13 @@
 ---
 layout: home
+description: UNUY UI, UI framework Universitas Nahdlatul Ulama Yogyakarta untuk Vue 3 dan Nuxt 4. Komponen shadcn-vue dengan token UNU, blocks, starter, dan skill AI agent.
 hero:
   name: UNUY UI
   text: UI framework untuk Vue & Nuxt
   tagline: shadcn-vue yang disesuaikan dengan design system UNU. Siap dipakai developer — dan AI agent.
+  image:
+    src: /logo-unu.png
+    alt: Logo Universitas Nahdlatul Ulama Yogyakarta
   actions:
     - theme: brand
       text: Mulai

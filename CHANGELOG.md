@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: UNUY UI wordmark with the UNU Yogyakarta emblem, Bricolage Grotesque for the wordmark and headings, favicon and apple-touch icon, SEO (canonical, Open Graph and Twitter tags with a share image, sitemap, robots.txt, `noindex` on demo frames), and a Tech Stack page listing every dependency with its version and role.
 - AI agents: `llms.txt` / `llms-full.txt` are replaced by the `unuy-ui` skill, which now carries the full API (`references/api/`, generated from the docs on every build). Install it into Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, Copilot, OpenCode and others with `npx skills add iiibnuadam/unuy-ui`; the docs list the manual folder for each agent.
 - Storybook covers every component (Chart, Device, Form, Message Scroller, Questionnaire and Sidebar were missing) and every block (fullscreen page stories). The docs pages of those six components now have live demos too.
 - Skill: SEO audit and fixes for public pages (`references/seo/`), adapted from Kedata's `kedata-seo` / `claude-seo` v2.5.0 (MIT) to the Nuxt starters: `useSeoMeta`, prerender/SSR, `robots.txt`, sitemap, campus JSON-LD.
