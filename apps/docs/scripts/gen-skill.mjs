@@ -33,7 +33,7 @@ for (const [cat, names] of Object.entries(CATEGORIES)) {
 }
 const dir = sub => readdirSync(new URL(sub, docs)).filter(f => f.endsWith('.md')).sort()
 writeFileSync(new URL('blocks.md', out), page('Blocks', dir('blocks/').map(f => read(`blocks/${f}`).replace(/^# /, '## '))))
-files.push(['blocks.md', 'Page-level blocks: app shell, auth, landing, campus, settings, editor, profile, notifications, schedule, onboarding, error page'])
+files.push(['blocks.md', 'Page-level blocks: app shell, auth (incl. module/role picker), table, landing, campus, settings, editor, profile, notifications, schedule, onboarding, error page'])
 writeFileSync(new URL('theming.md', out), page('Theming, tokens and design rules', [read('guide/theming.md').replace(/^# /, '## '), read('foundations/design-rules.md').replace(/^# /, '## ')]))
 files.push(['theming.md', 'Color tokens, radius, typography, dark mode, overrides, design rules'])
 writeFileSync(new URL('templates.md', out), page('Page templates and starters', [read('templates/index.md').replace(/^# /, '## '), read('guide/starters.md').replace(/^# /, '## ')]))
