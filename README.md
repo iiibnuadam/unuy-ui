@@ -34,12 +34,25 @@ Project baru dari boilerplate:
 npx create-unuy-ui-app@latest   # pilih: dashboard Nuxt/Vue, landing page, CMS
 ```
 
+### Pakai dengan AI agent (skill + MCP)
+
+Pasang skill `unuy-ui` (alur kerja, resep, aturan desain) dan server `@unuy/mcp` (API komponen persis hasil ekstraksi source + validasi kode `validate_code`) di root project:
+
+```bash
+npx skills add iiibnuadam/unuy-ui        # skill untuk Kimi Code, Claude Code, Cursor, Codex, dst.
+npx -y @unuy/mcp@latest init --client kimi   # atau: claude | cursor | vscode | all
+npx -y @unuy/mcp@latest check <file.vue>     # validasi .vue tanpa client MCP (terminal / CI)
+```
+
+Mulai sesi baru setelahnya (di Kimi Code CLI cek dengan `/mcp`). Panduan lengkap + troubleshooting: [Untuk AI agent](https://unuy-ui.ibnuadam.my.id/guide/ai-agents).
+
 ## Isi repo
 
 ```
 packages/
   tokens/   @unuy/tokens — tema Tailwind v4 (framework-agnostic)
   vue/      @unuy/vue    — komponen, blocks, Nuxt module
+  mcp/      @unuy/mcp    — MCP server + CLI unuy-mcp (katalog API dari source & validate_code)
   create-unuy-ui-app/  CLI: npx create-unuy-ui-app@latest
 apps/
   docs/     situs docs (VitePress) + templates
@@ -59,6 +72,7 @@ Node ≥ 22.19 (`nvm use`), pnpm 10.
 ```bash
 pnpm install
 pnpm --filter @unuy/vue build      # build library (starter & docs memakai dist)
+pnpm dev:mcp                       # watch & regenerate katalog @unuy/mcp saat source berubah
 pnpm dev:docs                      # docs di http://localhost:5173/unuy-ui/
 pnpm dev:storybook                 # Storybook di http://localhost:6006 (story digenerate dari docs)
 pnpm --filter unu-nuxt-starter dev # coba di Nuxt

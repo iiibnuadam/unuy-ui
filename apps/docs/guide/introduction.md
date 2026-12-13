@@ -8,6 +8,8 @@
 |---|---|
 | `@unuy/vue` | Every component (`Button`, `DataTable`, `DynamicForm`, …), blocks (`AppShell`, `LoginForm`, `HeroSection`, …) and the Nuxt module (`@unuy/vue/nuxt`) |
 | `@unuy/tokens` | The Tailwind CSS v4 theme: colors, radius, dark mode. Framework-agnostic, so a future React version can use it too |
+| `@unuy/mcp` | MCP server + `unuy-mcp` CLI: source-extracted component APIs, tokens, page templates, and `validate_code` for AI agents ([For AI agents](./ai-agents)) |
+| `create-unuy-ui-app` | Scaffolds a new project from the starters (`npx create-unuy-ui-app@latest`) |
 
 | Starter | For |
 |---|---|

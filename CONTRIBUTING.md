@@ -11,6 +11,7 @@ Anyone building UNU apps can contribute code: fix a bug, improve a component, ad
 | New or changed block | `packages/vue/src/components/blocks/<group>/` | [Add or change a block](#add-or-change-a-block) |
 | Page template (full example page) | `apps/docs/examples/<Name>Page.vue` | [Add a page template](#add-a-page-template) |
 | Starter (boilerplate project) | `templates/<name>/` | [Add or change a starter](#add-or-change-a-starter) |
+| MCP server / code validator | `packages/mcp/` | [Keep `@unuy/mcp` in sync](#keep-unuymcp-in-sync) |
 | Docs, typo, translation | `apps/docs/` (English) and `apps/docs/id/` (Indonesian) | Edit both languages, open a PR |
 
 You don't need permission to start. For a **new** component, block or starter, or a prop that changes how something behaves, opening a [proposal issue](https://github.com/iiibnuadam/unuy-ui/issues/new?template=proposal.yml) first is a good idea: we agree on the name and API before you spend time on it. Found a bug you can't fix yourself? [Report it](https://github.com/iiibnuadam/unuy-ui/issues/new?template=bug.yml).
@@ -80,6 +81,37 @@ Starters are the projects `create-unuy-ui-app` downloads.
 3. A new starter: add it to `TEMPLATES` in `packages/create-unuy-ui-app/index.mjs`, to the build step in `.github/workflows/ci.yml`, and to `apps/docs/guide/starters.md` + `apps/docs/id/guide/starters.md`.
 4. `pnpm --filter <package-name> build` must pass. If the starter needs an unreleased library change, say so in the PR: it can only merge together with that release.
 
+## Keep `@unuy/mcp` in sync
+
+`@unuy/mcp` has **no hand-written component API list**. Its catalog (`packages/mcp/src/generated/catalog.json` for tests, `packages/mcp/dist/generated/catalog.json` for publishing) is extracted automatically from the repo on every build:
+
+| What you update | How it reaches `@unuy/mcp` |
+| --- | --- |
+| Component or block (`packages/vue/src/components/{ui,blocks}/<name>/`) | Props, `withDefaults`, `defineModel`, `defineEmits`, slots, JSDoc, `cva()` variants, exported types, and composables are read by the TypeScript compiler + `@vue/compiler-sfc` |
+| Design tokens (`packages/tokens/theme.css`) | `:root`, `.dark`, and `@theme inline` become `get_design_tokens` |
+| Component/block docs (`apps/docs/components/*.md`, `apps/docs/blocks/*.md`) | Description and ```vue code fences become `get_component_examples` |
+| Page template (`apps/docs/examples/<Name>Page.vue`) | Full `.vue` source becomes `get_page_template` |
+| Starter (`templates/<name>/AGENTS.md`, `package.json`) | Becomes `get_starter_guide` |
+| Skill references (`skills/unuy-ui/references/*.md`) and guides (`apps/docs/guide/*.md`) | Design rules, recipes, theming, and migration become `get_guide`; the "Reach for these" table boosts `search_components` |
+
+**While editing**, run the watcher so the MCP catalog rebuilds automatically whenever you save:
+
+```bash
+pnpm dev:mcp   # tsc once, then watch components, blocks, tokens, docs, examples, skill, starters
+```
+
+To test an MCP client against live source instead of the bundled JSON, pass `--live` (`unuy-mcp serve --live --repo /path/to/unuy-ui`, or `UNUY_MCP_LIVE=1`).
+
+**Before opening or updating a PR** that touches any of those paths:
+
+```bash
+pnpm --filter docs build          # regenerates skills/unuy-ui/references/api (commit it)
+pnpm --filter @unuy/mcp build     # regenerates dist/ + src/generated/catalog.json
+pnpm --filter @unuy/mcp test      # fails if the bundled catalog is stale or misses a component/template/starter
+```
+
+`catalog.json` itself is gitignored (CI and `prepack` rebuild it), so you don't commit generated JSON. If you add a new validator rule or extractor capability, add a test in `packages/mcp/test/` and document it in `packages/mcp/README.md` and `apps/docs/guide/ai-agents.md` (+ `apps/docs/id/guide/ai-agents.md`).
+
 ## API rules
 
 - **Don't break apps.** Add props instead of renaming or removing them. If a rename is needed, keep the old prop working for one minor release, mark it `@deprecated` in its JSDoc, and say how to migrate in the changelog.
@@ -97,9 +129,9 @@ A maintainer checks that the change fits the design rules, the API is consistent
 
 Versions follow semver. Until 1.0, a breaking change bumps the minor (`0.3.0`), everything else the patch (`0.2.4`). All packages in `packages/` share one version.
 
-1. Rename `## Unreleased` in `CHANGELOG.md` to the new version and bump `version` in every `packages/*/package.json`.
+1. Rename `## Unreleased` in `CHANGELOG.md` to the new version and bump `version` in every `packages/*/package.json` (`tokens`, `vue`, `mcp`, `create-unuy-ui-app`).
 2. If starters need the new version, raise `@unuy/vue` in `templates/*/package.json`.
-3. Push to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The Release workflow publishes to npm through Trusted Publishing.
+3. Push to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The Release workflow runs `@unuy/vue` and `@unuy/mcp` tests, rebuilds every package (regenerating the MCP catalog from the tagged source), and publishes `tokens`, `vue`, `create-unuy-ui-app`, and `mcp` to npm through Trusted Publishing. (For a brand-new package, do a one-time manual publish with `scripts/first-publish.sh` and add `.github/workflows/release.yml` as its Trusted Publisher on npmjs.com.)
 
 ## Code of conduct
 

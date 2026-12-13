@@ -2,6 +2,7 @@
 
 This project uses **UNUY UI** (`@unuy/vue`): shadcn-vue + reka-ui tuned to the UNU design system.
 Docs: https://iiibnuadam.github.io/unuy-ui · Agent skill with the full API: `npx skills add iiibnuadam/unuy-ui`
+Exact component APIs + code validation via MCP: `npx -y @unuy/mcp@latest init --client kimi` (or `claude` / `cursor` / `vscode`), or `npx -y @unuy/mcp@latest check <file.vue>`.
 
 ## Stack
 Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `@lucide/vue` icons · TypeScript strict.

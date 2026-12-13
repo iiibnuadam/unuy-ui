@@ -1,6 +1,9 @@
 # For AI agents
 
-UNUY UI is designed so AI agents produce consistent UI without line-by-line supervision. The way in is the **`unuy-ui` skill**: one `SKILL.md` folder (the open [Agent Skills](https://agentskills.io) format), so it installs into Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode and any other agent that supports skills.
+UNUY UI is designed so AI agents produce consistent UI without line-by-line supervision. There are two complementary pieces:
+
+1. The **`unuy-ui` skill**: one `SKILL.md` folder (the open [Agent Skills](https://agentskills.io) format), so it installs into Claude Code, Codex, Antigravity, Kimi Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode and any other agent that supports skills. It teaches the workflow: which starter to pick, which component to reach for, and the design rules.
+2. The **`@unuy/mcp` server** ([Model Context Protocol](https://modelcontextprotocol.io)): gives the agent the **exact, source-extracted API** of every component (props, literal variant values, defaults, `v-model` arguments, emits, slots, exported types, composables) and a `validate_code` tool that checks generated `.vue` files against those contracts and the UNUY design rules. Use both together for the most precise output.
 
 ## 1. Install the `unuy-ui` skill
 
@@ -121,11 +124,106 @@ Claude on the web / desktop (claude.ai): zip the `unuy-ui` folder and upload it 
 
 Then just ask, for example: *"Build a campus news portal with UNUY UI"* or *"Add a Lecturers module like the Students module"*. Skill contents: [`skills/unuy-ui`](https://github.com/iiibnuadam/unuy-ui/tree/main/skills/unuy-ui).
 
-## 2. Put `AGENTS.md` at the project root
+## 2. Connect the `@unuy/mcp` server
+
+The skill tells the agent **how to work**; `@unuy/mcp` gives it the **exact component contracts** extracted from `@unuy/vue` source (props, literal variant values, defaults, `v-model` arguments, emits, slots, exported types, composables) and checks its output with `validate_code`.
+
+### Install & verify
+
+Run in your project root to add `unuy-ui` to Kimi Code CLI (`.kimi-code/mcp.json`), Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`), and VS Code (`.vscode/mcp.json`):
+
+```bash
+npx -y @unuy/mcp@latest init                 # all supported clients
+npx -y @unuy/mcp@latest init --client kimi   # just one: kimi | claude | cursor | vscode
+npx -y @unuy/mcp@latest init --global        # user-level config (every project)
+```
+
+Or add it manually to `.kimi-code/mcp.json` (project) / `~/.kimi-code/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "unuy-ui": {
+      "command": "npx",
+      "args": ["-y", "@unuy/mcp@latest"]
+    }
+  }
+}
+```
+
+Then:
+
+1. **Start a new agent session.** Editing `mcp.json` only applies to new sessions. In Kimi Code CLI, approve **Trust and continue** when prompted for a project-level server, then run `/mcp` to confirm `unuy-ui` is connected.
+2. **Test it with one prompt:**
+
+   ```text
+   Use the unuy-ui MCP: find the right component for a server-paginated student table
+   with frozen columns, then show its exact v-model arguments and required props.
+   ```
+
+   The agent calls `search_components` → `get_component_api({ name: "data-table" })` and answers with `manual`, `v-model:page`, `:total`, `:columns`, `pin`, etc. — no guessed prop names.
+
+::: tip Tools load on demand in Kimi Code CLI
+By default Kimi Code loads MCP tool schemas on demand through `select_tools`. If you want all 8 UNUY tools visible in the top-level tool list from the first message, add `"deferred": false` to the `unuy-ui` entry in `mcp.json`.
+:::
+
+### Workflow the agent follows
+
+With the skill + MCP installed, every UI task follows the same loop:
+
+1. **Discover** — `search_components({ query })` finds existing components, blocks, and composables ("Reach for these" table included). Nothing is rebuilt from scratch.
+2. **Read the contract** — `get_component_api({ name })` (or `{ name: "select", component: "SelectItem" }` for multi-part components) returns exact props, required fields, allowed literal values, defaults, `v-model` directives, emits, slots, exported TypeScript types, and composables.
+3. **Start from a real example** — `get_component_examples({ name })` for component snippets, `get_page_template({ name: "crud" })` for full pages, `get_starter_guide({ template: "nuxt-starter" })` and `get_guide({ topic: "recipes" })` for project conventions.
+4. **Write & validate** — after writing each `.vue` file, the agent calls `validate_code({ code, filename })` and fixes every `error` before finishing. Warnings (raw Tailwind colors, native `<select>`, gradients) are cleaned up too.
+5. **Verify the app** — run the project's build/typecheck (`pnpm build`, `npx nuxi typecheck`) and check the page in light, dark, and narrow widths.
+
+| Tool | Purpose |
+|---|---|
+| `search_components` | Ranked search by name or use case (`"frozen columns pagination table"`, `"login"`, `"empty state"`) |
+| `get_component_api` | Source-extracted props, variants, defaults, `v-model`, emits, slots, types, composables |
+| `get_component_examples` | Working Vue/Nuxt code examples from these docs |
+| `get_page_template` | Full `.vue` pages: `crud`, `dashboard`, `table`, `detail`, `login`, `landing`, `campus`, `settings`, `profile`, `schedule`, `editor`, … |
+| `get_design_tokens` | Colors (light/dark), Tailwind utilities, radius scale, fonts from `@unuy/tokens` |
+| `get_guide` | `design-rules`, `recipes`, `theming`, `starters`, `installation`, `migration`, `convert-from-react`, `seo-audit` |
+| `get_starter_guide` | `AGENTS.md` of `nuxt-starter`, `vue-starter`, `nuxt-landing`, `nuxt-cms` |
+| `validate_code` | AST check of component tags, props, variant values, required props, `v-model`, emits, a11y, imports, and design tokens |
+
+### Prompts built into the MCP
+
+The server also exposes three reusable prompts in your client's prompt menu:
+
+- **`build-page`** (`page`, optional `framework`, `template`) — plans and builds a page using the starter conventions and closest page template.
+- **`build-crud`** (`entity`, `fields`, optional `server_side`) — generates a SIAKAD-style CRUD: `PageHeader` + `TableToolbar`/`SearchInput` + `DataTable` + `RowActions` + `DynamicForm` dialog + `useConfirm` delete.
+- **`migrate-to-unuy`** (`source_code`, optional `source_stack`) — converts an old `unu-design-system`, copied shadcn-vue, or React/Tailwind component to UNUY UI.
+
+### Validate without MCP (CLI or CI)
+
+Every check in `validate_code` also runs from the terminal — useful in CI or before handing off work:
+
+```bash
+npx -y @unuy/mcp@latest check app/pages/dashboard/students.vue
+npx -y @unuy/mcp@latest check src/pages/Home.vue --framework vue
+npx -y @unuy/mcp@latest check app/pages/dashboard/students.vue --json
+```
+
+The command exits with code `1` when there is an `error`-severity issue (unknown component, invalid variant, missing required prop, hex color, legacy/React import, missing `aria-label` on an icon button). Warnings alone exit with `0`.
+
+### Keeping versions in sync
+
+- **In your app:** keep `@unuy/vue` and `@unuy/mcp` on the same version (e.g. both `^0.2.5`). The catalog is generated from `@unuy/vue` source on every release. If your installed `@unuy/vue` differs from the MCP's version, every tool response includes a `versionNote` reminding you to upgrade.
+- **Working on the `unuy-ui` repo itself:** run `pnpm dev:mcp` (or `pnpm --filter @unuy/mcp dev`). It watches components, blocks, tokens, docs examples, page templates, starters, and the skill, and regenerates `catalog.json` automatically whenever you save. To make your AI client read live source instead of the bundled JSON, use `"args": ["-y", "@unuy/mcp", "serve", "--live", "--repo", "/path/to/unuy-ui"]`.
+
+### Troubleshooting
+
+- **`unuy-ui` does not appear in `/mcp`:** restart the session after editing `mcp.json`, check that the workspace is trusted (Kimi Code CLI blocks project MCP servers in untrusted folders), and verify the CLI runs with `npx -y @unuy/mcp@latest --version`.
+- **Tools are connected but the model does not call them:** mention "Use the unuy-ui MCP tools" in your prompt, or set `"deferred": false` on the server entry.
+- **Old `npx` cache:** use `@unuy/mcp@latest` in `args`, or run `npx clear-cache` / pin the exact version matching `@unuy/vue`.
+
+## 3. Put `AGENTS.md` at the project root
 
 The starters already ship it (plus a `CLAUDE.md` that points to it for Claude Code). For other projects, copy it from below. It covers how to use the components, a "reach for these before writing your own" table and the design rules.
 
-## 3. Prompts that work well
+## 4. Prompts that work well
 
 ```text
 Build a CRUD page "Study Programs" in app/pages/dashboard/study-programs.vue.

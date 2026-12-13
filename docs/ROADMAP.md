@@ -4,6 +4,7 @@
 - Paket npm `@unuy/tokens` + `@unuy/vue` (komponen, blocks, Nuxt module), Nuxt 4.
 - 70+ komponen shadcn-vue dengan aturan UNU + komponen komposit + blocks.
 - Starter Nuxt 4 & Vue + Vite, `AGENTS.md`, docs VitePress, `llms.txt`.
+- Skill `unuy-ui` + MCP server `@unuy/mcp` (API komponen hasil ekstraksi source, token, template halaman, dan `validate_code`).
 
 ## Sebelum rilis pertama
 - [ ] Buat organisasi npm `@unuy` (atau ganti scope) dan secret `NPM_TOKEN` di GitHub.

@@ -8,6 +8,8 @@
 |---|---|
 | `@unuy/vue` | Semua komponen (`Button`, `DataTable`, `DynamicForm`, …), blocks (`AppShell`, `LoginForm`, `HeroSection`, …), dan Nuxt module (`@unuy/vue/nuxt`) |
 | `@unuy/tokens` | Tema Tailwind CSS v4: warna, radius, dark mode. Tidak bergantung framework — nanti dipakai juga oleh versi React |
+| `@unuy/mcp` | Server MCP + CLI `unuy-mcp`: API komponen hasil ekstraksi source, token, template halaman, dan `validate_code` untuk AI agent ([Untuk AI agent](./ai-agents)) |
+| `create-unuy-ui-app` | Membuat project baru dari starter (`npx create-unuy-ui-app@latest`) |
 
 | Starter | Untuk |
 |---|---|

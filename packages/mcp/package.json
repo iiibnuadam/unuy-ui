@@ -1,0 +1,62 @@
+{
+  "name": "@unuy/mcp",
+  "version": "0.2.5",
+  "description": "UNUY UI MCP server — precise Vue 3 & Nuxt component APIs, design tokens, page templates, and code validation for AI agents.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "unuy-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vue",
+    "nuxt",
+    "shadcn-vue",
+    "unuy",
+    "design-system",
+    "ai"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iiibnuadam/unuy-ui.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "gen": "node scripts/build-data.mjs",
+    "build": "tsc -p tsconfig.json && node scripts/build-data.mjs",
+    "dev": "tsc -p tsconfig.json && node scripts/build-data.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && vitest run",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@vue/compiler-dom": "^3.5.47",
+    "@vue/compiler-sfc": "^3.5.47",
+    "typescript": "^5.9.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "vitest": "^5.1.2"
+  }
+}
