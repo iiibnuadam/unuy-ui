@@ -2,7 +2,7 @@
 // List page pattern: header + filter + search + server-side table + add/edit dialog + delete confirm.
 import type { ColumnDef } from '@unuy/vue/data-table'
 import type { RowAction } from '@unuy/vue/row-actions'
-import type { Student } from '../../../types/student.type'
+import type { Student } from '#layers/students/types/student.type'
 import { Eye, GraduationCap, Pencil, Plus, Trash2 } from '@lucide/vue'
 import { Badge } from '@unuy/vue/badge'
 import { RowActions } from '@unuy/vue/row-actions'

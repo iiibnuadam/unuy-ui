@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { LoginPayload } from '@unuy/vue/blocks/auth'
-import { useAuthStore } from '../stores/useAuthStore'
+import { useAuthStore } from '#layers/base/stores/useAuthStore'
 
 definePageMeta({ layout: 'auth', public: true })
 useSeoMeta({ title: 'Masuk', robots: 'noindex' })

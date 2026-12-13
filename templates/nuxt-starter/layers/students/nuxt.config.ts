@@ -1,3 +1,3 @@
-// Feature layer: everything about students in one folder (pages, components, data, mocks, tests).
-// Depends only on layers/base. To add a module, copy this folder and rename.
+// Feature layer: the logic of the students module (components, data, mocks, tests). Its pages are in
+// app/pages/dashboard/students. Depends only on layers/base. New module: copy this folder and the pages, rename.
 export default defineNuxtConfig({})

@@ -1,7 +1,7 @@
 import { globSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-// Base layer: what every feature needs (API client, auth, layouts, server-state cache, mock API).
+// Base layer: what every feature needs (API client, auth store + middleware, server-state cache, mock API).
 // Feature layers (layers/<feature>) may import from here; this layer never imports a feature.
 const layersDir = fileURLToPath(new URL('..', import.meta.url))
 

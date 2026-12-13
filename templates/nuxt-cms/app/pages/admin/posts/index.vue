@@ -2,7 +2,7 @@
 // Post list: status tabs + category filter + search + server-side table + delete confirm.
 import type { ColumnDef } from '@unuy/vue/data-table'
 import type { RowAction } from '@unuy/vue/row-actions'
-import type { Post, PostStatus } from '../../../types/post.type'
+import type { Post, PostStatus } from '#layers/posts/types/post.type'
 import { ExternalLink, Newspaper, Pencil, Plus, Trash2 } from '@lucide/vue'
 import { Badge } from '@unuy/vue/badge'
 import { RowActions } from '@unuy/vue/row-actions'
