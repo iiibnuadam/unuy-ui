@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
   <thead
     data-slot="table-header"
-    :class="cn('bg-muted [&_tr]:border-b', props.class)"
+    :class="cn('bg-[color-mix(in_oklch,var(--color-muted)_50%,var(--color-card))] [&_tr]:border-b', props.class)"
   >
     <slot />
   </thead>

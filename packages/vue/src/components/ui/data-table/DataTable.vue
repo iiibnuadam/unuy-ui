@@ -156,7 +156,7 @@ function pinClass(column: Column<TData, unknown>, head = false) {
   if (!side) return undefined
   return cn(
     "sticky",
-    head ? "bg-muted z-20" : "bg-card z-[1] group-hover/row:bg-muted group-data-[state=selected]/row:bg-muted",
+    head ? "bg-[color-mix(in_oklch,var(--color-muted)_50%,var(--color-card))] z-20" : "bg-card z-[1] group-hover/row:bg-muted group-data-[state=selected]/row:bg-muted",
     !head && props.striped && "group-even/row:bg-[color-mix(in_oklch,var(--color-muted)_40%,var(--color-card))]",
     side === "left" && column.getIsLastColumn("left") && "shadow-[6px_0_6px_-6px_rgb(0_0_0/0.15)]",
     side === "right" && column.getIsFirstColumn("right") && "shadow-[-6px_0_6px_-6px_rgb(0_0_0/0.15)]",
