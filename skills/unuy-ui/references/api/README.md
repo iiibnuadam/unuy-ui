@@ -13,7 +13,7 @@ Open only the file you need.
 | [components-navigation.md](components-navigation.md) | Navigation: sidebar, navigation-menu, menubar, breadcrumb, tabs, pagination, stepper, command, command-palette |
 | [components-layout.md](components-layout.md) | Layout: page-header, header-detail, accordion, collapsible, resizable, scroll-area, separator, aspect-ratio, device |
 | [components-chat.md](components-chat.md) | Chat: bubble, message, message-scroller, chat-widget |
-| [blocks.md](blocks.md) | Page-level blocks: app shell, auth, landing, campus, settings, editor, profile, notifications, schedule, onboarding, error page |
+| [blocks.md](blocks.md) | Page-level blocks: app shell, auth (incl. module/role picker), table, landing, campus, settings, editor, profile, notifications, schedule, onboarding, error page |
 | [theming.md](theming.md) | Color tokens, radius, typography, dark mode, overrides, design rules |
 | [templates.md](templates.md) | Full page templates (CRUD, detail, dashboard, login, landing) and starter folder layouts |
 | [migration.md](migration.md) | Migrate from the old unu-design-system Nuxt layer (API changes table); convert React / vibe-coded projects (syntax map, component map, checklist) |
