@@ -52,9 +52,13 @@ export default {
   },
   'message-scroller': {
     d: 'Area pesan yang otomatis menempel ke bawah saat pesan baru masuk, dengan tombol "ke pesan terbaru". Dipakai oleh [`ChatWidget`](./chat-widget).',
-    live: false,
+    s: `const messages = Array.from({ length: 14 }, (_, i) => ({
+  id: i,
+  mine: i % 3 === 1,
+  text: i % 3 === 1 ? 'Baik, terima kasih infonya.' : \`Pesan ke-\${i + 1}: jadwal bimbingan dipindah ke Kamis pukul 13.00.\`,
+}))`,
     demo: `<UiMessageScrollerProvider>
-  <UiMessageScroller class="h-96">
+  <UiMessageScroller class="h-80 w-full max-w-md rounded-lg border">
     <UiMessageScrollerViewport>
       <UiMessageScrollerContent>
         <UiMessageScrollerItem v-for="m in messages" :key="m.id">
@@ -153,12 +157,13 @@ const page = ref(2)`,
   },
   'questionnaire': {
     d: 'Kuesioner bertahap (satu pertanyaan per langkah) dengan validasi, pilihan, dan navigasi. Cocok untuk survei kepuasan atau EDOM.',
-    live: false,
-    s: `const items = [
+    s: `import { toast } from '@unuy/vue'
+const onSubmit = () => toast.success('Terima kasih, jawaban terkirim')
+const items = [
   { name: 'puas', required: true },
   { name: 'saran' },
 ]`,
-    demo: `<UiQuestionnaire :items="items" @submit="onSubmit">
+    demo: `<UiQuestionnaire :items="items" class="w-full max-w-lg" @submit="onSubmit">
   <UiQuestionnaireProgress />
   <UiQuestionnaireItem name="puas" required>
     <UiQuestionnaireTitle>Seberapa puas dengan layanan akademik?</UiQuestionnaireTitle>
@@ -178,7 +183,8 @@ const page = ref(2)`,
     <UiQuestionnaireNext>Lanjut</UiQuestionnaireNext>
     <UiQuestionnaireSubmit>Kirim</UiQuestionnaireSubmit>
   </UiQuestionnaireActions>
-</UiQuestionnaire>`,
+</UiQuestionnaire>
+<UiToaster rich-colors />`,
     note: 'Untuk form biasa (semua field sekaligus) pakai [`DynamicForm`](./dynamic-form).',
   },
   'radio-group': {
@@ -252,10 +258,10 @@ const page = ref(2)`,
   },
   'sidebar': {
     d: 'Primitif sidebar (collapsible, mobile sheet, rail). Untuk layout aplikasi lengkap pakai block [`AppShell`](/blocks/app-shell) yang sudah menyusunnya.',
-    live: false,
     s: `import { Home, Users } from '@lucide/vue'`,
-    demo: `<UiSidebarProvider>
-  <UiSidebar collapsible="icon">
+    note: 'Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.',
+    demo: `<UiSidebarProvider class="min-h-0 h-80 overflow-hidden rounded-lg border">
+  <UiSidebar collapsible="none" class="border-r">
     <UiSidebarHeader>SIAKAD</UiSidebarHeader>
     <UiSidebarContent>
       <UiSidebarGroup>
@@ -266,11 +272,10 @@ const page = ref(2)`,
         </UiSidebarMenu>
       </UiSidebarGroup>
     </UiSidebarContent>
-    <UiSidebarRail />
   </UiSidebar>
   <UiSidebarInset>
     <header class="flex h-14 items-center border-b px-4"><UiSidebarTrigger /></header>
-    <main class="p-4"><slot /></main>
+    <main class="text-muted-foreground p-4 text-sm">Konten halaman</main>
   </UiSidebarInset>
 </UiSidebarProvider>`,
   },

@@ -14,4 +14,4 @@ pnpm add @unuy/vue @lucide/vue
 - **Nuxt:** `modules: ['@unuy/vue/nuxt']` → `<UiButton>`, `<UiDataTable>`, `<UiAppShell>` auto-imported.
 - **Vue:** `import { Button } from '@unuy/vue/button'`, `import { AppShell } from '@unuy/vue/blocks/app-shell'`.
 
-Docs, templates and `llms.txt`: https://iiibnuadam.github.io/unuy-ui
+Docs and templates: https://iiibnuadam.github.io/unuy-ui · AI agent skill: `npx skills add iiibnuadam/unuy-ui`

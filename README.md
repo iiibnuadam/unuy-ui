@@ -2,7 +2,7 @@
 
 UI framework untuk aplikasi Universitas Nahdlatul Ulama Yogyakarta — **Vue 3 & Nuxt 4**, berbasis [shadcn-vue](https://www.shadcn-vue.com) + [reka-ui](https://reka-ui.com) yang disesuaikan dengan design system UNU. Dibuat supaya enak dipakai developer **dan** AI agent.
 
-📚 Docs: https://iiibnuadam.github.io/unuy-ui · 🤖 `llms-full.txt`: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+📚 Docs: https://iiibnuadam.github.io/unuy-ui · 🤖 Skill AI agent: `npx skills add iiibnuadam/unuy-ui`
 
 ## Pakai
 
@@ -42,7 +42,7 @@ packages/
   vue/      @unuy/vue    — komponen, blocks, Nuxt module
   create-unuy-ui-app/  CLI: npx create-unuy-ui-app@latest
 apps/
-  docs/     situs docs (VitePress) + templates + llms.txt
+  docs/     situs docs (VitePress) + templates
 templates/
   nuxt-starter/  boilerplate admin Nuxt 4 (contoh Data Mahasiswa)
   vue-starter/   boilerplate admin Vue 3 + Vite

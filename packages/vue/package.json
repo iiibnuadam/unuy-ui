@@ -23,8 +23,7 @@
   ],
   "files": [
     "dist",
-    "style.css",
-    "llms.txt"
+    "style.css"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",

@@ -4,9 +4,17 @@
 
 Area pesan yang otomatis menempel ke bawah saat pesan baru masuk, dengan tombol "ke pesan terbaru". Dipakai oleh [`ChatWidget`](./chat-widget).
 
-```vue
+<script setup>
+const messages = Array.from({ length: 14 }, (_, i) => ({
+  id: i,
+  mine: i % 3 === 1,
+  text: i % 3 === 1 ? 'Baik, terima kasih infonya.' : `Pesan ke-${i + 1}: jadwal bimbingan dipindah ke Kamis pukul 13.00.`,
+}))
+</script>
+
+<Demo>
 <UiMessageScrollerProvider>
-  <UiMessageScroller class="h-96">
+  <UiMessageScroller class="h-80 w-full max-w-md rounded-lg border">
     <UiMessageScrollerViewport>
       <UiMessageScrollerContent>
         <UiMessageScrollerItem v-for="m in messages" :key="m.id">
@@ -19,6 +27,33 @@ Area pesan yang otomatis menempel ke bawah saat pesan baru masuk, dengan tombol 
     <UiMessageScrollerButton />
   </UiMessageScroller>
 </UiMessageScrollerProvider>
+</Demo>
+
+```vue
+<script setup lang="ts">
+const messages = Array.from({ length: 14 }, (_, i) => ({
+  id: i,
+  mine: i % 3 === 1,
+  text: i % 3 === 1 ? 'Baik, terima kasih infonya.' : `Pesan ke-${i + 1}: jadwal bimbingan dipindah ke Kamis pukul 13.00.`,
+}))
+</script>
+
+<template>
+<UiMessageScrollerProvider>
+  <UiMessageScroller class="h-80 w-full max-w-md rounded-lg border">
+    <UiMessageScrollerViewport>
+      <UiMessageScrollerContent>
+        <UiMessageScrollerItem v-for="m in messages" :key="m.id">
+          <UiMessage :align="m.mine ? 'end' : 'start'">
+            <UiMessageContent><UiBubble><UiBubbleContent>{{ m.text }}</UiBubbleContent></UiBubble></UiMessageContent>
+          </UiMessage>
+        </UiMessageScrollerItem>
+      </UiMessageScrollerContent>
+    </UiMessageScrollerViewport>
+    <UiMessageScrollerButton />
+  </UiMessageScroller>
+</UiMessageScrollerProvider>
+</template>
 ```
 
 ## Import

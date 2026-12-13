@@ -18,6 +18,8 @@
     "@tiptap/pm": "^3.35.2",
     "@tiptap/starter-kit": "^3.35.2",
     "@tiptap/vue-3": "^3.35.2",
+    "@unovis/ts": "^1.8.1",
+    "@unovis/vue": "^1.8.1",
     "@vee-validate/zod": "^4.15.1",
     "@vitejs/plugin-vue": "^6.0.1",
     "storybook": "^11.0.5",

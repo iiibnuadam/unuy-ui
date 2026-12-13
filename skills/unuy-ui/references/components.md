@@ -49,4 +49,4 @@
 | 403 / 404 / 500 | `ErrorPage :code` |
 
 
-Full props and examples: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+Full props and examples: the `unuy-ui` skill (`npx skills add iiibnuadam/unuy-ui`, files in `references/api/`) or https://iiibnuadam.github.io/unuy-ui

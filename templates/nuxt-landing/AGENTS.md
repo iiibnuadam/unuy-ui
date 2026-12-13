@@ -1,7 +1,7 @@
 # UNUY UI — rules for AI agents
 
 This project uses **UNUY UI** (`@unuy/vue`): shadcn-vue + reka-ui tuned to the UNU design system.
-Docs: https://iiibnuadam.github.io/unuy-ui · Machine-readable: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+Docs: https://iiibnuadam.github.io/unuy-ui · Agent skill with the full API: `npx skills add iiibnuadam/unuy-ui`
 
 ## Stack
 Vue 3 (`<script setup lang="ts">`, Composition API only) · Tailwind CSS v4 · `@lucide/vue` icons · TypeScript strict.

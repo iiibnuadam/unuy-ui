@@ -4,16 +4,17 @@
 
 Kuesioner bertahap (satu pertanyaan per langkah) dengan validasi, pilihan, dan navigasi. Cocok untuk survei kepuasan atau EDOM.
 
-```vue
-<script setup lang="ts">
+<script setup>
+import { toast } from '@unuy/vue'
+const onSubmit = () => toast.success('Terima kasih, jawaban terkirim')
 const items = [
   { name: 'puas', required: true },
   { name: 'saran' },
 ]
 </script>
 
-<template>
-<UiQuestionnaire :items="items" @submit="onSubmit">
+<Demo>
+<UiQuestionnaire :items="items" class="w-full max-w-lg" @submit="onSubmit">
   <UiQuestionnaireProgress />
   <UiQuestionnaireItem name="puas" required>
     <UiQuestionnaireTitle>Seberapa puas dengan layanan akademik?</UiQuestionnaireTitle>
@@ -34,6 +35,42 @@ const items = [
     <UiQuestionnaireSubmit>Kirim</UiQuestionnaireSubmit>
   </UiQuestionnaireActions>
 </UiQuestionnaire>
+<UiToaster rich-colors />
+</Demo>
+
+```vue
+<script setup lang="ts">
+import { toast } from '@unuy/vue'
+const onSubmit = () => toast.success('Terima kasih, jawaban terkirim')
+const items = [
+  { name: 'puas', required: true },
+  { name: 'saran' },
+]
+</script>
+
+<template>
+<UiQuestionnaire :items="items" class="w-full max-w-lg" @submit="onSubmit">
+  <UiQuestionnaireProgress />
+  <UiQuestionnaireItem name="puas" required>
+    <UiQuestionnaireTitle>Seberapa puas dengan layanan akademik?</UiQuestionnaireTitle>
+    <UiQuestionnaireChoices>
+      <UiQuestionnaireChoice value="1">Kurang</UiQuestionnaireChoice>
+      <UiQuestionnaireChoice value="2">Cukup</UiQuestionnaireChoice>
+      <UiQuestionnaireChoice value="3">Puas</UiQuestionnaireChoice>
+    </UiQuestionnaireChoices>
+    <UiQuestionnaireError />
+  </UiQuestionnaireItem>
+  <UiQuestionnaireItem name="saran">
+    <UiQuestionnaireTitle>Saran perbaikan</UiQuestionnaireTitle>
+    <UiQuestionnaireInput placeholder="Tulis saran..." />
+  </UiQuestionnaireItem>
+  <UiQuestionnaireActions>
+    <UiQuestionnairePrevious>Kembali</UiQuestionnairePrevious>
+    <UiQuestionnaireNext>Lanjut</UiQuestionnaireNext>
+    <UiQuestionnaireSubmit>Kirim</UiQuestionnaireSubmit>
+  </UiQuestionnaireActions>
+</UiQuestionnaire>
+<UiToaster rich-colors />
 </template>
 ```
 

@@ -46,13 +46,13 @@ function elementEnd(tpl, start, tag) {
 
 /**
  * The first <UiX> element in `tpl` with v-bind="args" on its opening tag, kept inside its
- * outermost Ui* ancestor (Tooltip needs TooltipProvider, ResizablePanel needs its group…).
+ * outermost component ancestor (Tooltip needs TooltipProvider, FormItem needs FormField…).
  */
 export function playgroundElement(tpl, tag) {
   const start = tpl.search(new RegExp(`<${tag}(?=[\\s/>])`))
   if (start < 0) return null
   let from = start, to = elementEnd(tpl, start, tag)
-  for (const m of tpl.slice(0, start).matchAll(/<(Ui\w+)(?=[\s/>])/g)) {
+  for (const m of tpl.slice(0, start).matchAll(/<([A-Z]\w*)(?=[\s/>])/g)) {
     const end = elementEnd(tpl, m.index, m[1])
     if (end > start) { from = m.index; to = end; break }
   }

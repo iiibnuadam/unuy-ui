@@ -5,6 +5,8 @@ import './style.css'
 
 // Same tag names as the Nuxt module and the docs: <UiButton>, <UiDataTable>, …
 setup((app) => {
+  // Docs examples use VitePress's <ClientOnly>; Storybook renders client-side anyway.
+  app.component('ClientOnly', { setup: (_, { slots }) => () => slots.default?.() })
   for (const [name, value] of Object.entries(UI)) {
     if (/^[A-Z]/.test(name) && value && typeof value === 'object' && ('setup' in value || 'render' in value || '__name' in value))
       app.component(`Ui${name}`, value as never)

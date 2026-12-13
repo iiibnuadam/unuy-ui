@@ -30,5 +30,5 @@ pnpm --filter @unuy/vue typecheck
 pnpm --filter @unuy/vue test
 pnpm --filter @unuy/vue build
 pnpm --filter unu-nuxt-starter build && pnpm --filter unu-vue-starter build
-pnpm --filter docs build   # also builds Storybook into apps/docs/public/storybook
+pnpm --filter docs build   # also builds Storybook and regenerates skills/unuy-ui/references/api (commit it)
 ```

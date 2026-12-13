@@ -21,6 +21,7 @@ export default {
       { find: /^@unuy\/vue\/blocks\/(.*)$/, replacement: `${src}/components/blocks/$1/index.ts` },
       { find: /^@unuy\/vue\/(.*)$/, replacement: `${src}/components/ui/$1/index.ts` },
       { find: /^@\//, replacement: `${src}/` },
+      { find: /^@docs\//, replacement: r('../../docs/') },
     ]
     return config
   },

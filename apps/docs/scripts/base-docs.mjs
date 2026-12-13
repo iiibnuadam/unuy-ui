@@ -141,18 +141,19 @@ export default {
   },
   'chart': {
     d: 'Wadah grafik (unovis) yang membaca warna dari token `--chart-1` … `--chart-5`. Butuh peer `@unovis/ts` dan `@unovis/vue`.',
-    live: false,
     s: `import { VisAxis, VisGroupedBar, VisXYContainer } from '@unovis/vue'
-const data = [{ bulan: 'Jan', daftar: 120 }, { bulan: 'Feb', daftar: 210 }, { bulan: 'Mar', daftar: 340 }]
+const data = [{ bulan: 'Jan', daftar: 120 }, { bulan: 'Feb', daftar: 210 }, { bulan: 'Mar', daftar: 340 }, { bulan: 'Apr', daftar: 290 }, { bulan: 'Mei', daftar: 410 }]
 const config = { daftar: { label: 'Pendaftar', color: 'var(--chart-1)' } }`,
-    demo: `<UiChartContainer :config="config" class="h-64">
+    demo: `<ClientOnly>
+<UiChartContainer :config="config" class="h-64 w-full max-w-xl">
   <VisXYContainer :data="data">
     <VisGroupedBar :x="(_, i) => i" :y="d => d.daftar" color="var(--chart-1)" :rounded-corners="4" />
     <VisAxis type="x" :tick-format="i => data[i]?.bulan" />
     <VisAxis type="y" />
   </VisXYContainer>
-</UiChartContainer>`,
-    note: '```sh\npnpm add @unovis/ts @unovis/vue\n```',
+</UiChartContainer>
+</ClientOnly>`,
+    note: 'Di Nuxt/SSR bungkus grafik dengan `<ClientOnly>` (unovis butuh `window`).\n\n```sh\npnpm add @unovis/ts @unovis/vue\n```',
   },
   'checkbox': {
     d: 'Kotak centang. Dalam form, bungkus dengan `Field` atau `FormItem`.',
@@ -333,13 +334,13 @@ const options = ['Informatika', 'Sistem Informasi', 'Akuntansi', 'Manajemen', 'F
   },
   'form': {
     d: 'Integrasi vee-validate + zod: `FormField` dari vee-validate, sisanya komponen ini. Untuk form berbasis konfigurasi pakai [`DynamicForm`](./dynamic-form).',
-    live: false,
     s: `import { toTypedSchema } from '@vee-validate/zod'
+import { toast } from '@unuy/vue'
 import { useForm, Field as FormField } from 'vee-validate'
 import { z } from 'zod'
 const { handleSubmit } = useForm({ validationSchema: toTypedSchema(z.object({ nim: z.string().min(8, 'NIM minimal 8 digit') })) })
-const onSubmit = handleSubmit(values => console.log(values))`,
-    demo: `<form class="space-y-4" @submit="onSubmit">
+const onSubmit = handleSubmit(values => toast.success('NIM ' + values.nim + ' tersimpan'))`,
+    demo: `<form class="w-full max-w-sm space-y-4" @submit="onSubmit">
   <FormField v-slot="{ componentField }" name="nim">
     <UiFormItem>
       <UiFormLabel>NIM</UiFormLabel>
@@ -349,7 +350,8 @@ const onSubmit = handleSubmit(values => console.log(values))`,
     </UiFormItem>
   </FormField>
   <UiButton type="submit">Simpan</UiButton>
-</form>`,
+</form>
+<UiToaster rich-colors />`,
     note: '```sh\npnpm add vee-validate @vee-validate/zod zod@3\n```',
   },
   'hover-card': {

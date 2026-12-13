@@ -21,7 +21,8 @@ const demoCode: Plugin = {
       const file = existsSync(preview) && readFileSync(preview, 'utf8').match(/from '\.\.\/(examples\/[A-Z]\w*\.vue)'/)?.[1]
       if (!file) return all
       const fence = '`'.repeat(4)
-      return `<Demo${a}src="${src}"${b}>\n<template #code>\n\n${fence}vue [${file.split('/').pop()}]\n${readFileSync(new URL(file, docs), 'utf8').trim()}\n${fence}\n\n</template>\n</Demo>`
+      const story = m[1] === 'blocks' ? ` story="blocks-${m[2]}--${src.split('/').pop()}"` : ''
+      return `<Demo${a}src="${src}"${b}${story}>\n<template #code>\n\n${fence}vue [${file.split('/').pop()}]\n${readFileSync(new URL(file, docs), 'utf8').trim()}\n${fence}\n\n</template>\n</Demo>`
     })
   },
 }
@@ -54,7 +55,7 @@ export default defineConfig({
       { text: 'Blocks', link: '/blocks/app-shell' },
       { text: 'Templates', link: '/templates/' },
       { text: 'Storybook', link: `${base}storybook/index.html`, target: '_blank' },
-      { text: 'llms.txt', link: `${base}llms.txt`, target: '_blank' },
+      { text: 'Skill AI', link: '/guide/ai-agents' },
     ],
     sidebar: {
       '/guide/': [

@@ -5,7 +5,7 @@ description: Build Vue 3 / Nuxt apps with UNUY UI (@unuy/vue), the UNU Yogyakart
 
 # UNUY UI
 
-UNUY UI = shadcn-vue + reka-ui tuned to the UNU design system, published as `@unuy/vue` (components) and `@unuy/tokens` (theme). Docs: https://iiibnuadam.github.io/unuy-ui · everything in one file: https://iiibnuadam.github.io/unuy-ui/llms-full.txt
+UNUY UI = shadcn-vue + reka-ui tuned to the UNU design system, published as `@unuy/vue` (components) and `@unuy/tokens` (theme). Docs: https://iiibnuadam.github.io/unuy-ui · Storybook (live props): https://iiibnuadam.github.io/unuy-ui/storybook/
 
 ## 1. New project: pick a starter
 
@@ -36,9 +36,9 @@ Each starter is a working example app with its own `AGENTS.md`. **Read that file
 
 ## 3. Before writing any UI
 
-1. Look up the component in [references/components.md](references/components.md). If one exists, use it. Never copy component source into the app or rebuild one (no hand-made tables, modals, toasts, date pickers, sidebars).
+1. Look up the component in [references/components.md](references/components.md) (which one to use). For its full props, slots and examples open the matching file in [references/api/](references/api/README.md). If one exists, use it. Never copy component source into the app or rebuild one (no hand-made tables, modals, toasts, date pickers, sidebars).
 2. Follow [references/design-rules.md](references/design-rules.md): tokens only (`bg-primary`, `text-muted-foreground`), no hex colors, Indonesian copy, loading / error / empty states on every async view.
-3. For a whole page, start from a recipe in [references/recipes.md](references/recipes.md) or a template at https://iiibnuadam.github.io/unuy-ui/templates/.
+3. For a whole page, start from a recipe in [references/recipes.md](references/recipes.md) or a template in [references/api/templates.md](references/api/templates.md). Colors, radius, dark mode: [references/api/theming.md](references/api/theming.md).
 
 ## 4. Finish
 
