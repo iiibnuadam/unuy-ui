@@ -3,7 +3,8 @@ import type { HTMLAttributes } from "vue"
 import { Bold, Heading2, Italic, Link, List, ListOrdered, Quote, Redo, Strikethrough, Undo } from "@lucide/vue"
 import Placeholder from "@tiptap/extension-placeholder"
 import StarterKit from "@tiptap/starter-kit"
-import { EditorContent, useEditor } from "@tiptap/vue-3"
+// Namespace import: DynamicForm lazy-loads this file, and named imports break the build of apps without TipTap installed.
+import * as TiptapVue from "@tiptap/vue-3"
 import { cn } from "cn"
 import { watch } from "vue"
 import { Toggle } from "@/components/ui/toggle"
@@ -17,7 +18,7 @@ const props = withDefaults(defineProps<{
 /** HTML string. */
 const model = defineModel<string>({ default: "" })
 
-const editor = useEditor({
+const editor = TiptapVue.useEditor({
   content: model.value,
   editable: !props.disabled,
   extensions: [StarterKit, Placeholder.configure({ placeholder: props.placeholder })],
@@ -56,6 +57,6 @@ function setLink() {
       <Toggle size="sm" aria-label="Urungkan" :model-value="false" @update:model-value="editor.chain().focus().undo().run()"><Undo /></Toggle>
       <Toggle size="sm" aria-label="Ulangi" :model-value="false" @update:model-value="editor.chain().focus().redo().run()"><Redo /></Toggle>
     </div>
-    <EditorContent :editor="editor" class="text-sm [&_.is-editor-empty:first-child::before]:text-muted-foreground [&_.is-editor-empty:first-child::before]:pointer-events-none [&_.is-editor-empty:first-child::before]:float-left [&_.is-editor-empty:first-child::before]:h-0 [&_.is-editor-empty:first-child::before]:content-[attr(data-placeholder)] [&_h2]:text-lg [&_h2]:font-semibold [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:pl-3 [&_a]:text-primary [&_a]:underline" />
+    <TiptapVue.EditorContent :editor="editor" class="text-sm [&_.is-editor-empty:first-child::before]:text-muted-foreground [&_.is-editor-empty:first-child::before]:pointer-events-none [&_.is-editor-empty:first-child::before]:float-left [&_.is-editor-empty:first-child::before]:h-0 [&_.is-editor-empty:first-child::before]:content-[attr(data-placeholder)] [&_h2]:text-lg [&_h2]:font-semibold [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_blockquote]:border-l-2 [&_blockquote]:pl-3 [&_a]:text-primary [&_a]:underline" />
   </div>
 </template>
