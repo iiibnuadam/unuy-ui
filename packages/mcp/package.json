@@ -1,6 +1,6 @@
 {
   "name": "@unuy/mcp",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "UNUY UI MCP server — precise Vue 3 & Nuxt component APIs, design tokens, page templates, and code validation for AI agents.",
   "type": "module",
   "license": "MIT",

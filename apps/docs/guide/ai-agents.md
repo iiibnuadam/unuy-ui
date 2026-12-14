@@ -210,7 +210,7 @@ The command exits with code `1` when there is an `error`-severity issue (unknown
 
 ### Keeping versions in sync
 
-- **In your app:** keep `@unuy/vue` and `@unuy/mcp` on the same version (e.g. both `^0.2.5`). The catalog is generated from `@unuy/vue` source on every release. If your installed `@unuy/vue` differs from the MCP's version, every tool response includes a `versionNote` reminding you to upgrade.
+- **In your app:** keep `@unuy/vue` and `@unuy/mcp` on the same version (e.g. both `^0.2.6`). The catalog is generated from `@unuy/vue` source on every release. If your installed `@unuy/vue` differs from the MCP's version, every tool response includes a `versionNote` reminding you to upgrade.
 - **Working on the `unuy-ui` repo itself:** run `pnpm dev:mcp` (or `pnpm --filter @unuy/mcp dev`). It watches components, blocks, tokens, docs examples, page templates, starters, and the skill, and regenerates `catalog.json` automatically whenever you save. To make your AI client read live source instead of the bundled JSON, use `"args": ["-y", "@unuy/mcp", "serve", "--live", "--repo", "/path/to/unuy-ui"]`.
 
 ### Troubleshooting

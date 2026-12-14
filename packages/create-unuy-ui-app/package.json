@@ -1,6 +1,6 @@
 {
   "name": "create-unuy-ui-app",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Create a UNUY UI app: admin dashboard (Nuxt or Vue), landing page, or CMS.",
   "type": "module",
   "license": "MIT",

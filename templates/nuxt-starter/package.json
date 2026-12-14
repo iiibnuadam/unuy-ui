@@ -20,7 +20,7 @@
     "@tiptap/pm": "^3.35.0",
     "@tiptap/starter-kit": "^3.35.0",
     "@tiptap/vue-3": "^3.35.0",
-    "@unuy/vue": "^0.2.5",
+    "@unuy/vue": "^0.2.6",
     "@vee-validate/zod": "^4.15.0",
     "msw": "^3.0.10",
     "nuxt": "^4.2.0",
