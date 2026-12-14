@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Sidebar: menu items `rounded-lg` (was pill); the active item is a plain `bg-accent` (no outline) with a green icon. Sub-menus show a tree: a line under the parent icon and a dot per child, green on the active child, with the child text lined up with the parent text.
+- Sidebar: menu items `rounded-lg` (was pill); the active item (parent or child) is a plain `bg-accent` with green text, normal weight, no outline. Sub-menus show a tree: a line under the parent icon and a dot per child, green on the active child, with the child text lined up with the parent text.
 - `FieldSet` / `FieldLegend`: reset the browser fieldset border and padding themselves, so they look right without Tailwind preflight (e.g. inside VitePress). Storybook "Semua Varian" stacks wide components like `Field` instead of squeezing them into narrow columns.
 - `RangeCalendar` / `DateRangePicker`: one month name per calendar ("Mei 2026", "Juni 2026") instead of "Mei - Juni 2026", and grey days from the next or previous month are no longer highlighted as part of the range.
 - `Tabs` (`segment`): the list background is a little darker (`bg-foreground/6`) so it still shows on the grey content area.
