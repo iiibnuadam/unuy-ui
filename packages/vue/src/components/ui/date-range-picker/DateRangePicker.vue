@@ -60,10 +60,10 @@ const hasValue = computed(() => !!model.value.start)
           variant="outline"
           :disabled="disabled"
           :aria-invalid="invalid || undefined"
-          :class="cn('aria-invalid:border-destructive w-full justify-start font-normal', !hasValue && 'text-muted-foreground', clearable && hasValue && 'pe-10!')"
+          :class="cn('aria-invalid:border-destructive w-full min-w-0 justify-start font-normal', !hasValue && 'text-muted-foreground', clearable && hasValue && 'pe-10!')"
         >
           <CalendarIcon />
-          {{ label }}
+          <span class="truncate">{{ label }}</span>
         </Button>
       </PopoverTrigger>
       <button

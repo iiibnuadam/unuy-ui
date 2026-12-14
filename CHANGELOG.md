@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `DatePicker` / `DateRangePicker`: in a narrow field the date is cut off with "…" instead of spilling past the border.
+- `ComboboxInput`: the search box starts empty instead of showing the selected value. Pass `display-value` to bring that back (e.g. when the input itself is the field).
 - New `@unuy/mcp` package (`packages/mcp`): an MCP server (`npx -y @unuy/mcp`) that gives AI agents source-extracted component APIs (props, variant values, defaults, `v-model`, emits, slots, types, composables), design tokens, docs examples, full page templates, guides, and a `validate_code` tool that checks `.vue` files against UNUY UI contracts and design rules. Includes `unuy-mcp init` (writes config for Kimi Code CLI, Claude Code, Cursor, VS Code) and `unuy-mcp check <file.vue>`.
 - `@unuy/mcp` sync flow: `pnpm dev:mcp` watches components, blocks, tokens, docs, page templates, starters, and skill references and regenerates the catalog on save; `serve --live` / `--catalog` load live or custom catalogs; CI tests catalog freshness and the Release workflow publishes `@unuy/mcp` on every `v*` tag. Full usage guide in Docs → For AI agents.
 - Starters (`nuxt-starter`, `vue-starter`, `nuxt-cms`): breadcrumb uses the chevron separator (Dashboard › Halaman). Docs demos too.

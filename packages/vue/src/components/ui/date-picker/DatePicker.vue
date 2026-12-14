@@ -50,10 +50,10 @@ const label = computed(() => value.value
         variant="outline"
         :disabled="disabled"
         :aria-invalid="invalid || undefined"
-        :class="cn('aria-invalid:border-destructive w-full justify-start font-normal', !value && 'text-muted-foreground', props.class)"
+        :class="cn('aria-invalid:border-destructive w-full min-w-0 justify-start font-normal', !value && 'text-muted-foreground', props.class)"
       >
         <CalendarIcon />
-        {{ label }}
+        <span class="truncate">{{ label }}</span>
       </Button>
     </PopoverTrigger>
     <PopoverContent class="w-auto p-0" align="start">
