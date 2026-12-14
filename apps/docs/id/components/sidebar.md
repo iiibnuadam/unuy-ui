@@ -5,11 +5,11 @@
 Primitif sidebar (collapsible, mobile sheet, rail). Untuk layout aplikasi lengkap pakai block [`AppShell`](/id/blocks/app-shell) yang sudah menyusunnya.
 
 <script setup>
-import { Home, Users } from '@lucide/vue'
+import { ChevronDown, GraduationCap, Home, Settings } from '@lucide/vue'
 </script>
 
 <Demo>
-<UiSidebarProvider class="min-h-0 h-80 overflow-hidden rounded-lg border">
+<UiSidebarProvider class="min-h-0 h-[26rem] overflow-hidden rounded-lg border">
   <UiSidebar collapsible="none" class="border-r">
     <UiSidebarHeader>SIAKAD</UiSidebarHeader>
     <UiSidebarContent>
@@ -17,7 +17,16 @@ import { Home, Users } from '@lucide/vue'
         <UiSidebarGroupLabel>Menu</UiSidebarGroupLabel>
         <UiSidebarMenu>
           <UiSidebarMenuItem><UiSidebarMenuButton is-active><Home /> Dashboard</UiSidebarMenuButton></UiSidebarMenuItem>
-          <UiSidebarMenuItem><UiSidebarMenuButton><Users /> Mahasiswa</UiSidebarMenuButton></UiSidebarMenuItem>
+          <UiSidebarMenuItem>
+            <UiSidebarMenuButton><GraduationCap /> Akademik <ChevronDown class="ml-auto" /></UiSidebarMenuButton>
+            <UiSidebarMenuSub>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#" is-active><span>Mahasiswa</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Dosen</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Mata Kuliah</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Jadwal Kuliah</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+            </UiSidebarMenuSub>
+          </UiSidebarMenuItem>
+          <UiSidebarMenuItem><UiSidebarMenuButton><Settings /> Pengaturan</UiSidebarMenuButton></UiSidebarMenuItem>
         </UiSidebarMenu>
       </UiSidebarGroup>
     </UiSidebarContent>
@@ -31,11 +40,11 @@ import { Home, Users } from '@lucide/vue'
 
 ```vue
 <script setup lang="ts">
-import { Home, Users } from '@lucide/vue'
+import { ChevronDown, GraduationCap, Home, Settings } from '@lucide/vue'
 </script>
 
 <template>
-<UiSidebarProvider class="min-h-0 h-80 overflow-hidden rounded-lg border">
+<UiSidebarProvider class="min-h-0 h-[26rem] overflow-hidden rounded-lg border">
   <UiSidebar collapsible="none" class="border-r">
     <UiSidebarHeader>SIAKAD</UiSidebarHeader>
     <UiSidebarContent>
@@ -43,7 +52,16 @@ import { Home, Users } from '@lucide/vue'
         <UiSidebarGroupLabel>Menu</UiSidebarGroupLabel>
         <UiSidebarMenu>
           <UiSidebarMenuItem><UiSidebarMenuButton is-active><Home /> Dashboard</UiSidebarMenuButton></UiSidebarMenuItem>
-          <UiSidebarMenuItem><UiSidebarMenuButton><Users /> Mahasiswa</UiSidebarMenuButton></UiSidebarMenuItem>
+          <UiSidebarMenuItem>
+            <UiSidebarMenuButton><GraduationCap /> Akademik <ChevronDown class="ml-auto" /></UiSidebarMenuButton>
+            <UiSidebarMenuSub>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#" is-active><span>Mahasiswa</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Dosen</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Mata Kuliah</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Jadwal Kuliah</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+            </UiSidebarMenuSub>
+          </UiSidebarMenuItem>
+          <UiSidebarMenuItem><UiSidebarMenuButton><Settings /> Pengaturan</UiSidebarMenuButton></UiSidebarMenuItem>
         </UiSidebarMenu>
       </UiSidebarGroup>
     </UiSidebarContent>
@@ -56,14 +74,14 @@ import { Home, Users } from '@lucide/vue'
 </template>
 ```
 
-Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.
+Sub-menu (`UiSidebarMenuSub` > `UiSidebarMenuSubItem` > `UiSidebarMenuSubButton`) otomatis tampil sebagai tree: garis di bawah ikon induk dan titik per item, hijau di item aktif (`is-active`). Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.
 
 ## Import
 
 Nuxt: auto-import, cukup pakai tag `Ui*`. Vue:
 
 ```ts
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@unuy/vue/sidebar'
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarTrigger } from '@unuy/vue/sidebar'
 ```
 
 Komponen: `UiSidebar`, `UiSidebarContent`, `UiSidebarFooter`, `UiSidebarGroup`, `UiSidebarGroupAction`, `UiSidebarGroupContent`, `UiSidebarGroupLabel`, `UiSidebarHeader`, `UiSidebarInput`, `UiSidebarInset`, `UiSidebarMenu`, `UiSidebarMenuAction`, `UiSidebarMenuBadge`, `UiSidebarMenuButton`, `UiSidebarMenuItem`, `UiSidebarMenuSkeleton`, `UiSidebarMenuSub`, `UiSidebarMenuSubButton`, `UiSidebarMenuSubItem`, `UiSidebarProvider`, `UiSidebarRail`, `UiSidebarSeparator`, `UiSidebarTrigger` · composable: `useSidebar`
