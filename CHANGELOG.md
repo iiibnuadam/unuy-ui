@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `RangeCalendar` / `DateRangePicker`: one month name per calendar ("Mei 2026", "Juni 2026") instead of "Mei - Juni 2026", and grey days from the next or previous month are no longer highlighted as part of the range.
 - `Tabs` (`segment`): the list background is a little darker (`bg-foreground/6`) so it still shows on the grey content area.
 - `DatePicker` / `DateRangePicker`: in a narrow field the date is cut off with "…" instead of spilling past the border.
 - `ComboboxInput`: the search box starts empty instead of showing the selected value. Pass `display-value` to bring that back (e.g. when the input itself is the field).
