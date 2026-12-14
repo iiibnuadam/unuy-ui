@@ -12,7 +12,9 @@ const props = defineProps<{
     data-slot="sidebar-menu-sub"
     data-sidebar="menu-badge"
     :class="cn(
-      'border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-2.5 py-0.5',
+      'relative ml-3.5 flex min-w-0 flex-col gap-1 py-1 pl-3.5',
+      // Tree line: centre at 20px from the menu edge (button px-3 + half the 16px icon), under the parent icon. Dots in SidebarMenuSubItem sit on it.
+      'before:bg-sidebar-border before:absolute before:inset-y-0 before:left-[5px] before:w-0.5 before:rounded-full',
       'group-data-[collapsible=icon]:hidden',
       props.class,
     )"

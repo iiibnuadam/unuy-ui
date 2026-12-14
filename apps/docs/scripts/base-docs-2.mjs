@@ -259,9 +259,9 @@ const items = [
   },
   'sidebar': {
     d: 'Primitif sidebar (collapsible, mobile sheet, rail). Untuk layout aplikasi lengkap pakai block [`AppShell`](/blocks/app-shell) yang sudah menyusunnya.',
-    s: `import { Home, Users } from '@lucide/vue'`,
-    note: 'Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.',
-    demo: `<UiSidebarProvider class="min-h-0 h-80 overflow-hidden rounded-lg border">
+    s: `import { ChevronDown, GraduationCap, Home, Settings } from '@lucide/vue'`,
+    note: 'Sub-menu (`UiSidebarMenuSub` > `UiSidebarMenuSubItem` > `UiSidebarMenuSubButton`) otomatis tampil sebagai tree: garis di bawah ikon induk dan titik per item, hijau di item aktif (`is-active`). Demo memakai `collapsible="none"` supaya muat di kotak. Di aplikasi pakai `collapsible="icon"` (bisa diciutkan ke ikon, `<UiSidebarRail />` untuk drag) atau `"offcanvas"`.',
+    demo: `<UiSidebarProvider class="min-h-0 h-[26rem] overflow-hidden rounded-lg border">
   <UiSidebar collapsible="none" class="border-r">
     <UiSidebarHeader>SIAKAD</UiSidebarHeader>
     <UiSidebarContent>
@@ -269,7 +269,16 @@ const items = [
         <UiSidebarGroupLabel>Menu</UiSidebarGroupLabel>
         <UiSidebarMenu>
           <UiSidebarMenuItem><UiSidebarMenuButton is-active><Home /> Dashboard</UiSidebarMenuButton></UiSidebarMenuItem>
-          <UiSidebarMenuItem><UiSidebarMenuButton><Users /> Mahasiswa</UiSidebarMenuButton></UiSidebarMenuItem>
+          <UiSidebarMenuItem>
+            <UiSidebarMenuButton><GraduationCap /> Akademik <ChevronDown class="ml-auto" /></UiSidebarMenuButton>
+            <UiSidebarMenuSub>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#" is-active><span>Mahasiswa</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Dosen</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Mata Kuliah</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+              <UiSidebarMenuSubItem><UiSidebarMenuSubButton href="#"><span>Jadwal Kuliah</span></UiSidebarMenuSubButton></UiSidebarMenuSubItem>
+            </UiSidebarMenuSub>
+          </UiSidebarMenuItem>
+          <UiSidebarMenuItem><UiSidebarMenuButton><Settings /> Pengaturan</UiSidebarMenuButton></UiSidebarMenuItem>
         </UiSidebarMenu>
       </UiSidebarGroup>
     </UiSidebarContent>

@@ -52,7 +52,7 @@ export default {
   'select': { d: 'A single-choice dropdown. With search: [`Combobox`](./combobox); several picks: [`MultiSelect`](./multi-select).' },
   'separator': { d: 'A horizontal or vertical divider line.' },
   'sheet': { d: 'A side panel. The standard for long add/edit forms.', note: '`side`: `right` (default), `left`, `top`, `bottom`.' },
-  'sidebar': { d: 'Sidebar primitives (collapsible, mobile sheet, rail). For a full app layout use the [`AppShell`](/blocks/app-shell) block, which already puts them together.', note: 'The demo uses `collapsible="none"` so it fits the box. In an app use `collapsible="icon"` (collapses to icons, `<UiSidebarRail />` to drag) or `"offcanvas"`.' },
+  'sidebar': { d: 'Sidebar primitives (collapsible, mobile sheet, rail). For a full app layout use the [`AppShell`](/blocks/app-shell) block, which already puts them together.', note: 'Sub-menus (`UiSidebarMenuSub` > `UiSidebarMenuSubItem` > `UiSidebarMenuSubButton`) render as a tree: a line under the parent icon and a dot per item, green on the active one (`is-active`). The demo uses `collapsible="none"` so it fits the box. In an app use `collapsible="icon"` (collapses to icons, `<UiSidebarRail />` to drag) or `"offcanvas"`.' },
   'skeleton': { d: 'A placeholder while data loads.' },
   'slider': { d: 'Drag to pick a value or a range.' },
   'sonner': { d: 'Toast notifications (vue-sonner). Mount `<UiToaster />` once in `app.vue`, then call `toast()` anywhere.', note: 'Nuxt: `import { toast } from \'@unuy/vue/sonner\'` or the auto-imported `toast`. Wrap `<UiToaster />` in `<ClientOnly>`.' },

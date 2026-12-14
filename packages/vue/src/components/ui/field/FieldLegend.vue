@@ -13,7 +13,7 @@ const props = defineProps<{
     data-slot="field-legend"
     :data-variant="variant"
     :class="cn(
-      'mb-3 font-medium',
+      'mb-3 p-0 font-medium',
       'data-[variant=legend]:text-base',
       'data-[variant=label]:text-sm',
       props.class,

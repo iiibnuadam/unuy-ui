@@ -61,7 +61,7 @@ const active = computed(() => activePath(props.nav, props.currentPath))
                 <CollapsibleContent>
                   <SidebarMenuSub>
                     <SidebarMenuSubItem v-for="child in item.children" :key="child.title">
-                      <SidebarMenuSubButton as-child :is-active="isActive(child, active)" class="relative data-[active=true]:before:bg-primary data-[active=true]:before:absolute data-[active=true]:before:left-2.5 data-[active=true]:before:h-4 data-[active=true]:before:w-0.5 data-[active=true]:before:rounded-full data-[active=true]:pl-5">
+                      <SidebarMenuSubButton as-child :is-active="isActive(child, active)">
                         <component :is="link" v-bind="linkProps(link, child.to)">
                           <span>{{ child.title }}</span>
                         </component>

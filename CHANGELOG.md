@@ -1,10 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.2.6
 
+- Sidebar: menu items `rounded-lg` (was pill); the active item (parent or child) is a plain `bg-accent` with green text, normal weight, no outline. Sub-menus show a tree: a line under the parent icon and a dot per child, green on the active child, with the child text lined up with the parent text.
+- `FieldSet` / `FieldLegend`: reset the browser fieldset border and padding themselves, so they look right without Tailwind preflight (e.g. inside VitePress). Storybook "Semua Varian" stacks wide components like `Field` instead of squeezing them into narrow columns.
+- `RangeCalendar` / `DateRangePicker`: one month name per calendar ("Mei 2026", "Juni 2026") instead of "Mei - Juni 2026", and grey days from the next or previous month are no longer highlighted as part of the range.
+- `Tabs` (`segment`): the list background is a little darker (`bg-foreground/6`) so it still shows on the grey content area.
+- `DatePicker` / `DateRangePicker`: in a narrow field the date is cut off with "…" instead of spilling past the border.
+- `ComboboxInput`: the search box starts empty instead of showing the selected value. Pass `display-value` to bring that back (e.g. when the input itself is the field).
 - New `@unuy/mcp` package (`packages/mcp`): an MCP server (`npx -y @unuy/mcp`) that gives AI agents source-extracted component APIs (props, variant values, defaults, `v-model`, emits, slots, types, composables), design tokens, docs examples, full page templates, guides, and a `validate_code` tool that checks `.vue` files against UNUY UI contracts and design rules. Includes `unuy-mcp init` (writes config for Kimi Code CLI, Claude Code, Cursor, VS Code) and `unuy-mcp check <file.vue>`.
 - `@unuy/mcp` sync flow: `pnpm dev:mcp` watches components, blocks, tokens, docs, page templates, starters, and skill references and regenerates the catalog on save; `serve --live` / `--catalog` load live or custom catalogs; CI tests catalog freshness and the Release workflow publishes `@unuy/mcp` on every `v*` tag. Full usage guide in Docs → For AI agents.
 - Starters (`nuxt-starter`, `vue-starter`, `nuxt-cms`): breadcrumb uses the chevron separator (Dashboard › Halaman). Docs demos too.
+- Starters require `@unuy/vue` ^0.2.6. `@unuy/mcp` is released at the same version, with its catalog rebuilt from these changes.
 
 ## 0.2.5
 

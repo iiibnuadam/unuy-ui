@@ -35,6 +35,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       )"
 
       v-bind="{ ...$attrs, ...forwarded }"
+      :display-value="displayValue ?? (() => '')"
     >
       <slot />
     </ComboboxInput>

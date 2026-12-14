@@ -210,7 +210,7 @@ Perintah ini keluar dengan kode `1` bila ada temuan berlevel `error` (komponen t
 
 ### Menjaga versi tetap sinkron
 
-- **Di aplikasimu:** samakan versi `@unuy/vue` dan `@unuy/mcp` (misalnya sama-sama `^0.2.5`). Katalog dibuat dari source `@unuy/vue` pada setiap rilis. Jika `@unuy/vue` yang terpasang berbeda dari versi MCP, setiap respons tool menyertakan `versionNote` sebagai pengingat untuk upgrade.
+- **Di aplikasimu:** samakan versi `@unuy/vue` dan `@unuy/mcp` (misalnya sama-sama `^0.2.6`). Katalog dibuat dari source `@unuy/vue` pada setiap rilis. Jika `@unuy/vue` yang terpasang berbeda dari versi MCP, setiap respons tool menyertakan `versionNote` sebagai pengingat untuk upgrade.
 - **Sedang mengembangkan repo `unuy-ui`:** jalankan `pnpm dev:mcp` (atau `pnpm --filter @unuy/mcp dev`). Mode ini memantau komponen, block, token, contoh docs, template halaman, starter, dan skill, lalu otomatis membuat ulang `catalog.json` setiap kali kamu menyimpan file. Agar client AI membaca source secara langsung alih-alih JSON bawaan, pakai `"args": ["-y", "@unuy/mcp", "serve", "--live", "--repo", "/path/ke/unuy-ui"]`.
 
 ### Troubleshooting

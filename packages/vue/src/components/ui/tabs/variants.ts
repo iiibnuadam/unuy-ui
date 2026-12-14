@@ -9,7 +9,7 @@ const vertical = "data-[orientation=vertical]:h-auto data-[orientation=vertical]
 export const tabsListVariants = cva(`text-muted-foreground inline-flex w-fit items-center ${vertical}`, {
   variants: {
     variant: {
-      "segment": "bg-muted h-9 justify-center rounded-lg p-0.75",
+      "segment": "bg-foreground/6 h-9 justify-center rounded-lg p-0.75",
       "underline": "h-10 gap-1 border-b data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-s",
       "pills": "h-9 gap-1",
       "pills-gray": "h-9 gap-1",
